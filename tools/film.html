@@ -201,7 +201,7 @@ function frame(f) {
     ctx.fillStyle = '#0B0B0A'; ctx.beginPath(); ctx.roundRect(mx, my, 56, 56, 14); ctx.fill();
     ctx.strokeStyle = 'rgba(242,240,233,.18)'; ctx.lineWidth = 1; ctx.stroke();
     ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 5.6; ctx.lineCap = 'round';
-    for (const [a0, a1] of [[140, 220], [255, 293], [67, 105]]) { ctx.beginPath(); ctx.arc(mx + 28, my + 28, 15.75, a0 * Math.PI / 180, a1 * Math.PI / 180); ctx.stroke(); }
+    const k = 56 / 32; ctx.lineWidth = 3.6 * k; for (const [x1, y1, x2, y2] of [[12.65, 9.9, 12.65, 22.1], [16.85, 9.9, 19.35, 9.9], [16.85, 22.1, 19.35, 22.1]]) { ctx.beginPath(); ctx.moveTo(mx + x1 * k, my + y1 * k); ctx.lineTo(mx + x2 * k, my + y2 * k); ctx.stroke(); }
     ctx.restore();
     text('Cognate', W / 2 - total / 2 + 74, H / 2 - 12, 58, a6, { font: 'Host Grotesk', weight: 600, align: 'left', spacing: -1.5 });
     text('INTRODUCING OMAHA', W / 2, H / 2 + 64, 15, a6, { font: 'IBM Plex Mono', spacing: 4, color: '166,164,156' });
