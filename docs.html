@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs: Cognate</title>
+<meta name="description" content="How to use Cognate: install, your first run, review and approval, results, the run record and the micro-CT bone volume pipeline.">
+<meta property="og:title" content="Docs: Cognate">
+<meta property="og:description" content="How to use Cognate: install, your first run, review and approval, results, the run record and the micro-CT bone volume pipeline.">
+<meta property="og:image" content="media/omaha-poster.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="site.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#141413"/><path d="M22.2 10.6a8.2 8.2 0 1 0 0 10.8" fill="none" stroke="#F7F6F2" stroke-width="3.6" stroke-linecap="round"/><circle cx="22.6" cy="16" r="2.4" fill="#E0A526"/></svg>Cognate</a>
+    <nav class="nav" id="nav" aria-label="Pages"><a href="omaha.html">Omaha</a><a href="pipelines.html">Pipelines</a><a href="docs.html" aria-current="page">Docs</a><a href="compare.html">Compare</a><a href="demo.html">Demo</a></nav>
+    <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <a class="btn" href="contact.html">Get updates</a>
+  </div>
+</header>
+<main id="main">
+<section class="phead"><div class="wrap fade"><p class="kicker">Docs</p><h1 class="display">Docs.</h1><p class="lede">How to use Cognate, from your first scan to a finished methods paragraph. These docs follow Omaha as it is being built, so screens and steps may still change.</p></div></section>
+<section class="tight"><div class="wrap docs">
+<nav class="toc fade" aria-label="On this page">
+  <p>Start</p><a href="#overview">Overview</a><a href="#install">Install</a><a href="#first-run">Your first run</a>
+  <p>Using Cognate</p><a href="#prepare">Prepare a folder</a><a href="#request">Ask for a result</a><a href="#review">Review and approve</a><a href="#results">Results</a><a href="#batch">Batches</a>
+  <p>Reference</p><a href="#record">The run record</a><a href="#methods">Methods paragraph</a><a href="#microct">Micro-CT bone volume</a><a href="#privacy">Data and privacy</a><a href="#assist">Assist</a><a href="#faq">FAQ</a>
+</nav>
+<article class="doc fade">
+<h2 id="overview">Overview</h2>
+<p>Cognate is a desktop app for research labs. You point it at a folder of raw instrument data, say in plain words what you want, check what it proposes on your own images, and get back a results table, figures and a methods paragraph.</p>
+<p>Three ideas run through everything:</p>
+<ul><li><b>Pipelines do the math.</b> Each measurement comes from a fixed pipeline with tests. Nothing else produces numbers.</li><li><b>You approve.</b> Every result waits on a review screen until a named person approves it.</li><li><b>Everything is recorded.</b> Each step goes into a signed run record, and the methods paragraph is written from it.</li></ul>
+<div class="callout"><b>Omaha status.</b> The current release covers micro-CT bone volume. It is not yet available to download. <a class="tlink" href="contact.html">Get updates</a> to hear when it is.</div>
+
+<h2 id="install">Install</h2>
+<p>When Omaha is released, it will come as an app for macOS and Windows that you download and open.</p>
+<p>During development, Omaha runs from source. It has two parts: a window built with Electron, and an engine written in Python 3.10 or newer that does all the measuring. From the <code>engine</code> folder:</p>
+<pre><code>python3 -m venv .venv
+.venv/bin/pip install -e ".[test]"
+.venv/bin/python -m pytest</code></pre>
+<p>The app looks for <code>engine/.venv</code> first, so once that runs, start the app from the <code>app</code> folder.</p>
+
+<h2 id="first-run">Your first run</h2>
+<ol><li>Open Cognate and choose <b>Pick a folder</b>. Select the folder that holds one sample&rsquo;s slices and its scan log.</li><li>Type what you want, for example <code>bone volume fraction</code>, and choose <b>Find a pipeline</b>.</li><li>Cognate picks the micro-CT bone volume pipeline and proposes a region and threshold. Look at the overlay on a few slices.</li><li>Adjust anything that looks wrong, then approve the settings under your name.</li><li>Save. Cognate computes the final numbers and writes a new results folder.</li></ol>
+<p>Want to practise first? The engine can make a synthetic scan with known answers: <code>python tools/make_demo_scan.py</code>. It is not real data.</p>
+
+<h2 id="prepare">Prepare a folder</h2>
+<p>Put one sample per folder. For micro-CT, that means the reconstructed slices and the reconstruction log from the scanner software.</p>
+<ul><li>Slices can be BMP, TIFF or PNG. The stack must be complete: gaps in numbering or slices of different sizes are refused, not guessed around.</li><li>The log must include the pixel size. Without it, Cognate stops, because every volume depends on it.</li><li>Cognate only reads the folder you pick, and refuses any path outside it, including links that point elsewhere.</li></ul>
+
+<h2 id="request">Ask for a result</h2>
+<p>Say what you want in plain words: &ldquo;BV/TV in the proximal tibia&rdquo;, &ldquo;bone volume, same region for all samples&rdquo;. Cognate chooses a pipeline and proposes its settings, and tells you what it chose.</p>
+<p>If your request is unclear or no pipeline fits, Cognate asks instead of guessing. In Omaha, requests are matched by keyword. A later release hands this step to an AI model, which will only ever see your words and the settings, not your images.</p>
+
+<h2 id="review">Review and approve</h2>
+<p>The review screen draws the proposed region and threshold over your own slices. Move through the stack and change what needs changing.</p>
+<ul><li>Every change is logged, and any change clears an earlier approval.</li><li>Approving records your name, the settings and a fingerprint of the input files.</li><li>When you save, Cognate checks the files again. If anything changed since you approved, it refuses and asks you to review again.</li></ul>
+
+<h2 id="results">Results</h2>
+<p>Each save writes a new folder inside your sample folder, so nothing is ever overwritten:</p>
+<pre><code>Cognate results/&lt;sample&gt;_&lt;date&gt;_&lt;time&gt;/
+  results.csv        the numbers
+  overlays/          what was counted, slice by slice
+  roi.json           the region you approved
+  methods.txt        the methods paragraph
+  run_record.json    every step, signed</code></pre>
+<p>A 3D view of the selected volume is being added, so you can see exactly what was counted before you use the number.</p>
+
+<h2 id="batch">Batches</h2>
+<p>One approved setup can run on every sample in a study. Cognate keeps the settings identical across samples unless you change them for one on purpose, and that change goes in the record with the reason.</p>
+
+<h2 id="record">The run record</h2>
+<p>Every step is one line in a log: what was done, with which settings and pipeline version, by whom, and when. Lines are chained and signed, so an edit after the fact shows up. You can check the whole log at any time from the engine folder:</p>
+<pre><code>cognate check-log</code></pre>
+
+<h2 id="methods">Methods paragraph</h2>
+<p>The methods paragraph is filled in from the run record using a fixed template, not written freely by an AI. It names the software and version, the region and threshold, the filters used and who approved the settings. Edit it as you like before it goes in your paper.</p>
+
+<h2 id="microct">Micro-CT bone volume</h2>
+<p>What the Omaha pipeline does, in order:</p>
+<ol><li>Reads the slices and the reconstruction log, including pixel size.</li><li>Sets the volume of interest from a reference slice, an offset and a height.</li><li>Fills the region of interest between outlines you draw on key slices.</li><li>Applies an optional 2D median filter, a global threshold (lower and upper bounds, both inclusive, or start from Otsu&rsquo;s method in the region) and optional removal of small 3D specks.</li><li>Counts tissue volume and bone volume by voxels and by surface, and reports BV/TV in percent.</li><li>Reports BV/TV at the threshold plus and minus 5 grey levels, so you can see how sensitive the result is.</li></ol>
+<table class="tbl"><thead><tr><th>Output</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>TV</td><td>Tissue volume: the volume inside your region of interest.</td></tr>
+<tr><td>BV</td><td>Bone volume: the part of TV above the threshold.</td></tr>
+<tr><td>BV/TV</td><td>Bone volume fraction, in percent.</td></tr></tbody></table>
+<div class="callout"><b>Validation.</b> The pipeline passes its tests on synthetic scans with known answers. The comparison with CTAn on a real scan comes next, and its result will be published here, whatever it shows.</div>
+
+<h2 id="privacy">Data and privacy</h2>
+<ul><li>Images are read and processed on your computer.</li><li>The engine listens only on your own machine and needs a token from the app.</li><li>When an AI model is used, it receives text only: your request, settings and short summaries.</li><li>Cognate writes only inside the folder you picked.</li></ul>
+
+<h2 id="assist">Assist</h2>
+<p>Assist is a planned side feature for steps that no pipeline covers yet, such as exporting files from an instrument&rsquo;s own software. With Assist on, Cognate can operate another program on your computer while you watch.</p>
+<ul><li>It is off unless you turn it on.</li><li>It says what it is about to do, and waits for you to approve.</li><li>Every action goes in the run record.</li><li>No measurement ever comes from Assist.</li></ul>
+
+<h2 id="faq">FAQ</h2>
+<h3>Does the AI calculate my results?</h3><p>No. The AI chooses a pipeline and proposes settings. Pipelines with tests compute every number.</p>
+<h3>Do my images leave my computer?</h3><p>No. Only text is sent to the AI model.</p>
+<h3>Which scanners work?</h3><p>Omaha is built around Bruker SkyScan scans reconstructed with NRecon, because that is what the first lab uses. Tell us about yours.</p>
+<h3>How does it compare with CTAn, BoneJ or Dragonfly?</h3><p>See <a class="tlink" href="compare.html">Compare</a>.</p>
+<h3>What does it cost?</h3><p>Pricing has not been set.</p>
+</article>
+</div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand"><a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#141413"/><path d="M22.2 10.6a8.2 8.2 0 1 0 0 10.8" fill="none" stroke="#F7F6F2" stroke-width="3.6" stroke-linecap="round"/><circle cx="22.6" cy="16" r="2.4" fill="#E0A526"/></svg>Cognate</a><p>Scan data in, checked results out. Image analysis for research labs.</p></div>
+      <div><p class="h">Product</p><a href="omaha.html">Omaha</a><a href="pipelines.html">Pipelines</a><a href="demo.html">Demo</a><a href="roadmap.html">Roadmap</a></div>
+      <div><p class="h">Learn</p><a href="docs.html">Docs</a><a href="compare.html">Compare</a><a href="rules.html">Rules</a></div>
+      <div><p class="h">Contact</p><a href="contact.html">Get updates</a><a href="contact.html#lab">Tell us about your lab</a><a href="https://h-ardy.github.io/nod/">Nod, also by Hardy</a></div>
+    </div>
+    <div class="fbase"><span>Made by Hardy Wang in Ohio.</span><span>CTAn, CTvox, ImageJ, Fiji, BoneJ, Dragonfly, Imaris, Amira, QuPath, Image Lab and GraphPad Prism are trademarks of their owners and are named only for comparison. Cognate is not affiliated with them.</span></div>
+  </div>
+</footer>
+<script src="cognate.js"></script>
+</body>
+</html>
