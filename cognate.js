@@ -178,3 +178,19 @@ window.drawContours = function (ctx, w, h, o = {}) {
     });
   });
 })();
+
+// ---------- Home: the flow chart. Each step lights the parts it touches; it walks on its own until you pick a step.
+(() => {
+  const sc = document.getElementById('flow'), caps = document.getElementById('flowCaps');
+  if (!sc || !caps) return;
+  let s = 1, t = 0;
+  const set = (n) => {
+    s = n;
+    sc.querySelectorAll('.n').forEach((g) => { g.style.opacity = g.classList.contains('a' + n) ? 1 : ''; });
+    sc.querySelectorAll('.fl').forEach((p) => p.classList.toggle('on', p.classList.contains('f' + n)));
+    caps.querySelectorAll('button').forEach((b) => (b.dataset.s == n ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')));
+  };
+  caps.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { set(+b.dataset.s); clearInterval(t); } });
+  set(1);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) t = setInterval(() => set((s % 5) + 1), 3200);
+})();
