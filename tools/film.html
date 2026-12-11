@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html><head><meta charset="utf-8">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
 <body><canvas id="c" width="1280" height="720"></canvas>
 <script>
@@ -58,13 +58,13 @@ function sliceImg(y) {
 const SL = Array.from({ length: 14 }, (_, k) => sliceImg(-0.9 + k * (1.8 / 13)));
 // ---- grain + vignette, made once
 const grain = Array.from({ length: 6 }, () => { const c = document.createElement('canvas'); c.width = 320; c.height = 180; const x = c.getContext('2d'), im = x.createImageData(320, 180);
-  for (let i = 0; i < im.data.length; i += 4) { const v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 20; } x.putImageData(im, 0, 0); return c; });
+  for (let i = 0; i < im.data.length; i += 4) { const v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 9; } x.putImageData(im, 0, 0); return c; });
 function finish(f) {
   ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.imageSmoothingEnabled = false; ctx.drawImage(grain[f % 6], 0, 0, W, H); ctx.restore();
   const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.95);
   v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.72)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
 }
-function text(s, x, y, size, a, { font = 'Instrument Serif', color = '242,240,233', align = 'center', italic = false, spacing = 0, weight = 400 } = {}) {
+function text(s, x, y, size, a, { font = 'Host Grotesk', color = '242,240,233', align = 'center', italic = false, spacing = 0, weight = 500 } = {}) {
   if (a <= 0) return;
   ctx.save(); ctx.globalAlpha = a; ctx.fillStyle = `rgb(${color})`; ctx.textAlign = align; ctx.textBaseline = 'middle';
   ctx.font = `${italic ? 'italic ' : ''}${weight} ${size}px "${font}"`; if (spacing) ctx.letterSpacing = spacing + 'px';
@@ -115,7 +115,7 @@ function frame(f) {
   for (const d of DUST) { const y = (d[1] - t * 6 * d[3] * 10 + H) % H; ctx.fillStyle = `rgba(242,240,233,${d[3] * .5})`; ctx.fillRect(d[0] + Math.sin(t + d[1]) * 6, y, d[2], d[2]); }
 
   // 1. opening line
-  text('Every discovery starts as data.', W / 2, H / 2, 64, win(t, 0.6, 3.6, 1, .8), { italic: true });
+  text('Every discovery starts as data.', W / 2, H / 2, 60, win(t, 0.6, 3.6, 1, .8), { spacing: -1 });
 
   // 2. slices stack up (3.6 to 10)
   const a2 = win(t, 3.8, 10.2, .6, 1.2);
@@ -134,7 +134,7 @@ function frame(f) {
       ctx.restore();
     }
     ctx.restore();
-    text('RAW MICRO-CT SLICES', 80, 80, 14, win(t, 4.4, 9.6), { font: 'JetBrains Mono', align: 'left', spacing: 2, color: '166,164,156' });
+    text('RAW MICRO-CT SLICES', 80, 80, 14, win(t, 4.4, 9.6), { font: 'IBM Plex Mono', align: 'left', spacing: 2, color: '166,164,156' });
     text('A folder of scans.', 80, H - 90, 40, win(t, 5.0, 9.6), { align: 'left' });
   }
 
@@ -148,7 +148,7 @@ function frame(f) {
     const cx = lerp(W / 2, W * 0.32, ease((t - 17) / 2.2));
     drawVolume(t, rot, a3, sweep, zoom, cx, H / 2 - 40);
     text('Tested code does the math.', 80, H - 90, 40, win(t, 11.8, 16.6), { align: 'left' });
-    text('THRESHOLD SELECTS BONE', 80, 80, 14, win(t, 11.8, 16.6), { font: 'JetBrains Mono', align: 'left', spacing: 2, color: '224,165,38' });
+    text('THRESHOLD SELECTS BONE', 80, 80, 14, win(t, 11.8, 16.6), { font: 'IBM Plex Mono', align: 'left', spacing: 2, color: '224,165,38' });
     // 4. review panel slides in (17.6 to 25)
     const a4 = win(t, 17.6, 25.2, .9, 1);
     if (a4 > 0) {
@@ -156,9 +156,9 @@ function frame(f) {
       ctx.save(); ctx.globalAlpha = a4;
       ctx.fillStyle = 'rgba(28,28,26,.88)'; ctx.strokeStyle = 'rgba(242,240,233,.14)'; ctx.lineWidth = 1;
       ctx.beginPath(); ctx.roundRect(px, py, 400, 320, 18); ctx.fill(); ctx.stroke(); ctx.restore();
-      const L = (s, y, d, o = {}) => text(s, px + 32, py + y, o.size || 15, Math.min(a4, ease((t - d) / .5)), { font: o.font || 'JetBrains Mono', align: 'left', color: o.color || '217,215,207', weight: o.weight || 400 });
+      const L = (s, y, d, o = {}) => text(s, px + 32, py + y, o.size || 15, Math.min(a4, ease((t - d) / .5)), { font: o.font || 'IBM Plex Mono', align: 'left', color: o.color || '217,215,207', weight: o.weight || 400 });
       L('REVIEW', 40, 17.9, { color: '166,164,156', size: 12.5 });
-      L('Threshold', 80, 18.2, { font: 'Inter', size: 17, color: '242,240,233', weight: 600 });
+      L('Threshold', 80, 18.2, { font: 'Host Grotesk', size: 17, color: '242,240,233', weight: 600 });
       // slider
       if (t > 18.3) { const k = Math.min(1, ease((t - 18.3) / .6)) * a4; ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = '#3A3A36'; ctx.fillRect(px + 32, py + 106, 336, 4); ctx.fillStyle = '#E0A526'; ctx.fillRect(px + 32, py + 106, 150, 4); ctx.beginPath(); ctx.arc(px + 182, py + 108, 9, 0, 7); ctx.fill(); ctx.restore(); }
       L('region       approved outline', 150, 18.9);
@@ -167,26 +167,28 @@ function frame(f) {
       L('approved by  you', 228, 20.4);
       if (t > 20.9) { const k = Math.min(1, ease((t - 20.9) / .5)) * a4; ctx.save(); ctx.globalAlpha = k; ctx.fillStyle = '#E6F2E9'; ctx.beginPath(); ctx.roundRect(px + 32, py + 254, 150, 40, 20); ctx.fill();
         ctx.strokeStyle = '#1F5A33'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(px + 50, py + 274); ctx.lineTo(px + 57, py + 281); ctx.lineTo(px + 70, py + 266); ctx.stroke(); ctx.restore();
-        text('Approved', px + 82, py + 274, 15, k, { font: 'Inter', align: 'left', color: '31,90,51', weight: 600 }); }
+        text('Approved', px + 82, py + 274, 15, k, { font: 'Host Grotesk', align: 'left', color: '31,90,51', weight: 600 }); }
       text('You check every result.', 80, H - 90, 40, win(t, 18.4, 25), { align: 'left' });
     }
   }
 
   // 5. title cards (25 to 30)
-  text('Scan data in.', W / 2, H / 2 - 40, 76, win(t, 25.2, 27.6, .7, .5));
-  text('Checked results out.', W / 2, H / 2 + 44, 76, win(t, 25.7, 27.6, .7, .5), { italic: true, color: '224,165,38' });
+  text('Scan data in.', W / 2, H / 2 - 40, 72, win(t, 25.2, 27.6, .7, .5));
+  text('Checked results out.', W / 2, H / 2 + 44, 72, win(t, 25.7, 27.6, .7, .5), { color: '224,165,38', spacing: -1.5 });
   const a6 = win(t, 27.7, 31, .7, .1);
   if (a6 > 0) {
-    ctx.save(); ctx.globalAlpha = a6; ctx.font = '600 58px Inter'; const tw = ctx.measureText('Cognate').width, total = 56 + 18 + tw, mx = W / 2 - total / 2, my = H / 2 - 40;
-    ctx.fillStyle = '#F2F0E9'; ctx.beginPath(); ctx.roundRect(mx, my, 56, 56, 16); ctx.fill();
-    ctx.strokeStyle = '#141413'; ctx.lineWidth = 6.3; ctx.lineCap = 'round'; ctx.beginPath(); ctx.arc(mx + 28, my + 28, 14.3, Math.PI * 0.27, Math.PI * 1.73); ctx.stroke();
-    ctx.fillStyle = '#E0A526'; ctx.beginPath(); ctx.arc(mx + 39.5, my + 28, 4.2, 0, 7); ctx.fill(); ctx.restore();
-    text('Cognate', W / 2 - total / 2 + 74, H / 2 - 12, 58, a6, { font: 'Inter', weight: 600, align: 'left' });
-    text('INTRODUCING OMAHA', W / 2, H / 2 + 64, 15, a6, { font: 'JetBrains Mono', spacing: 4, color: '166,164,156' });
+    ctx.save(); ctx.globalAlpha = a6; ctx.font = '600 58px "Host Grotesk"'; const tw = ctx.measureText('Cognate').width, total = 56 + 18 + tw, mx = W / 2 - total / 2, my = H / 2 - 40;
+    ctx.fillStyle = '#0B0B0A'; ctx.beginPath(); ctx.roundRect(mx, my, 56, 56, 14); ctx.fill();
+    ctx.strokeStyle = 'rgba(242,240,233,.18)'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.strokeStyle = '#FFFFFF'; ctx.lineWidth = 5.6; ctx.lineCap = 'round';
+    for (const [a0, a1] of [[140, 220], [255, 293], [67, 105]]) { ctx.beginPath(); ctx.arc(mx + 28, my + 28, 15.75, a0 * Math.PI / 180, a1 * Math.PI / 180); ctx.stroke(); }
+    ctx.restore();
+    text('Cognate', W / 2 - total / 2 + 74, H / 2 - 12, 58, a6, { font: 'Host Grotesk', weight: 600, align: 'left', spacing: -1.5 });
+    text('INTRODUCING OMAHA', W / 2, H / 2 + 64, 15, a6, { font: 'IBM Plex Mono', spacing: 4, color: '166,164,156' });
   }
   finish(f);
 }
 window.FRAMES = FPS * DUR;
 window.render = (f) => { frame(f); return cv.toDataURL('image/jpeg', 0.9); };
-window.ready = document.fonts.ready.then(() => Promise.all(['64px "Instrument Serif"', 'italic 64px "Instrument Serif"', '600 20px Inter', '15px "JetBrains Mono"'].map((s) => document.fonts.load(s))));
+window.ready = document.fonts.ready.then(() => Promise.all(['500 64px "Host Grotesk"', '600 20px "Host Grotesk"', '400 15px "IBM Plex Mono"', '500 15px "IBM Plex Mono"'].map((s) => document.fonts.load(s))));
 </script></body></html>

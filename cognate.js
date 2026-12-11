@@ -16,12 +16,25 @@
   els.forEach((el) => io.observe(el));
 })();
 
-// ---------- the film: plays with sound controls once you press play
+// ---------- the film: starts on its own, muted and looping, with a pause button. Shows a loader while it buffers.
 (() => {
-  const v = document.getElementById('filmv'), b = document.getElementById('filmplay');
+  const v = document.getElementById('filmv'), b = document.getElementById('filmpp');
   if (!v || !b) return;
-  b.addEventListener('click', () => { b.hidden = true; v.controls = true; v.play(); });
-  v.addEventListener('ended', () => { v.controls = false; b.hidden = false; });
+  const box = v.closest('.film');
+  let user = false;
+  const wait = (on) => box.classList.toggle('wait', on);
+  const sync = () => { const p = v.paused; b.setAttribute('aria-pressed', String(p)); b.setAttribute('aria-label', p ? 'Play the film' : 'Pause the film'); box.classList.toggle('paused', p); };
+  const go = () => { const p = v.play(); if (p && p.catch) p.catch(() => sync()); };
+  wait(v.readyState < 3);
+  ['waiting', 'stalled', 'loadstart'].forEach((e) => v.addEventListener(e, () => wait(true)));
+  ['canplay', 'playing'].forEach((e) => v.addEventListener(e, () => wait(false)));
+  ['play', 'pause'].forEach((e) => v.addEventListener(e, sync));
+  b.addEventListener('click', () => { user = true; if (v.paused) go(); else v.pause(); });
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); user = true; }
+  else go();
+  // pause while scrolled away, resume when back, unless the visitor paused it
+  new IntersectionObserver((es) => es.forEach((e) => { if (user) return; if (e.isIntersecting) go(); else v.pause(); }), { threshold: 0 }).observe(box);
+  sync();
 })();
 
 // ---------- Home: the flow chart. Each step lights what it touches; it walks on its own until you pick one.
