@@ -37,15 +37,18 @@
 <p>Cognate is a desktop app for research labs. You point it at a folder of raw instrument data, say in plain words what you want, check what it proposes on your own images, and get back a results table, figures and a methods paragraph.</p>
 <p>Three ideas run through everything:</p>
 <ul><li><b>Pipelines do the math.</b> Each measurement comes from a fixed pipeline with tests. Nothing else produces numbers.</li><li><b>You approve.</b> Every result waits on a review screen until a named person approves it.</li><li><b>Everything is recorded.</b> Each step goes into a signed run record, and the methods paragraph is written from it.</li></ul>
-<div class="callout"><b>Omaha status.</b> The current release covers micro-CT bone volume. It is not yet available to download. <a class="tlink" href="contact.html">Get updates</a> to hear when it is.</div>
+<div class="callout"><b>Cognate is still in development.</b> Omaha, the first release, covers micro-CT bone volume. There is no download yet. Running it from source, as shown under <a class="tlink" href="#install">Install</a>, is the only way to use it right now. <a class="tlink" href="contact.html">Get updates</a> to hear when the app is ready.</div>
 
 <h2 id="install">Install</h2>
+<div class="callout"><b>The only way to run Cognate today.</b> The app is still in development, so there is no installer yet. The steps below, running it from source, are the only way to run it right now. They are meant for people comfortable with a terminal. The source code is not public yet, so if you want to try it, <a class="tlink" href="contact.html">get in touch</a> first.</div>
 <p>When Omaha is released, it will come as an app for macOS and Windows that you download and open.</p>
-<p>During development, Omaha runs from source. It has two parts: a window built with Electron, and an engine written in Python 3.10 or newer that does all the measuring. From the <code>engine</code> folder:</p>
+<p>Until then, Omaha runs from source. It has two parts: a window built with Electron, and an engine written in Python 3.10 or newer that does all the measuring. From the <code>engine</code> folder:</p>
 <pre><code>python3 -m venv .venv
 .venv/bin/pip install -e ".[test]"
 .venv/bin/python -m pytest</code></pre>
-<p>The app looks for <code>engine/.venv</code> first, so once that runs, start the app from the <code>app</code> folder.</p>
+<p>The app looks for <code>engine/.venv</code> first, so once that runs, start the app from the <code>app</code> folder. This needs Node.js:</p>
+<pre><code>npm install
+npm start</code></pre>
 
 <h2 id="first-run">Your first run</h2>
 <ol><li>Open Cognate and choose <b>Pick a folder</b>. Select the folder that holds one sample&rsquo;s slices and its scan log.</li><li>Type what you want, for example <code>bone volume fraction</code>, and choose <b>Find a pipeline</b>.</li><li>Cognate picks the micro-CT bone volume pipeline and proposes a region and threshold. Look at the overlay on a few slices.</li><li>Adjust anything that looks wrong, then approve the settings under your name.</li><li>Save. Cognate computes the final numbers and writes a new results folder.</li></ol>
