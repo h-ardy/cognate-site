@@ -1,0 +1,100 @@
+/* Demo page: the app's ask, check and approve, results flow. Colours come from site.css. */
+.d-honest{max-width:640px;margin:16px 0 0;font-size:15px;line-height:1.6;color:var(--ink-3)}
+.demo{scroll-margin-top:88px}
+.demo [hidden]{display:none!important}
+.d-steps{list-style:none;margin:0 0 20px;padding:0;display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px;color:var(--ink-3)}
+.d-steps li{display:flex;align-items:center;gap:10px}
+.d-steps span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--line-2);font:500 12.5px var(--mono)}
+.d-steps li[aria-current]{color:var(--ink);font-weight:600}
+.d-steps li[aria-current] span{background:var(--accent);color:#fff;box-shadow:none}
+.d-steps li.done span{background:var(--accent-soft);color:var(--accent-ink);box-shadow:none}
+.demo .d-h{margin:0;font:600 18px/1.3 var(--sans);letter-spacing:-.01em;color:var(--ink)}
+.demo .d-small{margin:0;font-size:14px;line-height:1.55;color:var(--ink-3)}
+.demo .d-lbl{display:block;font:500 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+.d-link{all:unset;cursor:pointer;font-size:14.5px;color:var(--accent-ink);text-decoration:underline;text-underline-offset:3px}
+.d-link:hover{color:var(--ink)}
+.d-link:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.d-ask{padding:clamp(24px,3.4vw,40px);gap:16px}
+.d-askrow{display:flex;gap:10px;margin-top:12px}
+.d-askrow input{flex:1;min-width:0;height:52px;padding:0 18px;border-radius:14px;border:0;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line-2);font:16px var(--sans);color:var(--ink)}
+.d-askrow input:focus{outline:0;box-shadow:inset 0 0 0 2px var(--accent)}
+.d-askrow .btn{height:52px}
+.d-change .d-askrow input,.d-change .d-askrow .btn{height:44px}
+.d-chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.d-chips button{all:unset;cursor:pointer;padding:8px 14px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line-2);font-size:14px;color:var(--ink-2);transition:background .15s,box-shadow .15s}
+.d-chips button:hover{background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent);color:var(--ink)}
+.d-chips button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.d-banner{margin:0 0 12px;padding:14px 18px;border-radius:14px;background:var(--accent-soft);box-shadow:inset 0 0 0 1px #C6E2CC;color:#1C4A27;font-weight:600}
+.d-banner.need{background:var(--card);box-shadow:inset 0 0 0 1.5px var(--ink);color:var(--ink)}
+.d-notes p{margin:0 0 10px;padding:12px 16px;border-radius:12px;background:var(--bg-2);font-size:14.5px;color:var(--ink-2)}
+.d-echo{margin-bottom:16px}
+.d-echo q{color:var(--ink-2)}
+.d-check{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,2.4vw,28px);align-items:start}
+.d-view{display:flex;flex-direction:column;gap:10px;position:sticky;top:88px}
+.d-img{position:relative;border-radius:var(--r);overflow:hidden;background:#0B0C0A;aspect-ratio:1}
+.d-img canvas{width:100%;height:100%}
+.d-tag-img{position:absolute;left:12px;top:12px;font:500 11px var(--mono);letter-spacing:.08em;color:#EDEBE4;background:rgba(15,16,14,.72);padding:6px 10px;border-radius:8px}
+.d-zrow{display:flex;align-items:center;gap:14px}
+.d-zrow input{flex:1;accent-color:var(--accent);height:28px;margin:0}
+.d-zrow output{font:500 13.5px var(--mono);color:var(--ink-2);white-space:nowrap}
+.d-side{display:flex;flex-direction:column;gap:14px}
+.d-set{gap:0;padding:22px 24px}
+.d-sethead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:8px}
+.d-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.d-row>div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:4px 12px;align-items:baseline}
+.demo .d-row .d-lbl{grid-row:1/3;font:14.5px var(--sans);letter-spacing:0;text-transform:none;color:var(--ink-3)}
+.d-row b{font-weight:600;font-size:15.5px}
+.d-row small{grid-column:1/-1;font-size:13px;line-height:1.5;color:var(--ink-3)}
+.d-tag{justify-self:start;font:500 11.5px var(--mono);padding:2px 8px;border-radius:999px}
+.d-tag.auto{background:var(--accent-soft);color:var(--accent-ink)}
+.d-tag.req{background:#E6EEF8;color:#24476E}
+.d-tag.you{background:var(--night);color:var(--night-ink)}
+.d-tag.def{background:var(--bg-2);color:var(--ink-3)}
+.d-chg{all:unset;cursor:pointer;font-size:14px;color:var(--ink-2);padding:6px 10px;border-radius:999px}
+.d-chg:hover{background:var(--bg-2);color:var(--ink)}
+.d-chg:focus-visible{outline:2px solid var(--ink)}
+.d-need{display:flex;flex-direction:column;gap:10px;padding:16px;margin-top:6px;border-radius:14px;background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.demo .d-need .d-lbl{color:var(--ink)}
+.d-need small{font-size:13px;color:var(--ink-2)}
+.d-need .d-chips button{background:#fff}
+.d-change,.d-quick{padding:20px 24px;gap:8px}
+.d-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:4px 0}
+.d-nums span{display:block;font:500 11px var(--mono);letter-spacing:.06em;color:var(--ink-3)}
+.d-nums b{font:500 20px var(--mono);font-variant-numeric:tabular-nums}
+.d-nums div:last-child b{color:var(--accent-ink)}
+.d-quick small{font-size:13px;color:var(--ink-3)}
+.d-approve{align-self:stretch}
+.d-approve:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.d-results{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:16px;margin:14px 0 16px}
+.d-tbl{width:100%;border-collapse:collapse;font-size:15px}
+.d-tbl th{text-align:right;font:500 11.5px var(--mono);letter-spacing:.04em;color:var(--ink-3);padding:8px 0 10px;border-bottom:1px solid var(--line)}
+.d-tbl th:first-child,.d-tbl td:first-child{text-align:left}
+.d-tbl td{text-align:right;padding:12px 0;font:500 15.5px var(--mono);font-variant-numeric:tabular-nums;border-bottom:1px solid var(--line)}
+.d-tbl td:first-child{font:500 15px var(--sans)}
+.d-tbl td small{display:block;font-size:12.5px;color:var(--ink-3);font-weight:400}
+.d-tbl td.hl{color:var(--accent-ink);font-weight:700}
+.d-log{border-radius:var(--r);padding:22px 24px;background:var(--night);color:var(--night-ink);display:flex;flex-direction:column;gap:12px}
+.demo .d-log .d-lbl{color:var(--accent-night)}
+.d-log pre{margin:0;font:12.5px/1.75 var(--mono);white-space:pre-wrap;color:#D9D7CF;max-height:320px;overflow:auto}
+.d-log small{font-size:13px;color:var(--night-3)}
+.d-methods{margin-bottom:20px}
+.d-methods #rMethods{margin:0;font:400 19px/1.55 var(--serif);color:var(--ink)}
+.d-methods small{font-size:13px;color:var(--ink-3)}
+.d-dialog{border:0;border-radius:22px;padding:0;width:min(560px,calc(100vw - 32px));background:var(--card);color:var(--ink);box-shadow:0 40px 100px -30px rgba(20,20,19,.5)}
+.d-dialog::backdrop{background:rgba(18,18,17,.55);backdrop-filter:blur(3px)}
+.d-dialog form{padding:24px 26px;display:flex;flex-direction:column;gap:16px}
+.d-dialog fieldset{border:0;margin:0;padding:14px 0 0;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.d-dialog legend{float:left;width:100%;padding:0 0 6px;font-weight:600;font-size:15.5px}
+.d-dialog small{font-size:13px;color:var(--ink-3)}
+.d-dialog input[type=number],.d-dialog input[type=text]{height:42px;padding:0 12px;border-radius:10px;border:0;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line-2);font:15px var(--sans);color:var(--ink);width:100%}
+.d-dialog input:focus-visible{outline:0;box-shadow:inset 0 0 0 2px var(--accent)}
+.d-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.d-two label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--ink-2)}
+.d-radio{display:flex;gap:10px;align-items:center;font-size:15px}
+.d-radio input{accent-color:var(--accent)}
+.d-thr{display:flex;align-items:center;gap:14px}
+.d-thr input{flex:1;accent-color:var(--accent)}
+.d-thr output{font:500 15px var(--mono);min-width:3ch;text-align:right}
+#sCancel{align-self:flex-start}
+@media (max-width:900px){.d-check,.d-results{grid-template-columns:minmax(0,1fr)}.d-view{position:static}}
+@media (max-width:520px){.d-askrow{flex-direction:column}.d-askrow input{flex:none;width:100%}.d-row>div{grid-template-columns:minmax(0,1fr)}.d-row .d-lbl{grid-row:auto}.d-nums b{font-size:16px}}

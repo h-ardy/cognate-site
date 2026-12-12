@@ -4,14 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demo: Cognate</title>
-<meta name="description" content="Try the Cognate review step on a drawn bone slice: move the threshold and region and watch the count update.">
+<meta name="description" content="Try how Cognate works: type a short request, check what it set, approve, and get numbers and a methods paragraph. Runs on a drawn example stack.">
 <meta property="og:title" content="Demo: Cognate">
-<meta property="og:description" content="Try the Cognate review step on a drawn bone slice: move the threshold and region and watch the count update.">
+<meta property="og:description" content="Try how Cognate works: type a short request, check what it set, approve, and get numbers and a methods paragraph. Runs on a drawn example stack.">
 <meta property="og:image" content="https://h-ardy.github.io/cognate-site/media/omaha-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="demo.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -25,22 +26,90 @@
   </div>
 </header>
 <main id="main">
-<section class="phead"><div class="wrap fade"><p class="kicker">Demo</p><h1 class="display">Demo.</h1><p class="lede">Every Cognate pipeline stops on a review screen before anything is final. Move the threshold and the region. The number updates from a plain pixel count, the same way the real pipeline works.</p></div></section>
+<section class="phead"><div class="wrap fade"><p class="kicker">Demo</p><h1 class="display">Demo.</h1><p class="lede">This is how the app works. Type what you want to measure in one sentence. Cognate fills in the settings, shows you what it set and why, and waits for you to approve. Then you get the numbers, a run record and a methods paragraph.</p><p class="d-honest">It runs in your browser on a drawn example stack, not a real scan, and the voxel size is made up. Requests are read by fixed word rules, the same ones the app uses today, not by an AI model. Cognate is still in development.</p></div></section>
 <section class="tight"><div class="wrap">
-  <div class="rev fade">
-    <div class="rev-img"><canvas id="slice" width="360" height="360" role="img" aria-label="A drawn cross-section of bone. Amber marks the pixels counted as bone inside the dashed region."></canvas><div class="rev-tag">DRAWN EXAMPLE, NOT A SCAN</div></div>
-    <div class="rev-panel card">
-      <div class="rev-ctl"><label for="thr">Threshold <output id="thrOut" for="thr">100</output></label><input id="thr" type="range" min="40" max="220" value="100"><small>Pixels at or above this grey value (0 to 255) count as bone.</small></div>
-      <div class="rev-ctl"><label for="roi">Region diameter <output id="roiOut" for="roi">240 px</output></label><input id="roi" type="range" min="80" max="330" value="240" step="2"><small>The dashed circle. Only pixels inside it are counted.</small></div>
-      <div class="rev-num"><div><span>Bone pixels</span><b id="nBone">0</b></div><div><span>Region pixels</span><b id="nRoi">0</b></div><div class="big"><span>Bone area fraction</span><b id="frac">0%</b></div></div>
-      <p class="rev-note">On one slice this is bone area over region area. Counted across every slice of a stack, with the scan&rsquo;s voxel size, the same count gives bone volume and BV/TV.</p>
-      <button class="btn approve" id="approve" type="button">Approve these settings</button>
+<div class="demo fade" id="demo">
+  <ol class="d-steps" aria-label="Steps"><li aria-current="step"><span>1</span>Ask</li><li><span>2</span>Check and approve</li><li><span>3</span>Results</li></ol>
+
+  <div data-step="1" class="d-ask card">
+    <form id="dAskForm" autocomplete="off">
+      <label for="dAsk" class="d-h">What do you want to measure?</label>
+      <div class="d-askrow"><input id="dAsk" type="text" placeholder="For example: BV/TV of the tibia, scanned in 70% ethanol" maxlength="200"><button class="btn" id="dGo" type="submit">Go</button></div>
+    </form>
+    <p class="d-small" id="dAskNote" role="status"></p>
+    <div class="d-chips"><span class="d-small">Try one:</span><button type="button" data-example>BV/TV of the tibia, scanned in 70% ethanol</button><button type="button" data-example>Bone volume, slices 10 to 30</button><button type="button" data-example>Trabecular BV/TV, threshold 120, in PBS</button></div>
+    <p class="d-small">In the app you pick the folder with your scans after pressing Go. Cognate reads only that folder and saves results inside it. Here the stack is already loaded: 48 drawn slices of 320 by 320 pixels.</p>
+  </div>
+
+  <div data-step="2" hidden>
+    <p class="d-banner" id="dBanner" role="status"></p>
+    <div class="d-notes" id="dNotes"></div>
+    <p class="d-small d-echo">Your request: <q id="reqEcho"></q> <button type="button" class="d-link" data-restart>New request</button></p>
+    <div class="d-check">
+      <div class="d-view">
+        <div class="d-img"><canvas id="dSlice" width="320" height="320" role="img" aria-label="A drawn cross-section of bone. Green marks the pixels counted as bone inside the dashed region."></canvas><div class="d-tag-img">DRAWN EXAMPLE, NOT A SCAN</div></div>
+        <div class="d-zrow"><input id="dZ" type="range" min="0" max="47" value="24" aria-label="Slice"><output id="dZOut" for="dZ"></output></div>
+        <p class="d-small">Green is counted as bone. The dashed line is the region. Move the slider to check other slices.</p>
+        <p class="d-small" id="dSliceCount"></p>
+      </div>
+      <div class="d-side">
+        <div class="card d-set">
+          <div class="d-sethead"><p class="d-h">What Cognate set</p><button type="button" class="d-link" data-open="settings">All settings</button></div>
+          <div id="dRows"></div>
+          <div id="dNeed" class="d-need" hidden><p class="d-lbl">Scanning medium</p><div class="d-chips"><button type="button" data-medium="air">Air</button><button type="button" data-medium="saline">Saline</button><button type="button" data-medium="PBS">PBS</button><button type="button" data-medium="70% ethanol">70% ethanol</button></div><small>What the sample sat in during the scan. It goes in the methods text, and Cognate never guesses it.</small></div>
+        </div>
+        <form class="card d-change" id="dChange" autocomplete="off">
+          <label class="d-h" for="dChangeText">Change something</label>
+          <div class="d-askrow"><input id="dChangeText" type="text" placeholder="For example: threshold a bit higher, or slices 10 to 30" maxlength="200"><button class="btn ghost" type="submit">Apply</button></div>
+          <p class="d-small" id="dChangeNote" role="status"></p>
+        </form>
+        <div class="card d-quick">
+          <p class="d-h">Quick count</p>
+          <div class="d-nums"><div><span>TV (mm&sup3;)</span><b id="dTV">0</b></div><div><span>BV (mm&sup3;)</span><b id="dBV">0</b></div><div><span>BV/TV (%)</span><b id="dBVTV">0</b></div></div>
+          <small>Counted voxel by voxel across the slice range, with a made-up voxel size of 10 &micro;m.</small>
+        </div>
+        <button class="btn lg d-approve" id="dApprove" type="button">Approve and save</button>
+      </div>
     </div>
   </div>
-  <div class="rec" id="rec" hidden>
-    <div class="rec-log"><p class="lbl">Run record</p><pre id="recLog"></pre></div>
-    <div class="rec-methods"><p class="lbl">Methods paragraph, written from the record</p><p id="recText"></p><small>An example of the format. The real paragraph names the pipeline version and the scan settings read from the scanner&rsquo;s log.</small></div>
+
+  <div data-step="3" hidden>
+    <p class="d-banner ok">Saved. In the app the results go into a Cognate results folder next to your scans.</p>
+    <p class="d-small" id="rApproved"></p>
+    <div class="d-results">
+      <div class="card">
+        <p class="d-h">Numbers</p>
+        <table class="d-tbl"><thead><tr><th scope="col">Method</th><th scope="col">TV (mm&sup3;)</th><th scope="col">BV (mm&sup3;)</th><th scope="col">BV/TV (%)</th></tr></thead>
+        <tbody><tr><td>Voxel count<small>like CTAn 2D</small></td><td id="rTV"></td><td id="rBV"></td><td id="rBVTV" class="hl"></td></tr></tbody></table>
+        <p class="d-small" id="rSwing"></p>
+        <p class="d-small">The app also reports a surface count (marching cubes, like CTAn 3D) and a 3D view. This page shows the voxel count only. Neither has been compared with CTAn on a lab scan yet.</p>
+      </div>
+      <div class="d-log"><p class="d-lbl">Run record</p><pre id="rLog"></pre><small>Every request, automatic choice and change is written down, so you can see what came from where.</small></div>
+    </div>
+    <div class="card d-methods">
+      <div class="d-sethead"><p class="d-h">Methods text</p><button type="button" class="d-link" id="rCopy">Copy</button></div>
+      <p id="rMethods"></p>
+      <small>In the app the paragraph also names the scanner, the scan settings read from the scanner&rsquo;s log file, and the Cognate version.</small>
+    </div>
+    <button class="btn ghost lg" type="button" data-restart>Try another request</button>
   </div>
+
+  <dialog id="dSettings" class="d-dialog" aria-labelledby="sTitle">
+    <form method="dialog">
+      <div class="d-sethead"><p class="d-h" id="sTitle">All settings</p><button class="btn" type="submit">Done</button></div>
+      <fieldset><legend>Slice range</legend><div class="d-two"><label>First slice <input id="sFrom" type="number" min="0" step="1"></label><label>Last slice <input id="sTo" type="number" min="0" step="1"></label></div></fieldset>
+      <fieldset><legend>Region</legend>
+        <label class="d-radio"><input type="radio" name="sRegion" value="whole"> Whole bone, cortex included</label>
+        <label class="d-radio"><input type="radio" name="sRegion" value="inner"> Inside the cortex (trabecular only)</label>
+        <small>In the app you can also draw the outline yourself on a few slices. Cognate fills in the slices between.</small></fieldset>
+      <fieldset><legend>Threshold</legend><div class="d-thr"><input id="sThr" type="range" min="0" max="255" aria-label="Lower threshold"><output id="sThrOut" for="sThr"></output></div>
+        <small>Grey values at or above this count as bone. <button type="button" class="d-link" id="sOtsu">Set automatically</button></small></fieldset>
+      <fieldset><legend>Scanning medium</legend><input id="sMedium" type="text" placeholder="air, saline, PBS, 70% ethanol" maxlength="40"></fieldset>
+      <p class="d-small" id="sMsg" role="status"></p>
+      <button type="button" class="d-link" id="sCancel">Cancel</button>
+    </form>
+  </dialog>
+</div>
 </div></section>
 <section class="endcta"><div class="wrap"><div class="night cta fade">
   <div><h2 class="display">Want to see it on real scans?</h2><p style="margin-top:16px;max-width:460px">Leave your email and you&rsquo;ll hear when Omaha has been checked against CTAn.</p></div>
@@ -68,5 +137,6 @@
   <nav class="wrap foot-legal" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a><span>Intro film opening footage from <a href="https://mixkit.co/">Mixkit</a>, used under the <a href="https://mixkit.co/license/">Mixkit Stock Video Free License</a>.</span></nav>
 </footer>
 <script src="cognate.js"></script>
+<script src="demo.js"></script>
 </body>
 </html>
