@@ -20,6 +20,8 @@ License checked December 2026. Clips marked with Mixkit's Restricted License (pe
 
 To rebuild the film, put the 720p files in `tools/footage/{a,b,c}/` as 24 fps JPG frames (ffmpeg, `eq=saturation=0.72:contrast=1.08:brightness=-0.03`), serve `tools/` and render `film.html` frame by frame. The frames are not kept in the repo.
 
+The drawn part (8 s to the end) uses three.js 0.187 from jsDelivr: the slices and the 3D surface (marching cubes) come from the same made-up volume, and the bone volume and BV/TV shown in the film are counted from that volume, so they are example values, not results. To re-render only the drawn part, open `film.html?nointro`, render frames 192 onward, and join them after the first 8 seconds of the current `media/omaha.mp4`.
+
 The Compare page cites its sources inline. Recheck them before changing any claim about another tool.
 
 To preview locally: `python3 -m http.server`, then open http://localhost:8000.
