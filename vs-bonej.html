@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cognate vs BoneJ: Cognate</title>
-<meta name="description" content="Cognate compared with BoneJ: what each is for, cost and license, and the role of AI, with sources.">
+<meta name="description" content="BoneJ gave bone labs free, standard measurements. Cognate is being designed to handle everything around those measurements: the clicking, the record keeping and the methods text, with a named person approving every result.">
 <meta property="og:title" content="Cognate vs BoneJ: Cognate">
 <meta property="og:description" content="Cognate compared with BoneJ: what each is for, cost and license, and the role of AI, with sources.">
 <meta property="og:image" content="media/omaha-poster.jpg">
@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="compare.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -25,24 +26,140 @@
   </div>
 </header>
 <main id="main">
-<section class="phead"><div class="wrap fade"><p class="kicker">Compare</p><h1 class="display">Cognate vs BoneJ.</h1><p class="lede">How Cognate sits next to BoneJ. They do different jobs, and Cognate is built to be checked against the tools labs already trust.</p></div></section>
-<section class="tight"><div class="wrap">
-  <div class="scroll fade"><table class="tbl vs">
-    <thead><tr><th></th><th>Cognate Omaha</th><th>BoneJ</th></tr></thead>
-    <tbody><tr><td>Made by</td><td>Hardy Wang</td><td>Open-source project</td></tr><tr><td>What it&rsquo;s for</td><td>Guided analysis from raw scans to a checked result and methods text. Starts with micro-CT bone volume.</td><td>Bone image analysis plugins for ImageJ: BV/TV, trabecular thickness, connectivity and more.<sup><a href="#s1">1</a></sup></td></tr><tr><td>Cost and license</td><td>Not set. In development.</td><td>Free, BSD 2-clause. Some GPU features in BoneJ+ are paid.<sup><a href="#s1">1</a></sup></td></tr><tr><td>Role of AI</td><td>Planned: an AI model reads your request and proposes the pipeline and settings. Today the app matches keywords. Code does every calculation either way.</td><td>Not described in the cited source.</td></tr><tr><td>Who approves results</td><td>A named person approves the settings on their own images before any result counts.</td><td>Not described in the cited source.</td></tr><tr><td>Methods write-up</td><td>Filled in from the signed run record.</td><td>Not described in the cited source.</td></tr></tbody></table></div>
-  <p class="fine fade">Facts about BoneJ come only from the sources below, checked in December 2026. &ldquo;Not described in the cited source&rdquo; means we didn&rsquo;t find it there, not that BoneJ lacks it. Spot a mistake? <a class="tlink" href="contact.html">Tell us</a> and we&rsquo;ll fix it.</p>
-</div></section>
+<section class="phead"><div class="wrap fade"><p class="kicker">Compare</p><h1 class="display">Cognate vs BoneJ.</h1><p class="lede">BoneJ gave bone labs free, standard measurements. Cognate is being designed to handle everything around those measurements: the clicking, the record keeping and the methods text, with a named person approving every result.</p><p class="fine byline">A long read from the Cognate team. Sources checked December 2026. Cognate is in development and not yet released.</p></div></section>
+<section class="tight"><div class="wrap docs">
+<nav class="toc fade" aria-label="On this page"><p>Contents</p><a href="#abstract">Abstract</a><a href="#intro">Introduction</a><a href="#what-bonej">What BoneJ is</a><a href="#what-cognate">What Cognate is</a><a href="#workflow">Workflow compared</a><a href="#efficiency">Efficiency</a><a href="#ai-native">AI-native by design</a><a href="#reproducibility">Reproducibility and records</a><a href="#privacy">Data privacy</a><a href="#cost">Cost and licensing</a><a href="#bonej-better">Where BoneJ is better today</a><a href="#validation">How Cognate will be checked</a><a href="#conclusion">Conclusion</a><a href="#references">References</a></nav>
+<article class="doc fade">
+<h2 id="abstract">Abstract</h2>
+  <p>BoneJ is a free, open-source collection of bone analysis plugins for ImageJ and Fiji. It has been cited widely since its 2010 paper and was rebuilt as BoneJ2 in 2021.<sup><a href="#s3">3</a></sup><sup><a href="#s2">2</a></sup> It is a strong measurement library. Its own documentation also makes clear that the user does much of the work around the measurement: segmenting and thresholding the image, choosing plugins from menus, keeping track of settings, and copying numbers out of a results table.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup> Cognate is a desktop app, still in development, that is designed to take a lab from raw scan to checked result in one place. A plain-language request is planned to be read by an AI model that picks the pipeline and settings, while tested code does every calculation. A named person approves the settings, every run is recorded, and a methods paragraph is written from that record. This article compares the two approaches step by step. It sets out where Cognate is designed to save time and reduce error, where BoneJ is the better choice today, and how Cognate will be checked against BoneJ and other trusted tools before any of its numbers count.</p>
 
-<section><div class="wrap"><div class="grid3 fade">
-  <div class="card"><span class="tag">BoneJ</span><p>BoneJ is a free set of ImageJ plugins for bone image analysis, including BV/TV, trabecular thickness and connectivity.<sup><a href="#s1">1</a></sup></p></div>
-  <div class="card"><span class="tag">Cognate</span><p>Cognate is a separate desktop app. It wraps one measurement at a time in a guided flow: pick a folder, review the result on your own images, approve it, get a run record and a methods paragraph.</p></div>
-  <div class="card"><span class="tag">Checking</span><p>BoneJ is a candidate cross-check for Cognate&rsquo;s bone measurements, alongside CTAn.</p></div>
-</div></div></section>
+  <h2 id="intro">Introduction</h2>
+  <p>Most bone labs that use micro-CT know the routine. A scan comes off the scanner and is reconstructed. Someone opens the stack in Fiji, smooths it, picks a threshold, makes a binary image, and then runs one plugin after another. The numbers land in a table. Someone copies them into a spreadsheet, and weeks later someone else tries to remember which threshold was used for which sample when writing the methods section.</p>
+  <p>None of this is a criticism of BoneJ. BoneJ was built to solve a real problem. Its authors needed to analyse hundreds of CT and micro-CT images away from the scanners, and found the existing software "expensive, inflexible, or methodologically opaque."<sup><a href="#s3">3</a></sup> They wrote standard bone measurements as ImageJ plugins and gave them away. That was the right answer in 2010 and it is still a good one.</p>
+  <p>The problem in 2026 is different. The measurements exist. What costs a lab time now is everything around them: the clicking, the bookkeeping, the record of what was done, and the paragraph that tells a reviewer how it was done. Cognate starts from that problem. It is a 2026 design, built AI-native from the first line, and it treats the record and the methods text as part of the result rather than as chores for later.</p>
 
-<section><div class="wrap"><div class="sources fade"><p class="kicker">Sources</p><ol><li id="s1"><a href="https://imagej.net/BoneJ">BoneJ, ImageJ wiki</a></li></ol></div>
-  <p class="kicker" style="margin-top:48px">More comparisons</p><div class="chips"><a class="chip" href="vs-ctan.html">Cognate vs CTAn</a><a class="chip" href="vs-fiji.html">Cognate vs Fiji / ImageJ</a><a class="chip" href="vs-dragonfly.html">Cognate vs Dragonfly</a><a class="chip" href="vs-imaris.html">Cognate vs Imaris</a><a class="chip" href="vs-amira.html">Cognate vs Amira</a><a class="chip" href="vs-qupath.html">Cognate vs QuPath</a><a class="chip" href="compare.html">All tools in one table</a></div>
+  <h2 id="what-bonej">What BoneJ is</h2>
+  <p>BoneJ is "a collection of skeletal biology plug-ins for ImageJ."<sup><a href="#s1">1</a></sup> It is released under the BSD 2-clause licence and described as "free, open-source software."<sup><a href="#s1">1</a></sup> The original paper, by Doube and colleagues, appeared in <em>Bone</em> in 2010 and states that BoneJ "is open source and free for anyone to download, use, modify and distribute."<sup><a href="#s3">3</a></sup><sup><a href="#s4">4</a></sup></p>
+  <h3>BoneJ1 and BoneJ2</h3>
+  <p>The first version, now called BoneJ1, is listed as "Legacy" on the ImageJ wiki.<sup><a href="#s4">4</a></sup> The BoneJ2 paper explains why it was rebuilt: BoneJ1 depended on unmaintained third-party code, including Java3D 1.5 and the 3D Viewer, and users risked being unable to run it at all.<sup><a href="#s2">2</a></sup> BoneJ2 was rewritten on ImageJ2, using the Ops framework and ImgLib2's N-dimensional image model, with unit tests covering more than 90% of lines and continuous integration that blocks merges when tests fail.<sup><a href="#s2">2</a></sup> That is careful engineering for academic software, and it deserves credit.</p>
+  <p>The BoneJ2 paper also reports how much the tool is used. By 2020 the BoneJ1 paper was being cited four to five times per week, and between March and June 2020 the modern version logged 1,000 to 4,000 usage events weekly from 190 cities in 36 countries.<sup><a href="#s2">2</a></sup></p>
+  <h3>What it measures</h3>
+  <p>The current plugin list includes Thickness (trabecular thickness and separation via local thickness), Anisotropy, Connectivity (from the Euler characteristic), Area/Volume fraction (BV/TV, or BA/TA in 2D), Ellipsoid Factor, Analyse skeleton, Inter-trabecular angles, Fractal dimension, Moments of inertia, Slice geometry, Particle Analyser, Surface area, Surface fraction and others.<sup><a href="#s1">1</a></sup> Some plugins, marked BoneJ+, use GPU acceleration.<sup><a href="#s1">1</a></sup></p>
+  <h3>What it expects from the user</h3>
+  <p>Most BoneJ tools need a binary image, typically 8-bit with values 0 and 255.<sup><a href="#s1">1</a></sup> The BoneJ2 paper is direct about who makes that image: "It is the user's responsibility to segment and threshold their images," and the plugins cannot verify whether the binary image correctly represents bone.<sup><a href="#s2">2</a></sup> BoneJ does not handle image acquisition or reconstruction.<sup><a href="#s2">2</a></sup></p>
+
+  <h2 id="what-cognate">What Cognate is</h2>
+  <p>Cognate is a desktop app for Mac and Windows, made for research labs. It is in development. The current development version is called Omaha. It is made by Hardy Wang, who works in a university osteoarthritis lab. Price and licence have not been set.</p>
+  <p>The aim is simple to state. Cognate is designed to turn raw instrument data into checked measurements, figures and a methods paragraph, in one app, across many kinds of lab data. A handful of rules shape every part of it:</p>
+  <ul>
+    <li>Every number comes from tested code. The AI only picks the pipeline and settings. It never produces a number.</li>
+    <li>Images never leave the computer.</li>
+    <li>A named person approves the settings on their own images before any result counts.</li>
+    <li>Every run is logged in a signed, chained run record that includes a hash of the settings and hashes of the input files.</li>
+    <li>The same settings apply across a batch.</li>
+    <li>Each pipeline is validated against a trusted tool, such as CTAn or ImageJ, before it counts.</li>
+  </ul>
+  <h3>What is built today</h3>
+  <p>The development build has been tested on synthetic test scans only. It has an Electron desktop window with a local Python engine running on the user's own machine (127.0.0.1). A folder picker sets the working folder, and the engine refuses paths outside it. There is a micro-CT bone volume and BV/TV pipeline that reports both a 2D voxel-count value and a 3D marching-cubes style value, a set-up screen to adjust settings, an approval step, and a save step that recomputes input hashes and refuses to save if anything changed. Each run writes a results folder with the run record and a methods paragraph from a fixed template. A 3D view shows the segmented bone for looking only; no numbers come from it.</p>
+  <p>Today, requests are matched by keyword. The AI model that reads a plain-language request is planned, not built. Cognate has not yet been compared with CTAn on a real scan; that is the first milestone.</p>
+  <h3>What is planned</h3>
+  <p>Specifications are written, with no code yet, for a micro-CT 3D render, histology scoring assist (OARSI, Mankin), gel electrophoresis, and then western blot, qPCR, ELISA, stained area and cell counting. An optional side feature called Assist is also planned. It would be off by default, would operate other apps one approved step at a time, would be logged, and would never produce measurements.</p>
+
+  <h2 id="workflow">Workflow compared</h2>
+  <p>The clearest way to compare the two is to follow one scan from the scanner to a number in a paper.</p>
+  <h3>The BoneJ path</h3>
+  <p>The BoneJ2 paper gives a worked example on a kiwi femoral head scan, a 16-bit greyscale micro-CT stack.<sup><a href="#s2">2</a></sup> The user installs BoneJ through the Fiji updater (Help, Update, Manage update sites, tick BoneJ and Fiji-Latest, apply, restart).<sup><a href="#s1">1</a></sup> Then, for the image:</p>
+  <ol>
+    <li>Optionally start the macro recorder so the steps can be replayed.</li>
+    <li>Smooth with a 3D Gaussian blur (sigma 2.0 on each axis).</li>
+    <li>Open the Threshold dialog, set dark background and stack histogram, press Auto, then Apply, and convert the stack to binary.</li>
+    <li>Check the pixel values by hand: trabeculae should be 255 and marrow 0.</li>
+    <li>Run each measurement plugin in turn: Anisotropy, Area/Volume fraction, Ellipsoid Factor with its list of settings, Purify, and Connectivity.<sup><a href="#s2">2</a></sup></li>
+  </ol>
+  <p>Results go into a shared BoneJ results table. Repeated measures of the same image go on different rows, and the table persists until it is cleared from a menu.<sup><a href="#s1">1</a></sup> The documentation I reviewed does not describe a general export of that table to a file; the one file export it names is STL output from Surface area.<sup><a href="#s1">1</a></sup> In practice the user carries the numbers into a spreadsheet and writes the methods text separately.</p>
+  <p>For many images, the paper's route is an ImageJ macro. The example macro hard-codes the threshold with <code>setThreshold(26892, 65535)</code> and chains the plugin calls.<sup><a href="#s2">2</a></sup> That works, but it means someone in the lab has to write, check and maintain code, and the fixed threshold only fits scans with the same calibration.</p>
+  <h3>The Cognate path</h3>
+  <p>Cognate is designed to compress the same journey into a few decisions:</p>
+  <ol>
+    <li>Choose the folder of scans. (Built.)</li>
+    <li>Type what you want, for example "bone volume and BV/TV for these tibiae." An AI model is planned to read this and propose the pipeline and settings. (Today this is keyword matching.)</li>
+    <li>Look at the proposed settings on your own images in the set-up screen and adjust them if needed. (Built.)</li>
+    <li>Approve, as a named person. (Built.)</li>
+    <li>The engine runs the same settings across the batch and writes a results folder with the numbers, the run record and a methods paragraph. (Built for the BV/TV pipeline, on synthetic scans; batch use is a product rule.)</li>
+  </ol>
+  <p>The point is not that BoneJ's steps are wrong. The thresholding and checking are still there in Cognate. The difference is that the user makes one set of choices, sees them on their images, signs off, and the software does the bookkeeping, instead of repeating menu paths per image or writing a macro.</p>
+
+  <h2 id="efficiency">Efficiency: where the time goes</h2>
+  <p>I will not give a speed figure for Cognate. There is none to give yet, and inventing one would undercut everything else in this article. What can be said is where the time goes in a BoneJ workflow, according to its own documentation, and how Cognate is designed to remove each item.</p>
+  <h3>Menus and dialogs, per image</h3>
+  <p>Most BoneJ workflows are driven by the graphical interface: menu paths, the ROI Manager, the shared results table, and in some tools point ROIs added by keyboard shortcut.<sup><a href="#s1">1</a></sup> Each image is a fresh round of opening, thresholding, converting and running. Cognate is designed so that settings are chosen once, checked on real images, approved, and applied to the whole batch.</p>
+  <h3>Scripting as the batch route</h3>
+  <p>The BoneJ2 paper shows that BoneJ plugins can be driven from ImageJ macros and from Python scripts.<sup><a href="#s2">2</a></sup> For a lab with a confident programmer, that is fine. For many labs, it means one person becomes the keeper of a script that nobody else reads. Cognate is designed so the batch is the normal case. There is no script to write.</p>
+  <h3>Copying numbers and writing methods</h3>
+  <p>Results in BoneJ live in a table inside ImageJ.<sup><a href="#s1">1</a></sup> Getting them into a spreadsheet and then into a paper is manual. Cognate writes the numbers, the run record and a methods paragraph into a results folder for every run. That part is built today for the BV/TV pipeline.</p>
+
+  <h2 id="ai-native">AI-native by design</h2>
+  <p>The BoneJ documentation and papers I reviewed describe no AI model that reads a request or chooses settings.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup> BoneJ is a set of measurement tools. Choosing which ones to run, in what order, and with what settings, is the user's job.</p>
+  <p>Cognate is designed the other way round. The plan is for an AI model to read a plain-language request, look at the data type, and propose the pipeline and settings. This is where AI helps most: it is the step where a new student is most likely to get stuck or make an unrecorded choice.</p>
+  <p>Just as important is what the AI does not do. In Cognate the AI never produces a number. Every measurement comes from tested code, the same code every time for the same settings. The proposed settings are shown on the user's own images, and a named person must approve them before any result counts. This keeps the convenience of a model without handing it the science. A tool with AI bolted on later would have to retrofit those boundaries. Cognate is being built with them from the start.</p>
+  <p>To be clear about the present: today the request step is keyword matching. The model is planned.</p>
+
+  <h2 id="reproducibility">Reproducibility, records and the methods section</h2>
+  <p>BoneJ takes reproducibility seriously at the software level. BoneJ1 documentation is kept online "for reproducibility purposes," BoneJ2 results were checked against BoneJ1 on test images, and code versions are archived on Zenodo with a DOI.<sup><a href="#s2">2</a></sup> The BoneJ page asks users to cite the specific release they used.<sup><a href="#s1">1</a></sup></p>
+  <p>What BoneJ does not do, according to the BoneJ2 paper, is automatically save the settings or results of a given analysis. Settings are documented on the plugin pages, and the macro recorder can capture commands if the user turns it on.<sup><a href="#s2">2</a></sup> The record of what was done to a particular scan is therefore as good as the user's habits.</p>
+  <p>Cognate makes the record the default. Every run writes a signed, chained run record containing a hash of the settings and hashes of the input files. When the user saves, the engine recomputes the input hashes and refuses if anything has changed since approval. The run record names the person who approved the settings. The methods paragraph is generated from the record using a fixed template, so the text in the paper matches what the software actually did. All of this is built today in the development build for the BV/TV pipeline.</p>
+  <p>With BoneJ, a lab hopes someone kept the macro and wrote down the threshold. With Cognate, the record sits in the results folder next to the numbers.</p>
+
+  <h2 id="privacy">Data privacy and where images live</h2>
+  <p>Here the two are closer than in any other section. BoneJ runs inside ImageJ or Fiji on the user's own computer, and nothing in its documentation sends images elsewhere.<sup><a href="#s1">1</a></sup> Cognate follows the same principle as a hard rule: images never leave the computer. Its engine runs locally on 127.0.0.1 and refuses file paths outside the folder the user chose. That is built today.</p>
+  <p>The reason this matters for Cognate in particular is the AI layer. Many AI tools send data to a remote service. Cognate's design keeps the images local, and the AI's job is limited to choosing a pipeline and settings, never computing a result.</p>
+
+  <h2 id="cost">Cost, licensing and access</h2>
+  <p>BoneJ is free and open source under the BSD 2-clause licence.<sup><a href="#s1">1</a></sup><sup><a href="#s5">5</a></sup> Anyone can download it, read the code and change it. That is a real advantage, and it is one reason BoneJ became a standard tool.</p>
+  <p>There is one exception. GPU-accelerated extensions in the <code>bonej-plus</code> package "are being rolled out on a pay-for-play basis," with payment through a token bought from the BoneJ shop and entered in the plugin; free trial tokens are available by contacting the project.<sup><a href="#s1">1</a></sup> BoneJ+ also needs an OpenCL environment and a suitable GPU.<sup><a href="#s1">1</a></sup> Thickness, Anisotropy, Ellipsoid Factor and Skeletonise are among the tools marked BoneJ+ on the current page.<sup><a href="#s1">1</a></sup></p>
+  <p>The BoneJ2 paper also raises a quieter cost: maintenance. It notes that ongoing maintenance of research software may not qualify for the grant funding that built it.<sup><a href="#s2">2</a></sup> BoneJ1 had to be rebuilt because its dependencies stopped being maintained.<sup><a href="#s2">2</a></sup> Labs that depend on any single academic tool carry some of that risk.</p>
+  <p>Cognate's price and licence are not set. It would be wrong to claim it will be cheaper or free. What can be said is that it is designed as one app across instruments, so a lab would not need a separate tool, with separate set-up and training, for micro-CT, histology, gels and plate assays.</p>
+
+  <h2 id="bonej-better">Where BoneJ is the better choice today</h2>
+  <p>A fair comparison has to say this plainly. Today, for most bone analysis, BoneJ is the better choice.</p>
+  <ul>
+    <li><strong>It exists and is published.</strong> BoneJ has a peer-reviewed paper from 2010 and a second from 2021.<sup><a href="#s3">3</a></sup><sup><a href="#s2">2</a></sup> Cognate is a development build tested only on synthetic scans.</li>
+    <li><strong>It is widely used and cited.</strong> Reviewers know it. Saying "measured with BoneJ" in a methods section needs no explanation.<sup><a href="#s2">2</a></sup></li>
+    <li><strong>It measures far more.</strong> Thickness, separation, anisotropy, connectivity, Ellipsoid Factor, skeleton analysis, fractal dimension, moments of inertia and slice geometry are all available now.<sup><a href="#s1">1</a></sup> Cognate has one micro-CT pipeline, for bone volume and BV/TV.</li>
+    <li><strong>It is open source and free.</strong> Users can inspect and modify the code under a permissive licence.<sup><a href="#s1">1</a></sup> Cognate's licence is not set.</li>
+    <li><strong>It is tested.</strong> BoneJ2 reports unit test coverage of more than 90% of lines and checks against BoneJ1 results.<sup><a href="#s2">2</a></sup></li>
+    <li><strong>It sits inside the ImageJ world.</strong> Users can combine BoneJ with every other ImageJ and Fiji plugin, and get help on the image.sc forum.<sup><a href="#s2">2</a></sup><sup><a href="#s5">5</a></sup></li>
+  </ul>
+  <p>If you need a trabecular thickness value for a paper this month, use BoneJ.</p>
+
+  <h2 id="validation">How Cognate will be checked</h2>
+  <p>Cognate's rule is that no pipeline counts until it has been validated against a trusted tool. For micro-CT bone measures, BoneJ is one of the natural references, alongside CTAn.</p>
+  <h3>The first milestone</h3>
+  <p>The first milestone is a comparison with CTAn on a real scan. It has not happened yet. Until it does, Cognate's BV/TV numbers should be treated as development output, not results.</p>
+  <h3>Why both 2D and 3D values</h3>
+  <p>Cognate's BV/TV pipeline reports both a voxel-count value and a marching-cubes style value, because CTAn uses voxel counts for its 2D measures and marching cubes for 3D TV and BV. BoneJ draws the same line. Its Area/Volume fraction "counts all the foreground voxels," while Surface fraction compares meshes, and the BoneJ page notes that the two give different results.<sup><a href="#s1">1</a></sup> That gives a clean plan for comparison: Cognate's voxel-count value against BoneJ's Area/Volume fraction, and its mesh-based value against BoneJ's Surface fraction, on the same binary image.</p>
+  <h3>Separating segmentation from measurement</h3>
+  <p>BoneJ's authors note that the plugins cannot check whether the binary image is correct.<sup><a href="#s2">2</a></sup> A fair test has to hold segmentation fixed. The plan is to feed the same binary stack to Cognate and to the reference tools, so that any difference reflects the measurement code. A second test can then compare Cognate's own thresholding step, as approved by a person, with the result of the usual manual route.</p>
+  <h3>Publishing the comparison</h3>
+  <p>The plan is to publish the comparison data and the run records, so others can repeat it. Until that is done, this article makes no claim that Cognate agrees with BoneJ or CTAn to any particular tolerance.</p>
+
+  <h2 id="conclusion">Conclusion</h2>
+  <p>BoneJ answered the question labs had in 2010: how to get standard bone measurements without expensive or opaque software. It answered it well, and BoneJ2 keeps that answer alive. It is free, published, tested and trusted.</p>
+  <p>Cognate is aimed at the question labs have now. The measurements are known. The slow, error-prone part is everything around them: thresholding image by image, clicking through dialogs, writing macros for batches, copying numbers out of a table, and reconstructing the methods months later. Cognate is designed to handle that work. A plain-language request is planned to be turned into a proposed pipeline by an AI model. Tested code does every calculation. A named person approves the settings on their own images. Every run is recorded with hashes of its inputs and settings, and the methods paragraph is written from that record. Images stay on the computer. One app is meant to cover micro-CT, histology, gels and plate assays rather than one tool per instrument.</p>
+  <p>Much of this is still a plan, and the article has tried to say so each time. The parts that exist today, the local engine, the approval step, the hashed run record and the generated methods text, show the direction. The next step is the one that matters most: checking Cognate's numbers against CTAn and BoneJ on real scans, in the open. If they agree, Cognate offers a faster and better-documented path to the same result. If they do not, the comparison will show where, and nothing will count until it is fixed.</p>
+<h2 id="references">References</h2>
+<div class="sources"><ol>
+  <li id="s1"><a href="https://imagej.net/plugins/bonej">BoneJ, ImageJ Wiki (imagej.net)</a></li>
+  <li id="s2"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC8063517">Domander R, Felder AA, Doube M. BoneJ2: refactoring established research software. Wellcome Open Research, 2021 (PMC8063517)</a></li>
+  <li id="s3"><a href="https://cvpd.github.io/publication/doube-2010">Doube M, et al. BoneJ: Free and extensible bone image analysis in ImageJ. Bone, 2010. doi:10.1016/j.bone.2010.08.023</a></li>
+  <li id="s4"><a href="https://imagej.net/imagej-wiki-static/BoneJ1">BoneJ1 (legacy), ImageJ Wiki static archive</a></li>
+  <li id="s5"><a href="https://www.github.com/bonej-org/BoneJ2">bonej-org/BoneJ2, GitHub repository</a></li>
+</ol></div>
+<p class="fine" style="margin-top:20px">Facts about BoneJ come only from the sources above, checked in December 2026. Where we say a source does not describe something, that means we did not find it there, not that BoneJ lacks it. Spot a mistake? <a class="tlink" href="contact.html">Tell us</a> and we&rsquo;ll fix it.</p>
+<p class="kicker" style="margin-top:48px">More comparisons</p><div class="chips"><a class="chip" href="vs-ctan.html">Cognate vs CTAn</a><a class="chip" href="vs-fiji.html">Cognate vs Fiji / ImageJ</a><a class="chip" href="vs-dragonfly.html">Cognate vs Dragonfly</a><a class="chip" href="vs-imaris.html">Cognate vs Imaris</a><a class="chip" href="vs-amira.html">Cognate vs Amira</a><a class="chip" href="vs-qupath.html">Cognate vs QuPath</a><a class="chip" href="compare.html">All tools in one table</a></div>
+</article>
 </div></section>
-<section><div class="wrap"><div class="night cta fade">
+<section class="endcta"><div class="wrap"><div class="night cta fade">
   <div><h2 class="display">See it for yourself.</h2><p style="margin-top:16px;max-width:460px">Try the review step in your browser, or read how a full run works.</p></div>
   <div class="acts"><a class="btn light lg" href="demo.html">Try the demo</a><a class="btn ghost lg" href="docs.html">Read the docs</a></div>
 </div></div></section>
@@ -57,7 +174,7 @@
     <nav class="foot-cols" aria-label="Footer">
       <div><p class="fh">Product</p><a href="omaha.html">Omaha</a><a href="pipelines.html">Pipelines</a><a href="demo.html">Demo</a><a href="roadmap.html">Roadmap</a></div>
       <div><p class="fh">Learn</p><a href="docs.html">Docs</a><a href="rules.html">Rules</a><a href="compare.html">All tools compared</a></div>
-      <div><p class="fh">Compare</p><a href="vs-ctan.html">vs CTAn</a><a href="vs-bonej.html">vs BoneJ</a><a href="vs-fiji.html">vs Fiji / ImageJ</a><a href="vs-dragonfly.html">vs Dragonfly</a><a href="vs-imaris.html">vs Imaris</a><a href="vs-amira.html">vs Amira</a><a href="vs-qupath.html">vs QuPath</a></div>
+      <div><p class="fh">Compare</p><a href="vs-ctan.html">Cognate vs CTAn</a><a href="vs-bonej.html">Cognate vs BoneJ</a><a href="vs-fiji.html">Cognate vs Fiji / ImageJ</a><a href="vs-dragonfly.html">Cognate vs Dragonfly</a><a href="vs-imaris.html">Cognate vs Imaris</a><a href="vs-amira.html">Cognate vs Amira</a><a href="vs-qupath.html">Cognate vs QuPath</a></div>
       <div><p class="fh">Contact</p><a href="contact.html">Get updates</a><a href="contact.html#lab">Tell us about your lab</a><a href="https://h-ardy.github.io/nod/">Nod, also by Hardy</a></div>
     </nav>
   </div>

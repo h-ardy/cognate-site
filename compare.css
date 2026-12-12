@@ -1,0 +1,7 @@
+/* Cognate vs <tool> long-read pages */
+.phead .byline{margin-top:20px;max-width:640px}
+.tblwrap{overflow-x:auto;margin:16px 0}
+.tblwrap .tbl{min-width:560px;margin:0}
+.doc .tblwrap .tbl td:first-child{font-family:var(--sans);font-size:14.5px;font-weight:600}
+.doc .sources{margin-top:12px}
+.doc .chips{margin-top:12px}

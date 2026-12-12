@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cognate vs CTAn: Cognate</title>
-<meta name="description" content="Cognate compared with CTAn: what each is for, cost and license, and the role of AI, with sources.">
+<meta name="description" content="CTAn is the established tool for SkyScan micro-CT bone analysis. Cognate, still in development, is designed to keep the measurements in tested code while removing the task lists, copying and hand-written methods that surround them.">
 <meta property="og:title" content="Cognate vs CTAn: Cognate">
 <meta property="og:description" content="Cognate compared with CTAn: what each is for, cost and license, and the role of AI, with sources.">
 <meta property="og:image" content="media/omaha-poster.jpg">
@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="compare.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -25,24 +26,150 @@
   </div>
 </header>
 <main id="main">
-<section class="phead"><div class="wrap fade"><p class="kicker">Compare</p><h1 class="display">Cognate vs CTAn.</h1><p class="lede">How Cognate sits next to CTAn. They do different jobs, and Cognate is built to be checked against the tools labs already trust.</p></div></section>
-<section class="tight"><div class="wrap">
-  <div class="scroll fade"><table class="tbl vs">
-    <thead><tr><th></th><th>Cognate Omaha</th><th>CTAn</th></tr></thead>
-    <tbody><tr><td>Made by</td><td>Hardy Wang</td><td>Bruker</td></tr><tr><td>What it&rsquo;s for</td><td>Guided analysis from raw scans to a checked result and methods text. Starts with micro-CT bone volume.</td><td>Micro-CT analysis for Bruker SkyScan scanners: 2D and 3D morphometry and densitometry.<sup><a href="#s1">1</a></sup></td></tr><tr><td>Cost and license</td><td>Not set. In development.</td><td>Bruker software. No price or license terms in the source.</td></tr><tr><td>Role of AI</td><td>Planned: an AI model reads your request and proposes the pipeline and settings. Today the app matches keywords. Code does every calculation either way.</td><td>Not described in the cited source.</td></tr><tr><td>Who approves results</td><td>A named person approves the settings on their own images before any result counts.</td><td>Not described in the cited source.</td></tr><tr><td>Methods write-up</td><td>Filled in from the signed run record.</td><td>Not described in the cited source.</td></tr></tbody></table></div>
-  <p class="fine fade">Facts about CTAn come only from the sources below, checked in December 2026. &ldquo;Not described in the cited source&rdquo; means we didn&rsquo;t find it there, not that CTAn lacks it. Spot a mistake? <a class="tlink" href="contact.html">Tell us</a> and we&rsquo;ll fix it.</p>
-</div></section>
+<section class="phead"><div class="wrap fade"><p class="kicker">Compare</p><h1 class="display">Cognate vs CTAn.</h1><p class="lede">CTAn is the established tool for SkyScan micro-CT bone analysis. Cognate, still in development, is designed to keep the measurements in tested code while removing the task lists, copying and hand-written methods that surround them.</p><p class="fine byline">A long read from the Cognate team. Sources checked December 2026. Cognate is in development and not yet released.</p></div></section>
+<section class="tight"><div class="wrap docs">
+<nav class="toc fade" aria-label="On this page"><p>Contents</p><a href="#abstract">Abstract</a><a href="#intro">Introduction</a><a href="#ctan">What CTAn is</a><a href="#cognate">What Cognate is</a><a href="#workflow">Workflow compared</a><a href="#efficiency">Efficiency</a><a href="#ai">AI-native by design</a><a href="#records">Reproducibility and records</a><a href="#privacy">Data privacy</a><a href="#cost">Cost and licensing</a><a href="#better">Where CTAn is better today</a><a href="#validation">How Cognate will be checked</a><a href="#conclusion">Conclusion</a><a href="#references">References</a></nav>
+<article class="doc fade">
+<h2 id="abstract">Abstract</h2>
+<p>CT-Analyser (CTAn) is Bruker's analysis program for SkyScan micro-CT data and a tool that many published bone studies rely on. It is capable and well established. It is also a manual instrument: a person draws regions of interest, picks thresholds, builds task lists, runs them in a batch manager, and then moves the numbers into a spreadsheet and writes the methods section by hand. This article compares that path with Cognate, a desktop app now in development that is designed to take a plain-language request, choose a tested pipeline and settings, ask a named person to approve them, compute every number in tested code, and write a signed run record and a methods paragraph. Cognate has not yet been compared with CTAn on a real scan. We describe what is built today, what is planned, where CTAn remains the better choice, and how the two will be checked against each other.</p>
 
-<section><div class="wrap"><div class="grid3 fade">
-  <div class="card"><span class="tag">CTAn</span><p>CTAn is Bruker&rsquo;s own analysis software for SkyScan micro-CT scans, with 2D and 3D morphometry and densitometry.<sup><a href="#s1">1</a></sup></p></div>
-  <div class="card"><span class="tag">Cognate</span><p>Cognate&rsquo;s first pipeline measures the same kind of thing, bone volume and BV/TV, and adds a review step, a signed run record and a methods paragraph.</p></div>
-  <div class="card"><span class="tag">Checking</span><p>CTAn is the reference for Cognate&rsquo;s first pipeline. Cognate will be run on the same scans with matched settings and the difference reported as it is. That comparison has not been run yet.</p></div>
-</div></div></section>
+<h2 id="intro">Introduction</h2>
+<p>Ask anyone who has run a micro-CT bone study where the time went, and the answer is rarely the scan. It is the hours afterward. Each sample has to be oriented, the region of interest has to be placed relative to a landmark such as the growth plate, a threshold has to be chosen and held constant, and the outputs have to be collected, checked and pasted into a statistics program.</p>
+<p>These steps matter scientifically, not only practically. Campbell and Sophocleous advise that one user should pick the threshold and keep it constant across a study, because differences in user choice can be larger than the experimental effect being measured.<sup><a href="#s8">8</a></sup> Christiansen found that voxel size and segmentation method change commonly reported trabecular outcomes by large amounts, and noted that thresholding methods are not consistent between groups and are not always clearly communicated.<sup><a href="#s11">11</a></sup> A multi-system study by Verdelis and colleagues found that trabecular thickness and number differed significantly between three scanner and software combinations, and concluded that absolute values should not be compared directly across systems.<sup><a href="#s10">10</a></sup></p>
+<p>So the problem is twofold. The work is slow, and the record of how the work was done is often incomplete. The 2010 guidelines from Bouxsein and colleagues set out which scan settings, image processing and segmentation details a paper should report, and a minimum set of outcome variables.<sup><a href="#s9">9</a></sup> Meeting those guidelines is a matter of bookkeeping, and bookkeeping done by hand is where errors creep in. Cognate is designed around both halves of that problem.</p>
 
-<section><div class="wrap"><div class="sources fade"><p class="kicker">Sources</p><ol><li id="s1"><a href="https://www.blue-scientific.com/bruker-micro-ct-software/">Bruker micro-CT software: CT-Analyser (CTAn), Blue Scientific (Bruker UK supplier)</a></li></ol></div>
-  <p class="kicker" style="margin-top:48px">More comparisons</p><div class="chips"><a class="chip" href="vs-bonej.html">Cognate vs BoneJ</a><a class="chip" href="vs-fiji.html">Cognate vs Fiji / ImageJ</a><a class="chip" href="vs-dragonfly.html">Cognate vs Dragonfly</a><a class="chip" href="vs-imaris.html">Cognate vs Imaris</a><a class="chip" href="vs-amira.html">Cognate vs Amira</a><a class="chip" href="vs-qupath.html">Cognate vs QuPath</a><a class="chip" href="compare.html">All tools in one table</a></div>
+<h2 id="ctan">What CTAn is</h2>
+<p>CTAn is Bruker's software for analysing data from SkyScan X-ray micro-CT scanners. Its distributor describes it as processing micro-CT datasets in 2D or 3D for morphometry and densitometry.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup> It sits in a family of Bruker programs: NRecon for reconstruction, DataViewer for viewing slices, CTvox for volume rendering and CTvol for surface rendering, which the SkyScan 1272 manual lists as preinstalled on the scanner workstation.<sup><a href="#s4">4</a></sup></p>
+<h3>How analysis is organised</h3>
+<p>Analysis in CTAn is built from plug-ins assembled into task lists under Custom Processing. A separate Batch Manager, called BatMan, runs those task lists across many datasets. In version 1.15 the batch results began updating live on screen, and task lists could be saved in a Collections tab.<sup><a href="#s1">1</a></sup> Version 1.18 added an option for BatMan to start automatically after reconstruction, along with plug-ins for anisotropic diffusion filtering, local orientation analysis and a seed-growing region tool.<sup><a href="#s2">2</a></sup> Earlier additions included Otsu and Ridler-Calvard automatic thresholds, watershed separation, and a faster multi-threaded 3D thickness and separation calculation.<sup><a href="#s1">1</a></sup></p>
+<h3>Density calibration</h3>
+<p>For bone mineral density, Bruker's method note MN9 describes scanning calcium hydroxyapatite phantom rods of known density, entering their measured attenuation values in CTAn's preferences, and reading density from the histogram plug-in, either interactively or in BatMan.<sup><a href="#s3">3</a></sup></p>
+<h3>How it measures</h3>
+<p>In the SkyScan software version used in the Verdelis study, BV/TV was listed as "directly measured / marching cubes method."<sup><a href="#s10">10</a></sup> This detail matters for any tool that wants to match CTAn, because a surface-based 3D volume and a simple 2D voxel count do not give identical numbers.</p>
+
+<h2 id="cognate">What Cognate is</h2>
+<p>Cognate is a desktop app for Mac and Windows that is being built to turn raw instrument data into checked measurements, figures and a methods paragraph. It is made by Hardy Wang, who works in a university osteoarthritis lab. The current development version is called Omaha. It is not released, and price and license are not set.</p>
+<p>Cognate is AI-native by design, but in a narrow and deliberate way. The plan is that a person types what they want, for example "trabecular BV/TV in the distal femur, same settings as last batch", and an AI model reads that request and chooses the pipeline and settings. The AI never produces a number. Every measurement comes from tested code, and a named person must approve the settings on their own images before any result counts.</p>
+<h3>Built today</h3>
+<p>The development build has been tested on synthetic test scans only. It includes a desktop window with a local Python engine that listens only on the computer itself; a folder picker, with the engine refusing any path outside the chosen folder; a micro-CT bone volume and BV/TV pipeline; a set-up screen for adjusting settings; an approval step; a save step that recomputes the input file hashes and refuses to save if anything changed; a results folder containing a run record and a methods paragraph written from a fixed template; and a 3D view of the segmented bone, which is for looking only and produces no numbers.</p>
+<p>The BV/TV pipeline reports both a 2D voxel-count value and a 3D marching-cubes style value. It does this on purpose, so that its numbers can be lined up against the corresponding CTAn outputs.</p>
+<p>Today, requests are matched by keyword. The AI model that reads plain language is planned, not built.</p>
+<h3>Planned</h3>
+<p>Specifications are written, with no code yet, for a micro-CT 3D render, histology scoring assist (OARSI and Mankin), gel electrophoresis, and then western blot, qPCR, ELISA, stained area and cell counting. The point is one app across instruments, rather than one program per instrument.</p>
+
+<h2 id="workflow">Workflow compared</h2>
+<p>The clearest way to compare the two is to follow one sample from reconstructed slices to a reported number.</p>
+<h3>The CTAn path</h3>
+<p>The Walker et al. Bio-protocol for measuring bone volume at multiple densities is a careful, published example of a CTAn workflow, and it is worth reading in full.<sup><a href="#s7">7</a></sup> In outline:</p>
+<ol>
+<li>Reconstruct in NRecon with chosen smoothing, ring artefact and beam hardening settings.</li>
+<li>Open each scan in DataViewer, orient the femur by hand in three planes, and save a new dataset.</li>
+<li>In CTAn, find the distal end, proximal end and growth plate slices by eye, and calculate femur length.</li>
+<li>Compute the region of interest boundaries as percentages of that length, draw elliptical regions on the top and bottom slices, let CTAn interpolate between them, then scroll through every slice to check.</li>
+<li>Build a task list for multilevel Otsu thresholding, run it on control samples in BatMan, and average the thresholds.</li>
+<li>Convert each threshold to density using the Bone Mineral Density tab and the calibration phantoms.</li>
+<li>Build and reload separate task lists for low, mid and high density ranges, and run them in BatMan, which the authors note "will take some hours, depending on the number of samples."</li>
+<li>Copy BV/TV from the output CSV files into Excel, convert slice numbers to distances, and plot and test in Prism.</li>
+</ol>
+<p>Every one of these steps is reasonable. Several are manual and repeated per sample. The settings live in task list files, the region positions live in the user's notes, and the link between a number in Prism and the exact settings that produced it is kept by the person, not the software.</p>
+<h3>The Cognate path, as designed</h3>
+<ol>
+<li>Choose the folder of scans. (Built.)</li>
+<li>Type the request. Today a keyword match picks the BV/TV pipeline; the plan is for an AI model to read the full sentence and propose the pipeline and settings.</li>
+<li>Review the proposed settings on your own images in the set-up screen and adjust them. (Built.)</li>
+<li>Approve as a named person. (Built.)</li>
+<li>Cognate runs the same settings across the batch, records file hashes and a settings hash, and writes results, a run record and a methods paragraph to a results folder. (Built for the BV/TV pipeline, on synthetic scans.)</li>
+</ol>
+<p>Automatic orientation and landmark-based region placement of the kind Walker et al. do by hand are not built in Cognate. They are the kind of step Cognate is designed to absorb into a pipeline over time, with the person checking the result rather than producing it.</p>
+
+<h2 id="efficiency">Efficiency: where the time goes</h2>
+<p>We will not quote speedups. Cognate has not been timed against CTAn on real data, and any number here would be invented. What we can do is point to where the time goes in a CTAn study and say how Cognate is designed to remove it.</p>
+<h3>Building and maintaining task lists</h3>
+<p>In CTAn, batch work means assembling plug-ins into a task list, saving it, and running it in BatMan.<sup><a href="#s1">1</a></sup> Walker et al. build one list to find thresholds and three more for the density ranges, reloading each in turn.<sup><a href="#s7">7</a></sup> That is real expertise, and it has to be learned. In Cognate, the pipeline is the unit. The plan is that you say what you want and the AI selects a pipeline whose steps are already written and tested. You review settings, not plumbing.</p>
+<h3>Bookkeeping between programs</h3>
+<p>The Walker workflow passes through NRecon, DataViewer, CTAn, BatMan, Excel and Prism.<sup><a href="#s7">7</a></sup> Each hand-off is a chance to paste the wrong column or lose track of which settings went with which file. Cognate is designed to keep measurement, record and methods text together in one results folder, so there is less to copy and less to reconcile.</p>
+<h3>Keeping settings constant</h3>
+<p>Campbell and Sophocleous stress holding one threshold constant across a study.<sup><a href="#s8">8</a></sup> In CTAn, that consistency depends on the user loading the right task list each time. Cognate applies the same approved settings across a batch and stores a hash of them, so a change cannot slip in unnoticed.</p>
+<h3>Writing it up</h3>
+<p>Turning a run into a methods section that meets the Bouxsein guidelines takes time and care.<sup><a href="#s9">9</a></sup> Cognate already writes a methods paragraph from a fixed template using the settings that were actually applied. The person still reads and edits it, but they start from a correct draft rather than a blank page.</p>
+
+<h2 id="ai">AI-native by design</h2>
+<p>None of the CTAn sources reviewed for this article describe machine learning or AI features in CTAn. Its automation is rule-based: automatic thresholds such as Otsu and Ridler-Calvard, and batch execution of saved task lists, including a start-after-reconstruction option.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup> That is a sound, transparent design, and we do not suggest otherwise.</p>
+<p>Cognate starts from a different question. In 2026, a lab can reasonably expect software to understand a sentence. The design question is where to put that capability so that it saves time without putting a single number at risk. Cognate's answer is to give the AI one job: read the request and choose the pipeline and settings. Tested code does every calculation. A named person approves the settings on their own images. The run record captures what was chosen and by whom.</p>
+<p>This is different from adding a chat window to an existing program. The approval step, the hashing and the methods template were built first, so that when the language model arrives it slots into a structure that already constrains it. To be clear, that model is not built yet. Today Cognate matches requests by keyword.</p>
+<p>A second planned feature, called Assist, would be off by default and could operate other apps one approved step at a time, with every step logged. It would never produce measurements. In a lab that keeps CTAn for some tasks, Assist is meant to reduce clicking in that program without taking over its role.</p>
+
+<h2 id="records">Reproducibility, records and the methods section</h2>
+<p>Verdelis and colleagues found that some trabecular outcomes differed by more than twofold between scanner and software systems, and recommended relative comparisons within one system over absolute comparisons across systems.<sup><a href="#s10">10</a></sup> Christiansen showed that voxel size and segmentation method shift results substantially.<sup><a href="#s11">11</a></sup> The practical lesson is that a number means little without its settings attached.</p>
+<p>CTAn produces result files from its analyses, and BatMan writes outputs per dataset.<sup><a href="#s7">7</a></sup> Linking those outputs back to the exact task list version, threshold and region used is left to the lab's own discipline.</p>
+<p>Cognate makes that link part of the software. Every run is logged in a signed, chained run record that includes a hash of the settings and hashes of each input file. When results are saved, Cognate recomputes the input hashes and refuses to save if any file changed since approval. The record names the person who approved. The methods paragraph is generated from the same record, so the text and the numbers cannot drift apart. This is built today for the BV/TV pipeline.</p>
+<p>The goal is that a reviewer, a new student, or the same researcher two years later can open a results folder and see what was done, to which files, with which settings, approved by whom.</p>
+
+<h2 id="privacy">Data privacy and where images live</h2>
+<p>CTAn runs locally. The SkyScan 1272 manual describes the analysis software running on the scanner's Windows workstation, and the distributor notes the programs can also run on a lab's own desktop or notebook computers.<sup><a href="#s4">4</a></sup><sup><a href="#s5">5</a></sup> On this point the two tools agree.</p>
+<p>Cognate keeps images on the computer as a product rule. Its engine runs on the local machine only and refuses paths outside the folder the user chose. Adding an AI model does not change this rule; the plan is that the model works from the request and settings, and images never leave the computer. For labs handling unpublished data, that matters as much as speed.</p>
+
+<h2 id="cost">Cost, licensing and access</h2>
+<p>CTAn is supplied with SkyScan systems. The SkyScan 1272 manual lists it among the software preinstalled on the scanner workstation, and DirectIndustry describes it as bundled with SkyScan scanners.<sup><a href="#s4">4</a></sup><sup><a href="#s5">5</a></sup> We could not find a public price for a stand-alone CTAn license. Bruker's online store does sell paid license packages for its micro-CT software, for example a network-based NRecon upgrade license for existing installations.<sup><a href="#s6">6</a></sup> Some Bruker method notes are available only to registered Bruker users.<sup><a href="#s2">2</a></sup> The sources describe a Windows environment.<sup><a href="#s4">4</a></sup><sup><a href="#s6">6</a></sup></p>
+<p>Cognate's price and license have not been set. It is being built for both Mac and Windows, and as one app across instrument types rather than a program tied to one scanner family. Until pricing exists, we make no cost comparison.</p>
+
+<h2 id="better">Where CTAn is the better choice today</h2>
+<p>For any study that needs to run now, CTAn is the better choice. That is not a close call.</p>
+<ul>
+<li><strong>It exists and is established.</strong> CTAn has been used in published bone research for many years, including the protocols and studies cited here.<sup><a href="#s7">7</a></sup><sup><a href="#s8">8</a></sup><sup><a href="#s12">12</a></sup> Cognate is not released and has been tested only on synthetic scans.</li>
+<li><strong>It covers far more.</strong> CTAn offers cortical analysis, density calibration with phantoms, individual object analysis, local orientation, watershed separation, many filters and more.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup><sup><a href="#s3">3</a></sup> Cognate has one pipeline, BV/TV.</li>
+<li><strong>It fits the scanner.</strong> CTAn ships with the SkyScan workstation alongside reconstruction and rendering tools, and BatMan can start right after reconstruction.<sup><a href="#s2">2</a></sup><sup><a href="#s4">4</a></sup></li>
+<li><strong>It gives experts full control.</strong> Researchers who want to design novel analyses step by step, like the multi-density method of Walker et al., can do so in CTAn's task lists.<sup><a href="#s7">7</a></sup> Cognate's pipelines are deliberately narrower.</li>
+<li><strong>It has vendor support and method notes.</strong> Bruker publishes method notes such as MN9 on density calibration.<sup><a href="#s3">3</a></sup></li>
+</ul>
+<p>Cognate is aimed at the large share of routine analysis that follows a known recipe, where the cost is clicking, copying and record-keeping rather than method design.</p>
+
+<h2 id="validation">How Cognate will be checked against CTAn</h2>
+<p>Cognate's rule is that no pipeline counts until it has been validated against a trusted tool. For micro-CT, that tool is CTAn.</p>
+<p>The first milestone is a comparison on a real scan: the same reconstructed dataset, the same region and the same threshold, analysed in CTAn and in Cognate, with BV/TV and its components compared. Because CTAn's 3D volumes are surface-based in the version reported by Verdelis et al.,<sup><a href="#s10">10</a></sup> Cognate reports both a 2D voxel-count value and a 3D marching-cubes style value, so that like is compared with like. The comparison will be reported whether or not the numbers agree, along with the reasons for any difference.</p>
+<p>Beyond that first scan, the plan is to repeat the check across samples and across the outcomes that Bouxsein et al. list as the minimum for trabecular bone: bone volume fraction, trabecular number, thickness and separation.<sup><a href="#s9">9</a></sup> Only BV/TV is built today. Each further pipeline will go through the same gate before its numbers count.</p>
+<p>Until that comparison is published, Cognate should not be used for reported results.</p>
+
+<h2 id="conclusion">Conclusion</h2>
+<p>CTAn is a capable, validated tool that gives an expert detailed control over micro-CT analysis. Its cost is not in what it can measure but in how much of the surrounding work is left to the person: placing regions, keeping thresholds constant, managing task lists, moving numbers between programs, and writing a methods section that matches what was actually done. The literature shows that those choices change results, and that they are not always reported clearly.<sup><a href="#s10">10</a></sup><sup><a href="#s11">11</a></sup></p>
+<p>Cognate is designed for 2026 rather than adapted to it. An AI model is planned to read a plain request and choose the pipeline and settings. Tested code computes every number. A named person approves. Every run is signed, hashed and chained, and the methods paragraph comes from the same record. Images stay on the computer. One app is meant to cover micro-CT, histology, gels and more, instead of one program per instrument.</p>
+<p>Much of that is built for one pipeline on synthetic data, and much is still a plan. The next honest step is to put Cognate and CTAn side by side on a real scan and publish what happens.</p>
+
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th></th><th>CTAn</th><th>Cognate (in development)</th></tr></thead>
+<tbody>
+<tr><td>Status</td><td>Released, used in published studies</td><td>Not released; tested on synthetic scans</td></tr>
+<tr><td>Scope</td><td>Micro-CT morphometry and densitometry, many plug-ins</td><td>BV/TV built; other instruments planned</td></tr>
+<tr><td>Setting up a batch</td><td>Build task lists, run in BatMan</td><td>Type a request; AI choice of pipeline planned (keyword match today)</td></tr>
+<tr><td>Who computes numbers</td><td>CTAn algorithms</td><td>Tested code; AI never produces a number</td></tr>
+<tr><td>Approval</td><td>Not described in sources</td><td>Named person approves settings (built)</td></tr>
+<tr><td>Run record</td><td>Result files; linking to settings is up to the lab</td><td>Signed, chained record with settings and file hashes (built)</td></tr>
+<tr><td>Methods text</td><td>Written by hand</td><td>Generated from the run record (built, fixed template)</td></tr>
+<tr><td>Where images live</td><td>Local workstation</td><td>Local computer only</td></tr>
+<tr><td>Platform</td><td>Windows workstation per sources</td><td>Mac and Windows (planned release)</td></tr>
+<tr><td>Price</td><td>Supplied with SkyScan systems; no public stand-alone price found</td><td>Not set</td></tr>
+</tbody>
+</table></div>
+<h2 id="references">References</h2>
+<div class="sources"><ol>
+  <li id="s1"><a href="https://www.blue-scientific.com/bruker-micro-ct-software/">Bruker Micro-CT Software: CT-Analyser (CTAn), new features in v1.15, Blue Scientific</a></li>
+  <li id="s2"><a href="https://blue-scientific.com/bruker-ctan-micro-ct-software/">Bruker CTAn Micro-CT Software: New Features in v.1.18, Blue Scientific</a></li>
+  <li id="s3"><a href="https://www.med.nagasaki-u.ac.jp/generes/machine/SkyScan%20phantoms.pdf">Method Note MN9: HU and BMD calibration in Bruker-MicroCT CT-analyser, Bruker microCT (2013)</a></li>
+  <li id="s4"><a href="https://research.rutgers.edu/sites/default/files/2022-02/1272_UserManual_v1_2.pdf">SkyScan 1272 User Manual v1.2, Bruker microCT (2018)</a></li>
+  <li id="s5"><a href="https://www.directindustry.com/prod/bruker-axs/product-30028-1821183.html">Visualization software CT-analyser / CT-volume, Bruker AXS listing, DirectIndustry</a></li>
+  <li id="s6"><a href="https://store.bruker.com/software/microct">MicroCT Software, Bruker Store</a></li>
+  <li id="s7"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC7953249">Walker EC, McGregor NE, Chan ASM, Sims NA. Measuring Bone Volume at Multiple Densities by Micro-computed Tomography. Bio-protocol 2021;11(1):e3873</a></li>
+  <li id="s8"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4140449">Campbell GM, Sophocleous A. Quantitative analysis of bone and soft tissue by micro-computed tomography: applications to ex vivo and in vivo studies. BoneKEy Reports 2014;3:564</a></li>
+  <li id="s9"><a href="https://pubmed.ncbi.nlm.nih.gov/20533309/">Bouxsein ML, Boyd SK, Christiansen BA, Guldberg RE, Jepsen KJ, M&uuml;ller R. Guidelines for assessment of bone microstructure in rodents using micro-computed tomography. J Bone Miner Res 2010;25(7):1468-86</a></li>
+  <li id="s10"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3391301">Verdelis K, et al. MicroCT Morphometry Analysis of Mouse Cancellous Bone: Intra- and Inter-system Reproducibility. Bone 2011;49(3):580-7</a></li>
+  <li id="s11"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4926804">Christiansen BA. Effect of micro-computed tomography voxel size and segmentation method on trabecular bone microstructure measures in mice. 2016, doi:10.1016/j.bonr.2016.05.006</a></li>
+  <li id="s12"><a href="https://journals.viamedica.pl/folia_morphologica/article/view/FM.2014.0064/34247">Leszczy&nacute;ski B, et al. Three dimensional visualisation and morphometry of bone samples studied in microcomputed tomography (micro-CT). Folia Morphologica 2014;73(4):422-8</a></li>
+</ol></div>
+<p class="fine" style="margin-top:20px">Facts about CTAn come only from the sources above, checked in December 2026. Where we say a source does not describe something, that means we did not find it there, not that CTAn lacks it. Spot a mistake? <a class="tlink" href="contact.html">Tell us</a> and we&rsquo;ll fix it.</p>
+<p class="kicker" style="margin-top:48px">More comparisons</p><div class="chips"><a class="chip" href="vs-bonej.html">Cognate vs BoneJ</a><a class="chip" href="vs-fiji.html">Cognate vs Fiji / ImageJ</a><a class="chip" href="vs-dragonfly.html">Cognate vs Dragonfly</a><a class="chip" href="vs-imaris.html">Cognate vs Imaris</a><a class="chip" href="vs-amira.html">Cognate vs Amira</a><a class="chip" href="vs-qupath.html">Cognate vs QuPath</a><a class="chip" href="compare.html">All tools in one table</a></div>
+</article>
 </div></section>
-<section><div class="wrap"><div class="night cta fade">
+<section class="endcta"><div class="wrap"><div class="night cta fade">
   <div><h2 class="display">See it for yourself.</h2><p style="margin-top:16px;max-width:460px">Try the review step in your browser, or read how a full run works.</p></div>
   <div class="acts"><a class="btn light lg" href="demo.html">Try the demo</a><a class="btn ghost lg" href="docs.html">Read the docs</a></div>
 </div></div></section>
@@ -57,7 +184,7 @@
     <nav class="foot-cols" aria-label="Footer">
       <div><p class="fh">Product</p><a href="omaha.html">Omaha</a><a href="pipelines.html">Pipelines</a><a href="demo.html">Demo</a><a href="roadmap.html">Roadmap</a></div>
       <div><p class="fh">Learn</p><a href="docs.html">Docs</a><a href="rules.html">Rules</a><a href="compare.html">All tools compared</a></div>
-      <div><p class="fh">Compare</p><a href="vs-ctan.html">vs CTAn</a><a href="vs-bonej.html">vs BoneJ</a><a href="vs-fiji.html">vs Fiji / ImageJ</a><a href="vs-dragonfly.html">vs Dragonfly</a><a href="vs-imaris.html">vs Imaris</a><a href="vs-amira.html">vs Amira</a><a href="vs-qupath.html">vs QuPath</a></div>
+      <div><p class="fh">Compare</p><a href="vs-ctan.html">Cognate vs CTAn</a><a href="vs-bonej.html">Cognate vs BoneJ</a><a href="vs-fiji.html">Cognate vs Fiji / ImageJ</a><a href="vs-dragonfly.html">Cognate vs Dragonfly</a><a href="vs-imaris.html">Cognate vs Imaris</a><a href="vs-amira.html">Cognate vs Amira</a><a href="vs-qupath.html">Cognate vs QuPath</a></div>
       <div><p class="fh">Contact</p><a href="contact.html">Get updates</a><a href="contact.html#lab">Tell us about your lab</a><a href="https://h-ardy.github.io/nod/">Nod, also by Hardy</a></div>
     </nav>
   </div>
