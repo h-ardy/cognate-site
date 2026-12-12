@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cognate vs Dragonfly: Cognate</title>
-<meta name="description" content="Cognate compared with Dragonfly: what each is for, cost and license, and the role of AI, with sources.">
+<meta name="description" content="Dragonfly is a mature image analysis platform with real AI for segmentation. Cognate, still in development, puts AI somewhere else: in turning a scientist's plain question into a validated, recorded, approved measurement.">
 <meta property="og:title" content="Cognate vs Dragonfly: Cognate">
 <meta property="og:description" content="Cognate compared with Dragonfly: what each is for, cost and license, and the role of AI, with sources.">
 <meta property="og:image" content="media/omaha-poster.jpg">
@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="compare.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -25,24 +26,128 @@
   </div>
 </header>
 <main id="main">
-<section class="phead"><div class="wrap fade"><p class="kicker">Compare</p><h1 class="display">Cognate vs Dragonfly.</h1><p class="lede">How Cognate sits next to Dragonfly. They do different jobs, and Cognate is built to be checked against the tools labs already trust.</p></div></section>
-<section class="tight"><div class="wrap">
-  <div class="scroll fade"><table class="tbl vs">
-    <thead><tr><th></th><th>Cognate Omaha</th><th>Dragonfly</th></tr></thead>
-    <tbody><tr><td>Made by</td><td>Hardy Wang</td><td>Comet Technologies</td></tr><tr><td>What it&rsquo;s for</td><td>Guided analysis from raw scans to a checked result and methods text. Starts with micro-CT bone volume.</td><td>3D image analysis and visualization.<sup><a href="#s1">1</a></sup></td></tr><tr><td>Cost and license</td><td>Not set. In development.</td><td>Free academic license for non-commercial research; commercial annual or perpetual licenses.<sup><a href="#s1">1</a></sup></td></tr><tr><td>Role of AI</td><td>Planned: an AI model reads your request and proposes the pipeline and settings. Today the app matches keywords. Code does every calculation either way.</td><td>Not covered by the licensing source.</td></tr><tr><td>Who approves results</td><td>A named person approves the settings on their own images before any result counts.</td><td>Not described in the cited source.</td></tr><tr><td>Methods write-up</td><td>Filled in from the signed run record.</td><td>Not described in the cited source.</td></tr></tbody></table></div>
-  <p class="fine fade">Facts about Dragonfly come only from the sources below, checked in December 2026. &ldquo;Not described in the cited source&rdquo; means we didn&rsquo;t find it there, not that Dragonfly lacks it. Spot a mistake? <a class="tlink" href="contact.html">Tell us</a> and we&rsquo;ll fix it.</p>
-</div></section>
+<section class="phead"><div class="wrap fade"><p class="kicker">Compare</p><h1 class="display">Cognate vs Dragonfly.</h1><p class="lede">Dragonfly is a mature image analysis platform with real AI for segmentation. Cognate, still in development, puts AI somewhere else: in turning a scientist's plain question into a validated, recorded, approved measurement.</p><p class="fine byline">A long read from the Cognate team. Sources checked December 2026. Cognate is in development and not yet released.</p></div></section>
+<section class="tight"><div class="wrap docs">
+<nav class="toc fade" aria-label="On this page"><p>Contents</p><a href="#abstract">Abstract</a><a href="#intro">Introduction</a><a href="#tool">What Dragonfly is</a><a href="#cognate">What Cognate is</a><a href="#workflow">Workflow compared</a><a href="#efficiency">Efficiency</a><a href="#ai">AI-native by design</a><a href="#repro">Reproducibility</a><a href="#privacy">Data privacy</a><a href="#cost">Cost and licensing</a><a href="#better">Where Dragonfly is better</a><a href="#validation">How Cognate will be checked</a><a href="#conclusion">Conclusion</a><a href="#references">References</a></nav>
+<article class="doc fade">
+<h2 id="abstract">Abstract</h2>
+<p>Dragonfly, sold by Comet Technologies and originally developed at Object Research Systems,<sup><a href="#s11">11</a></sup> is a mature desktop platform for 2D, 3D and 4D image analysis, with classical segmentation tools, trained deep learning models, Python macros and a separately licensed Bone Analysis module for micro-CT.<sup><a href="#s1">1</a></sup><sup><a href="#s5">5</a></sup> Cognate is a desktop app in development that takes a different route from raw lab data to a reported number. It is designed so that an AI model reads a plain-language request and chooses a validated pipeline and its settings, while tested code does every calculation, a named person approves the settings, and every run is written to a signed record with a methods paragraph. We compare the two step by step for a bone micro-CT measurement, including where Dragonfly is the stronger choice today. Cognate has not yet been compared with any reference tool on a real scan, and we make no claims about its speed.</p>
 
-<section><div class="wrap"><div class="grid3 fade">
-  <div class="card"><span class="tag">Dragonfly</span><p>Dragonfly 3D World is 3D image analysis and visualization software from Comet Technologies, with a free license for non-commercial academic research.<sup><a href="#s1">1</a></sup></p></div>
-  <div class="card"><span class="tag">Cognate</span><p>Cognate focuses on a short path from scan folder to approved number and methods text, rather than a full 3D workstation.</p></div>
-  <div class="card"><span class="tag">Checking</span><p>No Cognate pipeline is checked against Dragonfly yet.</p></div>
-</div></div></section>
+<h2 id="intro">Introduction</h2>
+<p>Most labs that measure bone from micro-CT already have software that can do the math. The problem is rarely the math. It is everything around it: deciding which tool to open, finding the right dialog, choosing a threshold, remembering what was chosen last month, repeating the same steps for forty specimens, copying numbers into a spreadsheet, and then writing a methods paragraph from memory when the paper is due.</p>
+<p>Large general-purpose platforms are built to let an expert do almost anything with an image. That flexibility is real and valuable. It also means the user carries the burden of turning a question ("what is BV/TV in the proximal tibia for these twelve mice?") into a sequence of manual operations. Dragonfly is a good example of this kind of platform, and a good one. Its documentation describes a bone workflow of reorienting, cropping, filtering, segmenting, refining, filling, separating cortical from trabecular bone, and then computing indices.<sup><a href="#s6">6</a></sup> Each step is sensible, and each is a place where a person has to click, choose and remember.</p>
+<p>Cognate starts from the other end: the scientist's question is the input, and the app's job is to turn it into a validated pipeline, wait for approval, and keep a complete record.</p>
 
-<section><div class="wrap"><div class="sources fade"><p class="kicker">Sources</p><ol><li id="s1"><a href="https://comet.tech/dragonfly/products/license-models">Dragonfly license models, Comet Technologies</a></li></ol></div>
-  <p class="kicker" style="margin-top:48px">More comparisons</p><div class="chips"><a class="chip" href="vs-ctan.html">Cognate vs CTAn</a><a class="chip" href="vs-bonej.html">Cognate vs BoneJ</a><a class="chip" href="vs-fiji.html">Cognate vs Fiji / ImageJ</a><a class="chip" href="vs-imaris.html">Cognate vs Imaris</a><a class="chip" href="vs-amira.html">Cognate vs Amira</a><a class="chip" href="vs-qupath.html">Cognate vs QuPath</a><a class="chip" href="compare.html">All tools in one table</a></div>
+<h2 id="tool">What Dragonfly is</h2>
+<p>Comet Technologies describes Dragonfly as an AI-driven image processing platform for scientific visualization, segmentation, measurement and reporting, handling 2D, 3D and 4D data and used in both academia and industry. The current product line is marketed as Dragonfly 3D World.<sup><a href="#s1">1</a></sup> Automation is available through macros, Python scripting and plug-ins.<sup><a href="#s1">1</a></sup></p>
+<h3>Bone Analysis module</h3>
+<p>For bone, Dragonfly offers a separately licensed Bone Analysis module, described as "a pre-clinical research application designed for the evaluation of high-resolution micro-CT image data of bone specimens." It computes global morphometric indices based on Bouxsein et al. (2010), slice-by-slice measurements for a region of interest, and 3D maps of anisotropy and volume fraction, with results exported as CSV files. The documentation says it requires a high-performance workstation with 32 GB of RAM or more.<sup><a href="#s5">5</a></sup> The indices include TV, BV and BV/TV, cortical and trabecular thickness, trabecular spacing, cortical area measures, surfaces, perimeters and two anisotropy measures (MIL and SVD).<sup><a href="#s7">7</a></sup></p>
+<h3>Deep learning and segmentation AI</h3>
+<p>Dragonfly has had deep learning for years. A 2018 conference paper by the developers described Dragonfly as a platform that takes Keras-format convolutional neural networks running on TensorFlow, so that users can train and apply them inside the application, with the stated aim of making this "user-friendly for microscopists and other image scientists."<sup><a href="#s11">11</a></sup> Today the Deep Learning Tool lets a user train semantic segmentation models such as U-Net, DeepLabV3+ or FC-DenseNet on labeled data.<sup><a href="#s8">8</a></sup> The Segmentation Wizard lets a user paint classes on a few frames and then trains classical machine learning or deep learning models from those labels.<sup><a href="#s9">9</a></sup> In December 2025 Comet announced integration of Meta AI's Segment Anything Model for one-click annotation, saying it lets users isolate features "without manual thresholding or model training."<sup><a href="#s12">12</a></sup> Deep learning in Dragonfly requires a dedicated Nvidia GPU (CUDA compute capability 3.5 or higher, with 6 GB of VRAM or more recommended).<sup><a href="#s13">13</a></sup></p>
+<p>Dragonfly does not lack AI. The difference with Cognate is what the AI is for.</p>
+
+<h2 id="cognate">What Cognate is</h2>
+<p>Cognate is a desktop app for Mac and Windows, aimed at research labs, that turns raw instrument data into checked measurements, figures and a methods paragraph. It is being made by Hardy Wang, who works in a university osteoarthritis lab. It is in development. The current development version is called Omaha. Price and license have not been set.</p>
+<p>The design rests on a few fixed rules. Every number comes from tested code. The AI only picks the pipeline and settings; it never produces a number. Images never leave the computer. A named person approves the settings on their own images before any result counts. Every run is logged in a signed, chained run record that includes a hash of the settings and hashes of the input files. A batch uses the same settings throughout. Each pipeline must be validated against a trusted tool, such as CTAn or ImageJ, before it counts.</p>
+<h3>What exists today</h3>
+<p>The development build has been tested on synthetic test scans only. It has a desktop window with a local Python engine that listens only on the computer itself. The user picks a folder, and the engine refuses paths outside it. There is one pipeline: micro-CT bone volume and BV/TV. It reports both a 2D voxel-count value and a 3D marching-cubes style value, because CTAn computes 3D TV and BV with marching cubes and 2D values from voxel counts. There is a set-up screen for adjusting settings, an approval step, and a save step that recomputes the input hashes and refuses to save if any input changed. Results go to a folder with the run record and a methods paragraph built from a fixed template. A 3D view shows the segmented bone for inspection only; no numbers come from it.</p>
+<p>Today, requests are matched by keyword. The AI model that will read plain-language requests is planned, not built. The comparison with CTAn on a real scan has not been done yet and is the first milestone. Other pipelines (3D render, histology scoring assist, gels, then western blot, qPCR, ELISA, stained area, cell counting) are specified but not coded.</p>
+
+<h2 id="workflow">Workflow compared</h2>
+<p>Take one concrete task: BV/TV in a trabecular region for a set of mouse femur scans.</p>
+<h3>In Dragonfly</h3>
+<p>Following the vendor's Bone Analysis workflow, the user may reorient the scan, crop it, and filter it to reduce noise. They then produce an initial bone segmentation, which the documentation lists as required, and refine it by removing unwanted objects and sealing the region of interest. Inside the Bone Analysis module they fill the segmentation, let the module identify cortical and trabecular bone, and compute indices.<sup><a href="#s6">6</a></sup> On the measurement screen they pick the filled bone, cortical and trabecular ROIs from drop-down lists, check or enter an expected maximum trabecular thickness, choose the measurements, click Compute, and export to CSV.<sup><a href="#s7">7</a></sup></p>
+<p>For a second specimen, the user repeats the process or records a macro. Dragonfly's macro recorder captures each step as the user performs it and can play them back "with a single action, unless a user input is required," pausing where input is needed. Macros are Python files that can be edited, and the Macro Builder can combine macros for batching.<sup><a href="#s10">10</a></sup> That is capable, but someone has to build and maintain the macro, and the record is spread across macro file, session and CSV.</p>
+<h3>In Cognate (as designed)</h3>
+<p>The user picks a folder and types a request such as "BV/TV for the distal femur trabecular region in these scans." The planned AI model reads this and proposes a validated pipeline with settings. Today a keyword match does this step. The set-up screen shows the proposed settings on the user's own images. The user adjusts if needed and approves, by name. The same settings run across the batch. The app saves results, a run record with settings and input hashes, and a methods paragraph. If an input file has changed between approval and saving, the save is refused.</p>
+
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th>Step</th><th>Dragonfly (documented)</th><th>Cognate (status)</th></tr></thead>
+<tbody>
+<tr><td>Choose what to do</td><td>User navigates tools and dialogs</td><td>Plain-language request (AI planned; keyword match today)</td></tr>
+<tr><td>Segmentation</td><td>Classical tools, trained models, SAM<sup><a href="#s8">8</a></sup><sup><a href="#s12">12</a></sup></td><td>Fixed, tested pipeline code (built for BV/TV only)</td></tr>
+<tr><td>Bone indices</td><td>Wide set incl. anisotropy and cortical measures<sup><a href="#s7">7</a></sup></td><td>BV, TV, BV/TV only (built)</td></tr>
+<tr><td>Batch</td><td>Macros in Python, Macro Builder<sup><a href="#s10">10</a></sup></td><td>Same approved settings across a batch (design rule)</td></tr>
+<tr><td>Approval</td><td>Not a defined step in the docs we read</td><td>Named person approves settings (built)</td></tr>
+<tr><td>Run record</td><td>CSV export, macro files<sup><a href="#s7">7</a></sup></td><td>Signed, chained record with hashes (built)</td></tr>
+<tr><td>Methods text</td><td>Written by the user</td><td>Generated from a fixed template (built)</td></tr>
+<tr><td>Validation vs. reference</td><td>Published and in use</td><td>Not yet done on a real scan</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="efficiency">Efficiency: where the time goes</h2>
+<p>We will not put numbers on this. Cognate has not been timed against anything, and we do not know how long any given lab spends in Dragonfly. What we can do is point to where effort goes in the documented workflow, and say which of those efforts Cognate is designed to remove.</p>
+<h3>Navigation and choice</h3>
+<p>Dragonfly's bone workflow spans standard tools and a specialized module, with several optional pre-processing steps.<sup><a href="#s6">6</a></sup> An expert moves through this quickly; a new student must first learn which steps apply. In Cognate the pipeline already encodes that, and the set-up screen shows only the settings that matter.</p>
+<h3>Repetition across a batch</h3>
+<p>In Dragonfly, batch work goes through macros. They are recorded by doing the work once, they pause when input is required, and they are Python files that a user can edit.<sup><a href="#s10">10</a></sup> For a lab with a programmer this is a strength. For a lab without one, it is a hurdle, and a hand-edited macro becomes something that has to be checked in its own right. In Cognate, applying the same approved settings to every file in a batch is a rule of the app, not a script the user writes.</p>
+<h3>Bookkeeping after the numbers</h3>
+<p>After Dragonfly computes indices, the user exports a CSV.<sup><a href="#s7">7</a></sup> Tracking which file, which threshold and who ran it, and writing the methods, is left to the user and the lab notebook. Cognate is designed so that this work is produced by the run itself: the record, the hashes and the methods paragraph come out of the same action that produces the numbers.</p>
+<h3>Training time</h3>
+<p>Dragonfly's deep learning segmentation is powerful, but the documentation is clear that it takes work. All voxels in the training patches must be labeled, and the user should keep training "until 'val_loss' stops decreasing," then evaluate, label more if needed, and retrain.<sup><a href="#s8">8</a></sup> The Segmentation Wizard needs dense labeling before deep models can be generated.<sup><a href="#s9">9</a></sup> For trabecular BV/TV on clean micro-CT, a tested classical pipeline with a person checking the threshold may be all that is needed, so Cognate is designed to spend the person's time on checking rather than labeling.</p>
+
+<h2 id="ai">AI-native by design</h2>
+<p>Both tools use AI. They use it for different jobs.</p>
+<p>In Dragonfly, AI is a segmentation engine. The user trains a model on labeled data, or uses Segment Anything for one-click annotation, and the model decides which voxels belong to which class.<sup><a href="#s8">8</a></sup><sup><a href="#s12">12</a></sup> That is a sound use of AI, and it can produce segmentations that classical tools cannot. It also means the model's output feeds directly into the numbers that get reported, so the model itself has to be validated for each new kind of sample.</p>
+<p>In Cognate, the AI is planned as an interpreter of intent. It reads a plain-language request and chooses which validated pipeline to run and with what settings. It never touches a pixel value in the calculation, and it never produces a number. Tested code does the segmentation and the math, and a person approves the settings before anything counts. Today, as noted, this step is a keyword match; the model is planned.</p>
+<p>We think the second design is the right default for routine measurements in 2026. What wastes a scientist's time is usually not a hard segmentation but translating a simple question into many software operations, then documenting them. Keeping the model out of the arithmetic means a reviewer can audit the result in the usual way, against a reference tool, without asking what a neural network did on a particular scan.</p>
+<p>The sources we read on Dragonfly describe trained segmentation models and Segment Anything. We did not find a documented feature that turns a plain-language request into a chosen analysis workflow, and the 2025 announcement does not mention one.<sup><a href="#s12">12</a></sup> That may change, and readers should check current Comet material.</p>
+
+<h2 id="repro">Reproducibility, records and the methods section</h2>
+<p>Dragonfly gives users good raw material for reproducibility. Results export to CSV, and macros are readable Python files that can be shared with colleagues.<sup><a href="#s7">7</a></sup><sup><a href="#s10">10</a></sup> Deep learning training results can be exported as CSV, and models can be saved.<sup><a href="#s8">8</a></sup> What we did not find in the documentation we read is a single record, made automatically for every run, that ties the exact input files to the exact settings and the person who approved them.</p>
+<p>That record is central to Cognate. Each run writes a signed, chained entry containing a hash of the settings and hashes of every input file. Saving recomputes the input hashes and refuses if anything has changed since approval. This is built today, in the development version.</p>
+<p>The methods paragraph follows from the same record. Because Cognate knows which pipeline ran with which settings on which files, it fills a fixed template with those facts. The template is fixed on purpose: the text is not written freely by an AI, so it cannot describe something that did not happen.</p>
+
+<h2 id="privacy">Data privacy and where images live</h2>
+<p>Dragonfly is installed software that checks for a valid license each time it runs.<sup><a href="#s2">2</a></sup> Nothing in the sources we read suggests it sends image data off the workstation, and we make no claim that it does.</p>
+<p>Cognate's position is a rule rather than a default: images never leave the computer. The engine listens only on the local machine and refuses to read outside the folder the user chose. When the AI model is added, the plan is that it receives the request and settings, not the images. For labs under data agreements, a fixed rule enforced by the engine is easier to explain to an ethics office.</p>
+
+<h2 id="cost">Cost, licensing and access</h2>
+<p>Dragonfly's help documentation describes perpetual and time-limited licenses. Time-limited licenses include trials, non-commercial licenses and annual or monthly subscriptions. Commercial licenses are bought from an online store or by quote.<sup><a href="#s2">2</a></sup> Comet's product page offers a free trial and a request-a-quote option; we found no public price.<sup><a href="#s1">1</a></sup></p>
+<p>For academic users the terms are generous. The documentation says non-commercial licenses are granted free of charge to "qualified researchers, academics, and non-commercial developers" for non-profit research, are valid for one year and can be renewed, and are requested with an institutional ID.<sup><a href="#s3">3</a></sup> Comet's help desk describes a "FreeD license" giving academic researchers a full-featured version of Dragonfly 3D World free of charge, with eligibility and terms on Comet's site.<sup><a href="#s4">4</a></sup> The licensing page in the help also notes that features differ by license: some are bundled with non-commercial licenses, some are optional, some are only in Dragonfly Pro distributed by ZEISS, and without a Deep Learning license the Segment with AI feature is limited to classical machine learning models.<sup><a href="#s2">2</a></sup> The Bone Analysis module is separately licensed.<sup><a href="#s5">5</a></sup></p>
+<p>Hardware matters too. Bone Analysis asks for 32 GB of RAM or more,<sup><a href="#s5">5</a></sup> and deep learning needs a dedicated Nvidia GPU.<sup><a href="#s13">13</a></sup></p>
+<p>Cognate's price and license have not been set. We will not guess. The design goal relevant here is that it is one app across instruments rather than one tool per data type, so a lab that adds gels or histology later is not starting again with new software, new training and a new license. That benefit is only real once those pipelines exist.</p>
+
+<h2 id="better">Where Dragonfly is the better choice today</h2>
+<p>For most labs, today, the honest answer is often Dragonfly. Specifically:</p>
+<ul>
+<li><strong>It exists and is in use.</strong> Cognate is a development build tested on synthetic scans. Dragonfly is a released product used across academia and industry.<sup><a href="#s1">1</a></sup></li>
+<li><strong>Breadth of bone measures.</strong> The Bone Analysis module computes anisotropy, thickness, spacing, cortical areas and surfaces, plus 3D maps.<sup><a href="#s5">5</a></sup><sup><a href="#s7">7</a></sup> Cognate computes BV, TV and BV/TV only.</li>
+<li><strong>Hard segmentations.</strong> When classes cannot be separated by intensity, trained deep models or Segment Anything can do things a fixed classical pipeline cannot.<sup><a href="#s8">8</a></sup><sup><a href="#s12">12</a></sup> Cognate does not plan to train custom segmentation networks.</li>
+<li><strong>Visualization.</strong> Dragonfly is built for scientific visualization across 2D, 3D and 4D data.<sup><a href="#s1">1</a></sup> Cognate's 3D view is for checking a segmentation, not for producing figures of that kind.</li>
+<li><strong>Extensibility.</strong> Python macros and plug-ins let an experienced user build almost any workflow.<sup><a href="#s1">1</a></sup><sup><a href="#s10">10</a></sup></li>
+<li><strong>Free academic access.</strong> Eligible academic users can get it at no charge.<sup><a href="#s3">3</a></sup><sup><a href="#s4">4</a></sup></li>
+</ul>
+<p>Cognate is aimed at a narrower, more common need: routine, repeated measurements that a person must defend later.</p>
+
+<h2 id="validation">How Cognate will be checked</h2>
+<p>For bone micro-CT the reference Cognate is built against is CTAn, which is why the BV/TV pipeline reports both 2D voxel-count values and 3D marching-cubes style values: these are the two ways CTAn computes them. The first milestone is a comparison with CTAn on a real scan. It has not been done. Until it has, Cognate's BV/TV results should not be used for anything that matters.</p>
+<p>Comparing with Dragonfly's Bone Analysis module would be a useful second check, since Dragonfly is also a published tool. We would treat it as a cross-check, not as the reference, and we would report any differences together with the settings that produced them, rather than tuning Cognate to match. Every later pipeline follows the same rule, for example ImageJ for stained area or cell counting.</p>
+
+<h2 id="conclusion">Conclusion</h2>
+<p>Dragonfly is a strong, mature platform with real AI for segmentation and a deep bone module. For flexible, expert-led image analysis it is hard to beat.</p>
+<p>Cognate is designed for a different problem: the time and risk that sit around routine measurements. It is built AI-native from the start, with a model planned to turn a plain request into a validated pipeline while tested code does the math. It is designed to remove manual navigation and batch scripting, record every run with a named approver, write the methods paragraph, keep images local, and cover several instruments in one app. Some of this is built today. Much is not, and none of it has yet been checked against a reference tool on real data. When that check is done and published, labs will be able to judge for themselves whether a 2026 design built around the scientist's question saves the time we think it will.</p>
+<h2 id="references">References</h2>
+<div class="sources"><ol>
+  <li id="s1"><a href="https://comet.tech/dragonfly">Dragonfly product page, Comet Technologies</a></li>
+  <li id="s2"><a href="https://www.theobjects.com/dragonfly/dfhelp/Content/Getting%20Started/Licenses.htm">Licenses, Dragonfly Help, Object Research Systems / Comet</a></li>
+  <li id="s3"><a href="https://www.theobjects.com/dragonfly/dfhelp/Content/Getting%20Started/Requesting%20Non-Commercial%20Licenses.htm">Requesting Non-Commercial Licenses, Dragonfly Help</a></li>
+  <li id="s4"><a href="https://helpdesk.theobjects.com/support/solutions/articles/48001076766-what-is-a-non-commercial-license-for-dragonfly-">What is a non-commercial license for Dragonfly?, Dragonfly Help Desk</a></li>
+  <li id="s5"><a href="https://www.theobjects.com/dragonfly/dfhelp/Content/Specialized%20Workflows/Bone%20Analysis/Bone%20Analysis.htm">Bone Analysis, Dragonfly Help</a></li>
+  <li id="s6"><a href="https://www.theobjects.com/dragonfly/dfhelp/Content/Specialized%20Workflows/Bone%20Analysis/Bone%20Analysis%20Workflow.htm">Bone Analysis Workflow, Dragonfly Help</a></li>
+  <li id="s7"><a href="https://www.theobjects.com/dragonfly/dfhelp/Content/Specialized%20Workflows/Bone%20Analysis/Computing%20Cortical%20and%20Trabecular%20Measurements.htm">Computing Cortical and Trabecular Measurements, Dragonfly Help</a></li>
+  <li id="s8"><a href="https://www.theobjects.com/dragonfly/dfhelp/Content/Artificial%20Intelligence/Deep%20Learning%20Tool/Training%20Deep%20Models%20for%20Semantic%20Segmentation.htm">Training Deep Models for Semantic Segmentation, Dragonfly Help</a></li>
+  <li id="s9"><a href="https://www.theobjects.com/dragonfly/dfhelp/Content/Artificial%20Intelligence/Segmentation%20Wizard/Training%20Models%20with%20the%20Segmentation%20Wizard.htm">Training Models with the Segmentation Wizard, Dragonfly Help</a></li>
+  <li id="s10"><a href="https://theobjects.com/dragonfly/dfhelp/Content/Customizing%20and%20Extending%20Dragonfly/Macros/Recording%20and%20Playing%20Macros.htm">Recording and Playing Macros, Dragonfly Help</a></li>
+  <li id="s11"><a href="https://www.cambridge.org/core/services/aop-cambridge-core/content/view/72D09C79FE85725D1644E63DAC04C00A/S143192761800315Xa.pdf/dragonfly_as_a_platform_for_easy_imagebased_deep_learning_applications.pdf">Makovetsky R, Piche N, Marsh M. Dragonfly as a Platform for Easy Image-based Deep Learning Applications. Microscopy and Microanalysis 24 (Suppl 1), 2018</a></li>
+  <li id="s12"><a href="https://www.metal-am.com/comet-launches-dragonfly-3d-world-2025-with-smart-ai-tools-fast-visualisation/">Comet launches Dragonfly 3D World 2025 with smart AI tools, Metal AM, 8 December 2025</a></li>
+  <li id="s13"><a href="https://helpdesk.theobjects.com/support/solutions/articles/48001140696-computer-system-requirements-for-using-deep-learning">Computer system requirements for using deep learning, Dragonfly Help Desk</a></li>
+</ol></div>
+<p class="fine" style="margin-top:20px">Facts about Dragonfly come only from the sources above, checked in December 2026. Where we say a source does not describe something, that means we did not find it there, not that Dragonfly lacks it. Spot a mistake? <a class="tlink" href="contact.html">Tell us</a> and we&rsquo;ll fix it.</p>
+<p class="kicker" style="margin-top:48px">More comparisons</p><div class="chips"><a class="chip" href="vs-ctan.html">Cognate vs CTAn</a><a class="chip" href="vs-bonej.html">Cognate vs BoneJ</a><a class="chip" href="vs-fiji.html">Cognate vs Fiji / ImageJ</a><a class="chip" href="vs-imaris.html">Cognate vs Imaris</a><a class="chip" href="vs-amira.html">Cognate vs Amira</a><a class="chip" href="vs-qupath.html">Cognate vs QuPath</a><a class="chip" href="compare.html">All tools in one table</a></div>
+</article>
 </div></section>
-<section><div class="wrap"><div class="night cta fade">
+<section class="endcta"><div class="wrap"><div class="night cta fade">
   <div><h2 class="display">See it for yourself.</h2><p style="margin-top:16px;max-width:460px">Try the review step in your browser, or read how a full run works.</p></div>
   <div class="acts"><a class="btn light lg" href="demo.html">Try the demo</a><a class="btn ghost lg" href="docs.html">Read the docs</a></div>
 </div></div></section>
@@ -57,7 +162,7 @@
     <nav class="foot-cols" aria-label="Footer">
       <div><p class="fh">Product</p><a href="omaha.html">Omaha</a><a href="pipelines.html">Pipelines</a><a href="demo.html">Demo</a><a href="roadmap.html">Roadmap</a></div>
       <div><p class="fh">Learn</p><a href="docs.html">Docs</a><a href="rules.html">Rules</a><a href="compare.html">All tools compared</a></div>
-      <div><p class="fh">Compare</p><a href="vs-ctan.html">vs CTAn</a><a href="vs-bonej.html">vs BoneJ</a><a href="vs-fiji.html">vs Fiji / ImageJ</a><a href="vs-dragonfly.html">vs Dragonfly</a><a href="vs-imaris.html">vs Imaris</a><a href="vs-amira.html">vs Amira</a><a href="vs-qupath.html">vs QuPath</a></div>
+      <div><p class="fh">Compare</p><a href="vs-ctan.html">Cognate vs CTAn</a><a href="vs-bonej.html">Cognate vs BoneJ</a><a href="vs-fiji.html">Cognate vs Fiji / ImageJ</a><a href="vs-dragonfly.html">Cognate vs Dragonfly</a><a href="vs-imaris.html">Cognate vs Imaris</a><a href="vs-amira.html">Cognate vs Amira</a><a href="vs-qupath.html">Cognate vs QuPath</a></div>
       <div><p class="fh">Contact</p><a href="contact.html">Get updates</a><a href="contact.html#lab">Tell us about your lab</a><a href="https://h-ardy.github.io/nod/">Nod, also by Hardy</a></div>
     </nav>
   </div>

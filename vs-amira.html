@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cognate vs Amira: Cognate</title>
-<meta name="description" content="Cognate compared with Amira: what each is for, cost and license, and the role of AI, with sources.">
+<meta name="description" content="Amira is a capable, AI-equipped visualization workbench. Cognate, still in development, is designed to replace the clicking, scripting and bookkeeping between raw data and a reported number with one checked, recorded, approved run.">
 <meta property="og:title" content="Cognate vs Amira: Cognate">
 <meta property="og:description" content="Cognate compared with Amira: what each is for, cost and license, and the role of AI, with sources.">
 <meta property="og:image" content="media/omaha-poster.jpg">
@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="compare.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -25,24 +26,128 @@
   </div>
 </header>
 <main id="main">
-<section class="phead"><div class="wrap fade"><p class="kicker">Compare</p><h1 class="display">Cognate vs Amira.</h1><p class="lede">How Cognate sits next to Amira. They do different jobs, and Cognate is built to be checked against the tools labs already trust.</p></div></section>
-<section class="tight"><div class="wrap">
-  <div class="scroll fade"><table class="tbl vs">
-    <thead><tr><th></th><th>Cognate Omaha</th><th>Amira</th></tr></thead>
-    <tbody><tr><td>Made by</td><td>Hardy Wang</td><td>Thermo Fisher Scientific</td></tr><tr><td>What it&rsquo;s for</td><td>Guided analysis from raw scans to a checked result and methods text. Starts with micro-CT bone volume.</td><td>2D to 5D bioimaging across light and electron microscopy, CT and MRI.<sup><a href="#s1">1</a></sup></td></tr><tr><td>Cost and license</td><td>Not set. In development.</td><td>Trial on request; contact sales. No public price on the page.<sup><a href="#s1">1</a></sup></td></tr><tr><td>Role of AI</td><td>Planned: an AI model reads your request and proposes the pipeline and settings. Today the app matches keywords. Code does every calculation either way.</td><td>AI-powered segmentation and denoising.<sup><a href="#s1">1</a></sup></td></tr><tr><td>Who approves results</td><td>A named person approves the settings on their own images before any result counts.</td><td>Not described in the cited source.</td></tr><tr><td>Methods write-up</td><td>Filled in from the signed run record.</td><td>Not described in the cited source.</td></tr></tbody></table></div>
-  <p class="fine fade">Facts about Amira come only from the sources below, checked in December 2026. &ldquo;Not described in the cited source&rdquo; means we didn&rsquo;t find it there, not that Amira lacks it. Spot a mistake? <a class="tlink" href="contact.html">Tell us</a> and we&rsquo;ll fix it.</p>
-</div></section>
+<section class="phead"><div class="wrap fade"><p class="kicker">Compare</p><h1 class="display">Cognate vs Amira.</h1><p class="lede">Amira is a capable, AI-equipped visualization workbench. Cognate, still in development, is designed to replace the clicking, scripting and bookkeeping between raw data and a reported number with one checked, recorded, approved run.</p><p class="fine byline">A long read from the Cognate team. Sources checked December 2026. Cognate is in development and not yet released.</p></div></section>
+<section class="tight"><div class="wrap docs">
+<nav class="toc fade" aria-label="On this page"><p>Contents</p><a href="#abstract">Abstract</a><a href="#intro">Introduction</a><a href="#amira">What Amira is</a><a href="#cognate">What Cognate is</a><a href="#workflow">Workflow compared</a><a href="#efficiency">Efficiency</a><a href="#ai">AI-native by design</a><a href="#repro">Reproducibility and records</a><a href="#privacy">Data privacy</a><a href="#cost">Cost and licensing</a><a href="#better">Where Amira is better today</a><a href="#validation">How Cognate will be checked</a><a href="#conclusion">Conclusion</a><a href="#references">References</a></nav>
+<article class="doc fade">
+<h2 id="abstract">Abstract</h2>
+<p>Amira is a mature, commercial 3D visualization and analysis package from Thermo Fisher Scientific for life science and biomedical images. It now includes AI segmentation, AI denoising, recipe automation and Python scripting. Cognate is a desktop app in development that takes a different route from raw instrument data to a reported number. A planned AI model reads a plain-language request and picks a validated pipeline and its settings, tested code computes every number, a named person approves the settings on their own images, and every run is written to a signed record with a methods paragraph. This article compares the two designs step by step, with sources for every claim about Amira. We argue that for routine, repeated lab measurements, Cognate's design is built to remove the clicking, bookkeeping and write-up that a general-purpose visualization workbench leaves to the user. We also set out plainly where Amira is the better choice today, and how Cognate will be tested before any of its results should be trusted.</p>
 
-<section><div class="wrap"><div class="grid3 fade">
-  <div class="card"><span class="tag">Amira</span><p>Amira from Thermo Fisher Scientific covers 2D to 5D bioimaging across light and electron microscopy, CT and MRI, and lists AI-powered segmentation and denoising.<sup><a href="#s1">1</a></sup></p></div>
-  <div class="card"><span class="tag">Cognate</span><p>Cognate keeps AI out of the numbers: a model may help set up a run, but tested code does every calculation and a person approves the result.</p></div>
-  <div class="card"><span class="tag">Checking</span><p>No Cognate pipeline is checked against Amira yet.</p></div>
-</div></div></section>
+<h2 id="intro">Introduction</h2>
+<p>Most labs do not lack software. They lack time between the instrument and the figure. A micro-CT scan, a stack of confocal images or a set of histology slides has to be opened, cleaned, segmented, measured, checked, exported, copied into a spreadsheet, plotted and finally described in a methods section. Each of those steps is easy alone. Together they make up hours per experiment, and they are where small, silent errors enter: a threshold changed between two samples, a file renamed, a setting nobody wrote down.</p>
+<p>Large visualization workbenches such as Amira were built to give an expert full control over that process. That is a real strength. It also means the person at the keyboard carries the process: which module to use, which settings to apply, how to repeat them across a batch, and how to record what was done. In many labs that person is a graduate student who would rather be thinking about the biology.</p>
+<p>Cognate starts from the other end. It asks what a lab actually needs to hand in (a checked number, a figure, a methods paragraph and a record of how they were made) and is designed to produce those with as little manual handling as possible. This article explains the difference, tool by tool, and is careful about what exists today and what is still planned.</p>
 
-<section><div class="wrap"><div class="sources fade"><p class="kicker">Sources</p><ol><li id="s1"><a href="https://thermofisher.com/uk/en/home/electron-microscopy/products/software-em-3d-vis/amira-software.html">Amira software, Thermo Fisher Scientific</a></li></ol></div>
-  <p class="kicker" style="margin-top:48px">More comparisons</p><div class="chips"><a class="chip" href="vs-ctan.html">Cognate vs CTAn</a><a class="chip" href="vs-bonej.html">Cognate vs BoneJ</a><a class="chip" href="vs-fiji.html">Cognate vs Fiji / ImageJ</a><a class="chip" href="vs-dragonfly.html">Cognate vs Dragonfly</a><a class="chip" href="vs-imaris.html">Cognate vs Imaris</a><a class="chip" href="vs-qupath.html">Cognate vs QuPath</a><a class="chip" href="compare.html">All tools in one table</a></div>
+<h2 id="amira">What Amira is</h2>
+<p>Thermo Fisher describes Amira as a "comprehensive solution for visualizing, analyzing, and understanding life science and biomedical images."<sup><a href="#s1">1</a></sup> It extracts information such as the size, shape, intensity and spatial distribution of structures, and supports 2D to 5D bioimaging workflows across optical and electron microscopy, CT, MRI and other modalities.<sup><a href="#s1">1</a></sup> The vendor's brochure states that it provides "over 200 built-in measurements" and allows custom, user-defined measurements.<sup><a href="#s4">4</a></sup> Its sister product, Avizo, is positioned for "advanced material science image analysis and quality control."<sup><a href="#s11">11</a></sup></p>
+<p>Amira has a long academic history. A 2005 chapter by Stalling, Westerhoff and Hege in <em>The Visualization Handbook</em> describes it as "a highly interactive system for visual data analysis."<sup><a href="#s10">10</a></sup> It is now a commercial product. The trial page says plainly that Amira "is a commercial product, not freeware or shareware."<sup><a href="#s8">8</a></sup></p>
+<h3>AI in Amira</h3>
+<p>Amira is not an AI-free tool, and it would be wrong to present it that way. Thermo Fisher's pages describe a segmentation workroom offering manual, semi-automated and AI-driven segmentation.<sup><a href="#s1">1</a></sup> The Amira 3D Pro package adds AI-assisted segmentation that segments a whole image from a small annotation, texture-based supervised classification and 3D deep learning model training.<sup><a href="#s2">2</a></sup> The vendor's AI tools page lists unsupervised denoising (Noise2Void), supervised denoising, pretrained denoising models, model training in 2D, 2.5D and 3D, a model library with export and import, AI object classification, and pretrained segmentation models including CellPose and CellPose-SAM.<sup><a href="#s3">3</a></sup> The brochure describes both shallow models for speed and deep models for harder tasks.<sup><a href="#s4">4</a></sup></p>
+<h3>Automation and scripting</h3>
+<p>Amira 3D Pro lets users create, save and reuse "recipes," including AI-based ones, "without requiring any programming skills."<sup><a href="#s2">2</a></sup> Amira and Avizo also embed Python 3, so users can run scripts inside the program, control modules and turn module configuration into repeatable automation.<sup><a href="#s5">5</a></sup> Prebuilt scripts ("Xtras") are available for download.<sup><a href="#s5">5</a></sup> Installing a script Xtra means copying files into the install folder or setting an environment variable, then restarting the software.<sup><a href="#s6">6</a></sup></p>
+<h3>Bone</h3>
+<p>Of direct interest to bone labs, the brochure says Amira "includes specialized workflows for automated segmentation of cortical versus trabecular bone."<sup><a href="#s4">4</a></sup></p>
+
+<h2 id="cognate">What Cognate is</h2>
+<p>Cognate is a desktop app for Mac and Windows, built for research labs, that is designed to turn raw instrument data into checked measurements, figures and a methods paragraph. It is made by Hardy Wang, who works in a university osteoarthritis lab. It is in development. The current development version is called Omaha. Price and license have not been set.</p>
+<p>The product follows a few fixed rules. Every number comes from tested code. The AI is planned to choose the pipeline and its settings, and it never produces a number. Images never leave the computer. A named person approves the settings on their own images before any result counts. Every run is logged in a signed, chained run record that includes a hash of the settings and hashes of every input file. The same settings apply across a batch. Each pipeline must be validated against a trusted tool, such as CTAn or ImageJ, before it counts.</p>
+<h3>What exists today</h3>
+<p>The development build has been tested on synthetic test scans only. It has a desktop window and a local Python engine that listens only on the computer itself. The user picks a folder, and the engine refuses any path outside that folder. There is one working pipeline: micro-CT bone volume and BV/TV. It reports both a 2D voxel-count value and a 3D marching-cubes style value, because CTAn's 3D TV and BV use marching cubes while its 2D values use voxel counts. There is a set-up screen to adjust settings, an approval step, and a save step that recomputes the input hashes and refuses to save if anything has changed. Results go to a folder with the run record and a methods paragraph written from a fixed template. A 3D view shows the segmented bone for looking only; no numbers come from it.</p>
+<p>Today, requests are matched by keyword. The AI model that will read a plain-language request is planned, not built.</p>
+<h3>What is planned</h3>
+<p>The first milestone is a comparison with CTAn on a real scan. That has not been done. Further pipelines have written specifications but no code: micro-CT 3D rendering, histology scoring assistance (OARSI, Mankin), gel electrophoresis, and later western blot, qPCR, ELISA, stained area and cell counting. An optional "Assist" feature is also planned. It will be off by default, will operate other apps one approved step at a time, will log what it does, and will never produce measurements.</p>
+
+<h2 id="workflow">Workflow compared: from raw data to a reported number</h2>
+<h3>The Amira path</h3>
+<p>Amira is a workbench. Its strength, as its original authors put it, is interactivity.<sup><a href="#s10">10</a></sup> Based on the vendor's own descriptions, a typical quantitative path looks like this:</p>
+<ol>
+<li>Load the data. Amira supports "almost all established file types," with extended format support through the XBioFormats extension.<sup><a href="#s4">4</a></sup></li>
+<li>Optionally denoise, with classical filters or one of the AI denoising options.<sup><a href="#s3">3</a></sup></li>
+<li>Segment in the segmentation workroom, by hand, semi-automatically, or with AI.<sup><a href="#s1">1</a></sup> With AI, the user annotates a small region, and may train or choose a model.<sup><a href="#s2">2</a></sup><sup><a href="#s3">3</a></sup></li>
+<li>Measure, choosing from the built-in measurements or defining custom ones.<sup><a href="#s4">4</a></sup></li>
+<li>To repeat this on many samples, save the steps as a recipe (Amira 3D Pro) or write a Python script.<sup><a href="#s2">2</a></sup><sup><a href="#s5">5</a></sup></li>
+<li>Export results, then build figures, record the settings and write the methods section outside the program.</li>
+</ol>
+<p>Every step is under the user's control, and an expert can do almost anything. But the user also has to decide every step, and the sources we read do not describe a step that writes the methods section or a signed record of the settings and input files for each run.</p>
+<h3>The Cognate path (as designed)</h3>
+<ol>
+<li>Choose the folder of scans. The engine will only read inside that folder. (Built.)</li>
+<li>Say what is needed in plain language, for example "bone volume fraction in the proximal tibia for all of these." A planned AI model will read the request and pick the pipeline and starting settings. (Today this is keyword matching.)</li>
+<li>Check the proposed settings on your own images in the set-up screen and adjust them. (Built for the BV/TV pipeline.)</li>
+<li>A named person approves. Nothing counts until this happens. (Built.)</li>
+<li>Tested code runs the same settings across the whole batch. (Built for one pipeline.)</li>
+<li>On save, Cognate rechecks every input file hash, writes the results, the run record and a methods paragraph to the results folder. (Built, using a fixed template for the paragraph.)</li>
+</ol>
+<p>The difference is not that one tool has more features. Amira has far more. The difference is in who carries the process. In Amira the user assembles the workflow from a large toolbox. In Cognate the workflow is fixed, validated and recorded, and the user's job is to check and approve.</p>
+
+<h2 id="efficiency">Efficiency: where the time goes</h2>
+<p>We have not measured Cognate's speed against Amira, and we will not quote any figure until we do. What we can do is name where time is spent in a workbench workflow and say how Cognate is designed to remove it.</p>
+<h3>Choosing and configuring</h3>
+<p>A general tool has to be told what to do. Amira offers manual, semi-automated and AI segmentation, shallow and deep models, several denoising methods and over 200 measurements.<sup><a href="#s1">1</a></sup><sup><a href="#s3">3</a></sup><sup><a href="#s4">4</a></sup> That breadth is valuable, and it is also a set of decisions someone must make and document. Cognate is designed so that the planned AI reads the request and proposes a validated pipeline with settings, and the scientist only reviews them.</p>
+<h3>Repeating across a batch</h3>
+<p>Amira's answer to repetition is recipes and Python scripting.<sup><a href="#s2">2</a></sup><sup><a href="#s5">5</a></sup> Both work, and recipes need no programming. But someone still builds, saves and maintains the recipe or script, and script Xtras are installed by copying files or setting environment variables and restarting the software.<sup><a href="#s6">6</a></sup> In Cognate, applying the same approved settings to every file in a batch is a product rule, not a user project.</p>
+<h3>Bookkeeping and write-up</h3>
+<p>The slowest part of many analyses is not the computation. It is recording which settings went with which files, then turning that into a methods paragraph months later. Cognate writes the run record and the methods paragraph at save time, from the exact settings used. This is built today for the one existing pipeline.</p>
+<h3>Learning the tool</h3>
+<p>Thermo Fisher offers training sessions, tutorials, webinars, custom development and even AI engineers who train neural networks on a customer's images.<sup><a href="#s9">9</a></sup> That is good support, and it also signals how much there is to learn. Cognate is designed so that a new lab member can state what they want in plain words and check the result, without first learning a module system.</p>
+
+<h2 id="ai">AI-native by design versus AI as a tool in the box</h2>
+<p>Amira has serious AI. It trains and runs segmentation models, denoises, classifies objects and ships pretrained models such as CellPose.<sup><a href="#s3">3</a></sup> In Amira, AI is a set of powerful tools the user chooses to apply at particular steps, mainly segmentation and denoising. We did not find any source describing a natural-language assistant in Amira, so we make no claim either way about one.</p>
+<p>Cognate uses AI in a different place. It is designed AI-native from the start, but the AI is planned to sit at the front, as the interface: it reads what the scientist asks for and chooses the pipeline and settings. It never produces a number. Every measurement comes from tested, validated code, and a named person must approve before anything counts. This split matters. A segmentation model's output is itself a measurement input, so its errors flow into the result. Cognate's planned AI only proposes settings that a person then checks on their own images.</p>
+<p>The two approaches are not exclusive. A future Cognate pipeline could use a trained model inside it, as long as that pipeline is validated against a trusted reference. The point is that Cognate's design treats AI as the way the lab talks to the software, while keeping the arithmetic deterministic and checkable. It is a 2026 design, built around what AI is good at now, rather than AI added to a workbench whose structure was set long before.</p>
+
+<h2 id="repro">Reproducibility, records and the methods section</h2>
+<p>Amira gives users the means to be reproducible. Recipes can be saved and reused, and Python scripts can turn module configuration into "simple, repeatable automation."<sup><a href="#s2">2</a></sup><sup><a href="#s5">5</a></sup> The discipline of using them consistently, and of tying each result to its exact inputs, is left to the lab.</p>
+<p>Cognate makes that discipline automatic. Every run produces a signed, chained record with a hash of the settings and of each input file. On save, the input hashes are recomputed, and the save is refused if any file changed. A named person's approval is part of the record. The methods paragraph is generated from the same settings, so the text in the paper matches what was run. All of this is built today for the BV/TV pipeline, though it has only been exercised on synthetic scans.</p>
+<p>For a reviewer or a lab head, the practical difference is this: with Cognate, the question "which settings produced this number, on which files, and who approved them?" is designed to have a one-file answer.</p>
+
+<h2 id="privacy">Data privacy and where images live</h2>
+<p>This is not a point of weakness for Amira, and we will not invent one. Amira is installed software, and its node-locked license is "limited to use on one computer owned, leased, or controlled by the Licensee."<sup><a href="#s7">7</a></sup> The pages we read do not describe sending data to a cloud service for analysis.<sup><a href="#s3">3</a></sup> If a lab uses Thermo Fisher's service in which its AI engineers train networks "based on your images," that service by its nature involves sharing images with the vendor.<sup><a href="#s9">9</a></sup></p>
+<p>Cognate makes local processing a fixed rule rather than a default. Images never leave the computer. The engine listens only on the local machine and refuses to read outside the folder the user chose. When the planned AI model is added, it will choose settings, and the rule that images stay on the computer will still hold.</p>
+
+<h2 id="cost">Cost, licensing and access</h2>
+<p>Thermo Fisher does not publish Amira prices on the pages we read; the licensing flyer refers buyers to a representative.<sup><a href="#s7">7</a></sup> It lists several license types: perpetual licenses for a purchased version, annual 12-month licenses (for commercial organizations only), a yearly subscription program for academic and government institutions covering the Amira and Avizo families, node-locked single-computer licenses and floating network licenses.<sup><a href="#s7">7</a></sup> Some capabilities, such as AI-assisted segmentation and deep learning training, are described on the Amira 3D Pro package page.<sup><a href="#s2">2</a></sup></p>
+<p>A free 10-day trial is offered. Requests need an institutional affiliation and a project description, and the page notes that an organization "should be ready to buy a license" before a serious evaluation.<sup><a href="#s8">8</a></sup></p>
+<p>Cognate's price and license have not been set. We will not guess. What we can say is that Cognate is designed as one app across instruments: micro-CT now, with histology, gels, blots, qPCR, ELISA and cell counting planned, rather than a separate tool and license for each data type.</p>
+
+<h2 id="better">Where Amira is the better choice today</h2>
+<p>Honesty here is the point of this section.</p>
+<ul>
+<li><strong>It exists and is established.</strong> Amira is a released, supported commercial product with an academic history going back at least to its 2005 description in <em>The Visualization Handbook</em>.<sup><a href="#s10">10</a></sup> Cognate is a development build tested only on synthetic scans.</li>
+<li><strong>Breadth.</strong> Amira handles 2D to 5D data from light and electron microscopy, CT and MRI, with over 200 measurements and extensions for large multi-channel and time-series data.<sup><a href="#s1">1</a></sup><sup><a href="#s4">4</a></sup> Cognate has one pipeline.</li>
+<li><strong>Trained AI segmentation.</strong> If the task needs a custom deep learning model, Amira can train, manage and deploy one today.<sup><a href="#s2">2</a></sup><sup><a href="#s3">3</a></sup> Cognate does not plan to be a model-training workbench.</li>
+<li><strong>Interactive visualization.</strong> Amira was built for interactive visual analysis.<sup><a href="#s10">10</a></sup> Cognate's 3D view is for looking only.</li>
+<li><strong>Bone specifics.</strong> Amira offers workflows for automated cortical versus trabecular segmentation.<sup><a href="#s4">4</a></sup> Cognate has not built this.</li>
+<li><strong>Support and services.</strong> Thermo Fisher offers training, a support center, custom development and AI model services.<sup><a href="#s9">9</a></sup></li>
+</ul>
+<p>A lab exploring new structures, building custom segmentations or making publication renderings should use Amira or a similar workbench today. Cognate is aimed at the routine, repeated measurement that a lab runs every week and needs to report the same way every time.</p>
+
+<h2 id="validation">How Cognate will be checked</h2>
+<p>Cognate's rule is that no pipeline counts until it agrees with a trusted reference tool on real data. For micro-CT bone morphometry, the reference is CTAn, because it is the tool many bone labs already report from. Cognate reports both 2D voxel-count and 3D marching-cubes style values so that each can be compared with CTAn's matching value. That comparison on a real scan is the first milestone, and it has not been done yet.</p>
+<p>Where Amira is a lab's existing reference, the same approach applies: run both on the same images with matched settings and compare. We will publish what we find, including any disagreement. Until then, Cognate's numbers should be treated as unvalidated.</p>
+
+<h2 id="conclusion">Conclusion</h2>
+<p>Amira is a capable, well-supported workbench with real AI, recipes and Python scripting. For exploration and custom analysis it is the stronger tool today, and Cognate does not exist yet as a released product.</p>
+<p>The case for Cognate is about design. It is built AI-native, with a planned model that turns a plain request into a validated pipeline, while tested code does the arithmetic. It is designed to remove the clicking and bookkeeping between raw data and a reported number. It records every run in a signed record, writes the methods paragraph, keeps images on the computer, requires a named person to approve, and aims to be one app across a lab's instruments. If the validation against CTAn holds, that design should let scientists spend their time on the science, and on checking results, rather than on running software.</p>
+<h2 id="references">References</h2>
+<div class="sources"><ol>
+  <li id="s1"><a href="https://thermofisher.com/uk/en/home/electron-microscopy/products/software-em-3d-vis/amira-software.html">Amira Software, Thermo Fisher Scientific</a></li>
+  <li id="s2"><a href="https://www.thermofisher.com/us/en/home/electron-microscopy/products/software-em-3d-vis/amira-software/packages/amira-3d-pro.html">Amira 3D Pro Software (AI-based image segmentation), Thermo Fisher Scientific</a></li>
+  <li id="s3"><a href="https://www.thermofisher.com/mx/es/home/electron-microscopy/products/software-em-3d-vis/amira-software/features/ai-tools-life-sciences.html">Tailored AI-enabled imaging solutions for life sciences (Amira), Thermo Fisher Scientific</a></li>
+  <li id="s4"><a href="https://documents.thermofisher.com/TFS-Assets/MSD/brochures/amira-life-sciences-brochure-br0198.pdf">Amira Software life sciences brochure (BR0198), Thermo Fisher Scientific</a></li>
+  <li id="s5"><a href="https://www.thermofisher.com/us/en/home/electron-microscopy/products/software-em-3d-vis/3d-visualization-analysis-software/python-scripting">Amira-Avizo Software and PerGeos Software Python Integration, Thermo Fisher Scientific</a></li>
+  <li id="s6"><a href="https://www.thermofisher.com/software-em-3d-vis/xtra-library/help-for-installation/script">Xtra Library: Help for installation (script Xtras), Thermo Fisher Scientific</a></li>
+  <li id="s7"><a href="https://documents.thermofisher.com/TFS-Assets/MSD/Flyers/amira-avizo-software-licensing-options-fl0253.pdf">Amira and Avizo Software licensing options (FL0253), Thermo Fisher Scientific</a></li>
+  <li id="s8"><a href="https://www.thermofisher.com/ht/en/home/global/forms/industrial/amira-software-trial.html">Amira Software trial request, Thermo Fisher Scientific</a></li>
+  <li id="s9"><a href="https://www.thermofisher.com/jp/en/home/electron-microscopy/products/software-em-3d-vis/amira-software/services.html">Transforming data into insight: services and support for image analysis software, Thermo Fisher Scientific</a></li>
+  <li id="s10"><a href="https://opus4.kobv.de/opus4-zib/frontdoor/index/index/docId/3872">Stalling D, Westerhoff M, Hege H-C. Amira: A highly interactive system for visual data analysis. In: Hansen C, Johnson C (eds), The Visualization Handbook, Elsevier, 2005, pp. 749 to 767. Zuse Institute Berlin repository</a></li>
+  <li id="s11"><a href="https://thermofisher.com/us/en/home/electron-microscopy/products/software-em-3d-vis/avizo-software.html">Avizo Software, Thermo Fisher Scientific</a></li>
+</ol></div>
+<p class="fine" style="margin-top:20px">Facts about Amira come only from the sources above, checked in December 2026. Where we say a source does not describe something, that means we did not find it there, not that Amira lacks it. Spot a mistake? <a class="tlink" href="contact.html">Tell us</a> and we&rsquo;ll fix it.</p>
+<p class="kicker" style="margin-top:48px">More comparisons</p><div class="chips"><a class="chip" href="vs-ctan.html">Cognate vs CTAn</a><a class="chip" href="vs-bonej.html">Cognate vs BoneJ</a><a class="chip" href="vs-fiji.html">Cognate vs Fiji / ImageJ</a><a class="chip" href="vs-dragonfly.html">Cognate vs Dragonfly</a><a class="chip" href="vs-imaris.html">Cognate vs Imaris</a><a class="chip" href="vs-qupath.html">Cognate vs QuPath</a><a class="chip" href="compare.html">All tools in one table</a></div>
+</article>
 </div></section>
-<section><div class="wrap"><div class="night cta fade">
+<section class="endcta"><div class="wrap"><div class="night cta fade">
   <div><h2 class="display">See it for yourself.</h2><p style="margin-top:16px;max-width:460px">Try the review step in your browser, or read how a full run works.</p></div>
   <div class="acts"><a class="btn light lg" href="demo.html">Try the demo</a><a class="btn ghost lg" href="docs.html">Read the docs</a></div>
 </div></div></section>
@@ -57,7 +162,7 @@
     <nav class="foot-cols" aria-label="Footer">
       <div><p class="fh">Product</p><a href="omaha.html">Omaha</a><a href="pipelines.html">Pipelines</a><a href="demo.html">Demo</a><a href="roadmap.html">Roadmap</a></div>
       <div><p class="fh">Learn</p><a href="docs.html">Docs</a><a href="rules.html">Rules</a><a href="compare.html">All tools compared</a></div>
-      <div><p class="fh">Compare</p><a href="vs-ctan.html">vs CTAn</a><a href="vs-bonej.html">vs BoneJ</a><a href="vs-fiji.html">vs Fiji / ImageJ</a><a href="vs-dragonfly.html">vs Dragonfly</a><a href="vs-imaris.html">vs Imaris</a><a href="vs-amira.html">vs Amira</a><a href="vs-qupath.html">vs QuPath</a></div>
+      <div><p class="fh">Compare</p><a href="vs-ctan.html">Cognate vs CTAn</a><a href="vs-bonej.html">Cognate vs BoneJ</a><a href="vs-fiji.html">Cognate vs Fiji / ImageJ</a><a href="vs-dragonfly.html">Cognate vs Dragonfly</a><a href="vs-imaris.html">Cognate vs Imaris</a><a href="vs-amira.html">Cognate vs Amira</a><a href="vs-qupath.html">Cognate vs QuPath</a></div>
       <div><p class="fh">Contact</p><a href="contact.html">Get updates</a><a href="contact.html#lab">Tell us about your lab</a><a href="https://h-ardy.github.io/nod/">Nod, also by Hardy</a></div>
     </nav>
   </div>

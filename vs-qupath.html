@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cognate vs QuPath: Cognate</title>
-<meta name="description" content="Cognate compared with QuPath: what each is for, cost and license, and the role of AI, with sources.">
+<meta name="description" content="QuPath is free, published and already uses machine learning. Cognate, still in development, is designed to move the AI to the front: you describe the measurement, tested code does the math, a named person approves, and every run writes its own record.">
 <meta property="og:title" content="Cognate vs QuPath: Cognate">
 <meta property="og:description" content="Cognate compared with QuPath: what each is for, cost and license, and the role of AI, with sources.">
 <meta property="og:image" content="media/omaha-poster.jpg">
@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="compare.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -25,24 +26,139 @@
   </div>
 </header>
 <main id="main">
-<section class="phead"><div class="wrap fade"><p class="kicker">Compare</p><h1 class="display">Cognate vs QuPath.</h1><p class="lede">How Cognate sits next to QuPath. They do different jobs, and Cognate is built to be checked against the tools labs already trust.</p></div></section>
-<section class="tight"><div class="wrap">
-  <div class="scroll fade"><table class="tbl vs">
-    <thead><tr><th></th><th>Cognate Omaha</th><th>QuPath</th></tr></thead>
-    <tbody><tr><td>Made by</td><td>Hardy Wang</td><td>Open-source project</td></tr><tr><td>What it&rsquo;s for</td><td>Guided analysis from raw scans to a checked result and methods text. Starts with micro-CT bone volume.</td><td>Digital pathology and whole slide image analysis.<sup><a href="#s1">1</a></sup></td></tr><tr><td>Cost and license</td><td>Not set. In development.</td><td>Free, GPL-3.0. Windows, macOS and Linux.<sup><a href="#s1">1</a>,<a href="#s2">2</a></sup></td></tr><tr><td>Role of AI</td><td>Planned: an AI model reads your request and proposes the pipeline and settings. Today the app matches keywords. Code does every calculation either way.</td><td>Not covered by the cited sources.</td></tr><tr><td>Who approves results</td><td>A named person approves the settings on their own images before any result counts.</td><td>Not described in the cited source.</td></tr><tr><td>Methods write-up</td><td>Filled in from the signed run record.</td><td>Not described in the cited source.</td></tr></tbody></table></div>
-  <p class="fine fade">Facts about QuPath come only from the sources below, checked in December 2026. &ldquo;Not described in the cited source&rdquo; means we didn&rsquo;t find it there, not that QuPath lacks it. Spot a mistake? <a class="tlink" href="contact.html">Tell us</a> and we&rsquo;ll fix it.</p>
-</div></section>
+<section class="phead"><div class="wrap fade"><p class="kicker">Compare</p><h1 class="display">Cognate vs QuPath.</h1><p class="lede">QuPath is free, published and already uses machine learning. Cognate, still in development, is designed to move the AI to the front: you describe the measurement, tested code does the math, a named person approves, and every run writes its own record.</p><p class="fine byline">A long read from the Cognate team. Sources checked December 2026. Cognate is in development and not yet released.</p></div></section>
+<section class="tight"><div class="wrap docs">
+<nav class="toc fade" aria-label="On this page"><p>Contents</p><a href="#abstract">Abstract</a><a href="#intro">Introduction</a><a href="#what-qupath">What QuPath is</a><a href="#what-cognate">What Cognate is</a><a href="#workflow">Workflow compared</a><a href="#efficiency">Efficiency</a><a href="#ai-native">AI-native by design</a><a href="#reproducibility">Reproducibility</a><a href="#privacy">Data privacy</a><a href="#cost">Cost and licensing</a><a href="#qupath-better">Where QuPath is better today</a><a href="#validation">How Cognate will be checked</a><a href="#table">Summary table</a><a href="#conclusion">Conclusion</a><a href="#references">References</a></nav>
+<article class="doc fade">
+<h2 id="abstract">Abstract</h2>
+<p>QuPath is a free, open-source desktop program for digital pathology and whole slide image analysis. It is published in a peer-reviewed journal, and it already includes machine learning in the form of trainable pixel and object classifiers and deep learning extensions. This article compares it with Cognate, a desktop app for research labs that is still in development. We do not argue that QuPath lacks intelligence. We argue about where the intelligence sits. In QuPath, the scientist is the planner: they choose the commands, draw the training regions, tune thresholds, and turn a recorded workflow into a script to process a batch. Cognate is designed the other way around. An AI model is planned to read a plain-language request and propose the pipeline and settings, tested code does every calculation, a named person approves, and every run is written to a signed record with a methods paragraph. For histology scoring and stained area or cell counting, those Cognate pipelines are specified but not yet built. We describe the design, the evidence we have, and the evidence we still owe.</p>
 
-<section><div class="wrap"><div class="grid3 fade">
-  <div class="card"><span class="tag">QuPath</span><p>QuPath is free, open-source software (GPL-3.0) for digital pathology and whole slide image analysis, on Windows, macOS and Linux.<sup><a href="#s1">1</a>,<a href="#s2">2</a></sup></p></div>
-  <div class="card"><span class="tag">Cognate</span><p>Cognate&rsquo;s planned histology help is narrower: help with standard cartilage scores, with the score always set by a person.</p></div>
-  <div class="card"><span class="tag">Checking</span><p>No Cognate pipeline is checked against QuPath yet. Histology help is on the roadmap, not built.</p></div>
-</div></div></section>
+<h2 id="intro">Introduction</h2>
+<p>In an osteoarthritis lab, sections are scanned, images are opened one by one, regions are outlined, thresholds are set, cells or stained area are counted, and a spreadsheet slowly grows. At the end, someone has to remember which threshold was used on which batch and write it into a methods section.</p>
+<p>QuPath gave labs a capable, free tool for this work. The question here is not whether QuPath can produce a good measurement. It can. The question is how much expert attention each measurement costs, and how much of the reasoning behind it lives only in the head of the person who clicked through it.</p>
+<p>Cognate starts from that question. The sections below set the two side by side, including where QuPath is clearly the better choice today.</p>
 
-<section><div class="wrap"><div class="sources fade"><p class="kicker">Sources</p><ol><li id="s1"><a href="https://qupath.readthedocs.io/en/0.6/docs/intro/acknowledgements.html">QuPath license and acknowledgements, QuPath docs</a></li><li id="s2"><a href="https://qupath.readthedocs.io/en/0.6/docs/intro/installation.html">QuPath installation, QuPath docs</a></li></ol></div>
-  <p class="kicker" style="margin-top:48px">More comparisons</p><div class="chips"><a class="chip" href="vs-ctan.html">Cognate vs CTAn</a><a class="chip" href="vs-bonej.html">Cognate vs BoneJ</a><a class="chip" href="vs-fiji.html">Cognate vs Fiji / ImageJ</a><a class="chip" href="vs-dragonfly.html">Cognate vs Dragonfly</a><a class="chip" href="vs-imaris.html">Cognate vs Imaris</a><a class="chip" href="vs-amira.html">Cognate vs Amira</a><a class="chip" href="compare.html">All tools in one table</a></div>
+<h2 id="what-qupath">What QuPath is</h2>
+<p>QuPath describes itself as open source software for digital pathology and whole slide image analysis, and as cross-platform, user-friendly, extensible and scriptable<sup><a href="#s1">1</a></sup>. It is released under the GNU General Public License v3.0<sup><a href="#s3">3</a></sup>. Installers are offered for 64-bit Windows, for macOS (Intel and Apple silicon builds), and for Linux<sup><a href="#s4">4</a></sup>. At the time of writing, the documentation covers the 0.7.x series and lists 0.7.1 as the latest release<sup><a href="#s2">2</a></sup>. The project states that QuPath "is not intended for clinical, diagnostic or therapeutic purposes"<sup><a href="#s3">3</a></sup>.</p>
+<p>The reference paper is Bankhead and colleagues in <em>Scientific Reports</em> (2017)<sup><a href="#s5">5</a></sup>, which the project asks users to cite<sup><a href="#s6">6</a></sup>. The paper presents QuPath as a Java application with a JavaFX interface, a tile-based viewer for whole slide images, built-in cell segmentation that "can detect potentially millions of cells as objects within a single WSI," an automated tissue microarray dearrayer, batch processing and scripting<sup><a href="#s5">5</a></sup>. In the paper, the authors applied it to a colon cancer cohort of 660 patients and reported associations between QuPath-derived measurements (CD3 and CD8 density, p53, PD-L1, tumor stromal percentage) and survival<sup><a href="#s5">5</a></sup>.</p>
+<h3>Machine learning in QuPath</h3>
+<p>QuPath is not a tool without AI. The 2017 paper already describes random trees classifiers trained interactively for tasks such as tumor, stroma and other tissue classification<sup><a href="#s5">5</a></sup>. The current pixel classifier lets the user choose between classifier types including artificial neural networks and random trees, pick features such as stain channels and smoothing scales, and preview predictions live<sup><a href="#s7">7</a></sup>. The documentation also covers deep learning integrations: the Deep Java Library, the Bioimage Model Zoo, InstanSeg, StarDist and WSInfer, along with GPU set-up<sup><a href="#s12">12</a></sup>. StarDist, for example, is added as an extension, its example models are downloaded separately, and its early support "is only available by scripting"<sup><a href="#s13">13</a></sup>.</p>
+<p>What the documentation we reviewed does not describe is a natural-language layer: a way to say what you want measured and have the software assemble the steps<sup><a href="#s12">12</a></sup>. The machine learning in QuPath sits inside individual commands. The planning of the analysis is still the user's job.</p>
+
+<h2 id="what-cognate">What Cognate is</h2>
+<p>Cognate is a desktop app for Mac and Windows, being built for research labs. Its goal is to turn raw instrument data into checked measurements, figures and a methods paragraph. It is made by Hardy Wang, who works in a university osteoarthritis lab. The current development version is called Omaha. It is not released, and price and license have not been set.</p>
+<p>Cognate is built around a few fixed rules. Every number comes from tested code. The AI only picks the pipeline and settings, and it never produces a number. Images never leave the computer. A named person approves the settings on their own images before any result counts. Every run is logged in a signed, chained run record that includes a hash of the settings and hashes of the input files. The same settings are applied across a batch. Each pipeline must be validated against a trusted tool before it counts.</p>
+<h3>Built today</h3>
+<p>The development build has been tested on synthetic test scans only. It has a desktop window backed by a local Python engine that listens only on the computer itself. The user picks a folder, and the engine refuses paths outside it. There is one working pipeline, micro-CT bone volume and BV/TV, which reports both 2D voxel-count and 3D surface-based values. There is a set-up screen to adjust settings, an approval step, and a save step that recomputes input hashes and refuses to save if anything has changed. Results go to a folder with a run record and a methods paragraph from a fixed template. A 3D view shows the segmented bone for looking only. Today, requests are matched by keyword. The AI model is planned, not built.</p>
+<h3>Planned, relevant to QuPath users</h3>
+<p>The pipelines that overlap with QuPath are planned but have no code yet. They include histology scoring assist for OARSI and Mankin grading, stained area, and cell counting. Specs are written for them. Nothing in this article should be read as saying Cognate can do these things today.</p>
+
+<h2 id="workflow">Workflow compared</h2>
+<p>Take a concrete task: measuring stained area and counting positive cells in a set of cartilage sections from one experiment.</p>
+<h3>In QuPath</h3>
+<p>The cell detection tutorial walks through the path. The user draws an annotation around the region of interest, opens positive cell detection, sets a score compartment such as nuclear DAB optical density, and sets a threshold<sup><a href="#s8">8</a></sup>. They run detection, inspect the result, open the measurement table and look at the histogram to judge whether the threshold was right. The tutorial's own example moves from a threshold of 0.2 to a suggestion that "around 0.1 looks like it is likely to perform well"<sup><a href="#s8">8</a></sup>. If negative DAB values appear, the tutorial recommends estimating stain vectors and repeating detection<sup><a href="#s8">8</a></sup>. Results are exported as CSV<sup><a href="#s8">8</a></sup>.</p>
+<p>For stained area by pixel classification, the user draws small training annotations for each class, presses live prediction, adds annotations where the prediction is wrong, chooses a classifier type, sets resolution, edits features, names and saves the classifier, and then creates measurements<sup><a href="#s7">7</a></sup>. The documentation describes ten such steps for one classifier<sup><a href="#s7">7</a></sup>.</p>
+<p>To process the rest of the batch, the user turns the command history into a script and uses Run for project<sup><a href="#s10">10</a></sup>. The documentation notes that "currently, I'm afraid it's necessary to go through the process of creating a script to achieve automation"<sup><a href="#s9">9</a></sup>. It also notes that hand-drawn annotations are not recorded, redundant steps can end up in the script, Run for project overwrites saved data, and the version processed is the last one saved<sup><a href="#s10">10</a></sup>.</p>
+<h3>In Cognate (as designed)</h3>
+<p>The planned path is shorter on the user's side. The scientist points Cognate at the folder of images and writes what they want, for example "stained area and positive cell count in the cartilage, same settings for all sections." The AI model is planned to read that request and propose a pipeline and settings. The scientist opens the set-up screen, checks the proposed settings on their own images, and adjusts anything that looks wrong. A named person approves. Tested code then runs the same settings across every image in the folder. The output folder holds the numbers, the figures, the run record and a methods paragraph.</p>
+<p>The judgement step does not disappear; Cognate is designed to keep it with the scientist. What is designed to disappear is the assembly work around it: finding the right menu, converting a workflow into a script, and writing down afterwards what was done.</p>
+
+<h2 id="efficiency">Efficiency: where the time goes</h2>
+<p>We will not quote speedups: Cognate has not been timed against QuPath on real data. We can name where the time goes in the documented QuPath workflow, and how Cognate is designed to change each part.</p>
+<h3>Planning the analysis</h3>
+<p>QuPath gives the user many correct ways to reach an answer. That is a strength, but it means each project starts with decisions about commands, classifier types, features and resolution<sup><a href="#s7">7</a></sup>. The pixel classifier page advises that "less is more" for features, which is good advice that still has to be learned and applied<sup><a href="#s7">7</a></sup>. In Cognate, the AI model is planned to make the first proposal, so the scientist starts by reviewing a plan rather than building one.</p>
+<h3>Moving from one image to many</h3>
+<p>In QuPath, batch work goes through scripting. Scripts are written in Groovy, and the scripting guide warns that the API "has changed considerably before" and describes parts of it as "a work-in-progress"<sup><a href="#s11">11</a></sup>. A lab without a Groovy user often ends up clicking through images. Cognate is designed so that applying the same settings across a batch is the default behaviour of every pipeline, with no script in between.</p>
+<h3>Bookkeeping</h3>
+<p>QuPath logs many commands in a command history, which the documentation describes as "a record of what has been done within an image"<sup><a href="#s9">9</a></sup>. That record is per image, and not every action is captured<sup><a href="#s10">10</a></sup>. Gathering the settings for a whole experiment into a methods section is left to the user. Cognate is designed to write the run record and methods paragraph automatically for every run. In the current build this already works for the micro-CT pipeline, using a fixed template.</p>
+<h3>Switching tools</h3>
+<p>A musculoskeletal lab rarely works with one data type. The same project might involve micro-CT, histology, gels and qPCR. QuPath is focused on pathology and bioimage analysis<sup><a href="#s1">1</a></sup>, so other data types go to other programs, each with its own learning curve and export format. Cognate is planned as one app across instruments, with one way of asking, one approval step and one record format.</p>
+
+<h2 id="ai-native">AI-native by design</h2>
+<p>As described above, QuPath has real machine learning. The difference is the role the AI plays. In QuPath, machine learning is a component the user configures: they supply training annotations, choose features, and decide where the classifier is reliable. The pixel classification guide is candid that these classifiers "only have access to local texture information" and recommends restricting measurements to regions where they work well<sup><a href="#s7">7</a></sup>. Deep learning models are added by installing extensions, downloading model files and, in the case of StarDist, running scripts<sup><a href="#s13">13</a></sup>.</p>
+<p>Cognate is designed with the AI at the front door instead. The planned model reads a plain-language request and selects a pipeline and settings. It does not compute anything. Every number still comes from tested, deterministic code that has been checked against a trusted reference. A language model is good at understanding what a scientist means and choosing among known methods. It is not the right thing to trust with arithmetic on pixels. The human approval step sits between the two.</p>
+<p>This is a 2026 design choice, not a criticism of QuPath: it is what becomes possible when a tool is planned from the start around a model that understands requests.</p>
+
+<h2 id="reproducibility">Reproducibility, records and the methods section</h2>
+<p>QuPath takes reproducibility seriously. Its documentation says workflows let a user "see how the results were generated, and so the same steps can be applied to other images"<sup><a href="#s9">9</a></sup>. The 2017 paper argues that manual scoring has high variability and limited reproducibility, which is part of why the software exists<sup><a href="#s5">5</a></sup>.</p>
+<p>The gaps are in what is recorded by default. The documentation lists actions that are not logged, including hand-drawn annotations and operations on selected objects<sup><a href="#s10">10</a></sup>. Scripts can contain redundant steps that the user has to read and remove<sup><a href="#s10">10</a></sup>. The citation page asks users to cite the paper, and we did not find guidance there on recording version or settings in a methods section<sup><a href="#s6">6</a></sup>. In practice, the methods paragraph for a QuPath analysis is written by hand.</p>
+<p>Cognate is designed to close these gaps as a rule, not an option:</p>
+<ul>
+<li>Every run is logged in a signed, chained run record. Each record holds a hash of the settings and hashes of every input file, and links to the one before it, so an edited record is detectable.</li>
+<li>Saving recomputes the input hashes and refuses to save if a file changed after approval. This works in today's build.</li>
+<li>The same settings are applied across a batch, so there is no per-image drift.</li>
+<li>A methods paragraph is generated from the run record. Today this uses a fixed template for the micro-CT pipeline.</li>
+<li>A named person approves the settings before results count, so the record says who checked the work, not only what ran.</li>
+</ul>
+
+<h2 id="privacy">Data privacy and where images live</h2>
+<p>Both tools are desktop software. QuPath is installed and run on the user's own Windows, macOS or Linux machine<sup><a href="#s4">4</a></sup>, and its documentation also covers connecting to OMERO image servers<sup><a href="#s2">2</a></sup>. We have no reason to think QuPath sends images elsewhere, and we do not suggest it does.</p>
+<p>The point of comparison is the AI layer. Cognate is designed so that adding an AI model does not change where images live: images never leave the computer. The engine in today's build listens only on the local machine and refuses to read outside the folder the user chose. For labs with unpublished data or institutional rules about where images may go, this is a requirement.</p>
+
+<h2 id="cost">Cost, licensing and access</h2>
+<p>QuPath is open source under the GNU General Public License v3.0<sup><a href="#s3">3</a></sup>, and installers are freely downloadable from the project site<sup><a href="#s1">1</a></sup>. The source is public, and the project has a user forum and documentation under a Creative Commons license<sup><a href="#s1">1</a></sup><sup><a href="#s3">3</a></sup>. The installers are not code-signed, so Windows and macOS show security warnings on first launch, and the Windows installer may need administrator rights<sup><a href="#s4">4</a></sup>. These are small hurdles, but they matter on locked-down university machines.</p>
+<p>Cognate's price and license have not been set. We will not guess. A fair comparison on cost can only be made once those decisions are public. What we can say is that the time a scientist spends building and maintaining scripts is a real cost even when the software is free, and that is the cost Cognate is designed to reduce.</p>
+
+<h2 id="qupath-better">Where QuPath is the better choice today</h2>
+<p>For anyone who needs to analyse histology now, QuPath is the better choice. Specifically:</p>
+<ul>
+<li><strong>It exists and Cognate's histology pipelines do not.</strong> Cognate's histology scoring assist, stained area and cell counting are specifications without code.</li>
+<li><strong>It is published.</strong> The 2017 paper describes its methods and shows their use on a 660-patient cohort<sup><a href="#s5">5</a></sup>. Cognate has no published validation of any kind yet.</li>
+<li><strong>It handles whole slide images at scale.</strong> Its tile-based viewer and cell detection are built for very large slides<sup><a href="#s5">5</a></sup>. Cognate's planned histology work has not been tested on whole slide images.</li>
+<li><strong>It offers flexible, interactive classifiers and deep learning.</strong> Trainable pixel classifiers, cell classification, and models such as StarDist and InstanSeg give expert users far more control than a fixed pipeline<sup><a href="#s7">7</a></sup><sup><a href="#s12">12</a></sup>.</li>
+<li><strong>It has tissue microarray support.</strong> The automated TMA dearrayer described in the paper<sup><a href="#s5">5</a></sup> is not in Cognate's plans.</li>
+<li><strong>It runs on Linux and is open source.</strong> QuPath supports Linux<sup><a href="#s4">4</a></sup> and its source is open<sup><a href="#s3">3</a></sup>. Cognate is planned for Mac and Windows, and its license is not set.</li>
+<li><strong>It is scriptable without limits.</strong> A lab with a confident Groovy user can build almost anything<sup><a href="#s11">11</a></sup>. Cognate's design deliberately trades some of that freedom for fixed, validated pipelines.</li>
+</ul>
+<p>For method development or large-scale whole slide pathology, QuPath is likely to remain the right tool even after Cognate ships. Cognate is aimed at the routine measurement a lab repeats every week, where consistency and a clean record matter more than flexibility.</p>
+
+<h2 id="validation">How Cognate will be checked</h2>
+<p>Cognate has a rule that no pipeline counts until it has been validated against a trusted tool. For micro-CT, that reference is CTAn, and the first milestone is a comparison with CTAn on a real scan. That comparison has not been done yet. Today's micro-CT pipeline has only been run on synthetic test scans.</p>
+<p>For the histology pipelines, the plan is the same in principle. Stained area and cell counts will be compared against an established tool on the same images and the same regions. QuPath is a natural candidate for that reference, because it is open, published and well documented. For OARSI and Mankin grading, the reference is expert human scoring, and the scoring assist is designed to support a grader rather than replace one. The named-person approval step exists for exactly this reason.</p>
+<p>We will publish the comparison method and results, including disagreements. Until then, everything here about Cognate's histology work describes a design, not a result.</p>
+
+<h2 id="table">Summary table</h2>
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th></th><th>QuPath</th><th>Cognate</th></tr></thead>
+<tbody>
+<tr><td>Status</td><td>Released, 0.7.1<sup><a href="#s2">2</a></sup></td><td>In development (Omaha); histology pipelines not built</td></tr>
+<tr><td>Scope</td><td>Digital pathology and bioimage analysis<sup><a href="#s1">1</a></sup></td><td>Planned: one app across instruments</td></tr>
+<tr><td>Machine learning</td><td>Trainable classifiers, deep learning extensions<sup><a href="#s7">7</a></sup><sup><a href="#s12">12</a></sup></td><td>Planned: AI model chooses pipeline and settings; tested code computes</td></tr>
+<tr><td>Starting an analysis</td><td>User selects commands and parameters<sup><a href="#s8">8</a></sup></td><td>Planned: plain-language request, then review</td></tr>
+<tr><td>Batches</td><td>Workflow to Groovy script, Run for project<sup><a href="#s10">10</a></sup></td><td>Same settings across the batch by default</td></tr>
+<tr><td>Record</td><td>Per-image command history, not all actions logged<sup><a href="#s10">10</a></sup></td><td>Signed, chained run record with file hashes (built for micro-CT)</td></tr>
+<tr><td>Methods paragraph</td><td>Written by the user</td><td>Generated from the run record (built for micro-CT)</td></tr>
+<tr><td>Approval</td><td>Not a built-in step</td><td>Named person approves before results count</td></tr>
+<tr><td>Platforms</td><td>Windows, macOS, Linux<sup><a href="#s4">4</a></sup></td><td>Mac and Windows</td></tr>
+<tr><td>License</td><td>GPL v3.0<sup><a href="#s3">3</a></sup></td><td>Not set</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="conclusion">Conclusion</h2>
+<p>QuPath is free, published, flexible and capable of serious machine learning. It is also built around an expert operator who knows which command to run, how to read a histogram to set a threshold, and how to turn a workflow into a script.</p>
+<p>Cognate is being designed for the version of that work that most labs do most weeks. The AI model is planned to handle the planning, so the scientist starts by checking a proposal instead of assembling one. Tested code does the arithmetic. A named person approves. Every run produces a signed record and a methods paragraph without anyone having to remember to write it. Images stay on the computer. One app covers the instruments a lab actually uses, not one tool per instrument.</p>
+<p>None of that is a reason to stop using QuPath today. Cognate's histology pipelines do not exist yet, and they will have to earn trust through published comparison on real data. The case we are making is about direction: scientists should spend their time deciding whether a result is right, not on the clicking and bookkeeping around it.</p>
+<h2 id="references">References</h2>
+<div class="sources"><ol>
+  <li id="s1"><a href="https://qupath.github.io">QuPath project home page, qupath.github.io</a></li>
+  <li id="s2"><a href="https://qupath.readthedocs.io">QuPath documentation (0.7.x), Read the Docs</a></li>
+  <li id="s3"><a href="https://qupath.readthedocs.io/en/stable/docs/intro/acknowledgements.html">License and Acknowledgements, QuPath documentation</a></li>
+  <li id="s4"><a href="https://qupath.readthedocs.io/en/stable/docs/intro/installation.html">Installation, QuPath documentation</a></li>
+  <li id="s5"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5715110/">Bankhead P. et al. QuPath: Open source software for digital pathology image analysis. Scientific Reports 7, 16878 (2017)</a></li>
+  <li id="s6"><a href="https://qupath.readthedocs.io/en/stable/docs/intro/citing.html">Citing QuPath, QuPath documentation</a></li>
+  <li id="s7"><a href="https://qupath.readthedocs.io/en/stable/docs/tutorials/pixel_classification.html">Pixel classification tutorial, QuPath documentation</a></li>
+  <li id="s8"><a href="https://qupath.readthedocs.io/en/stable/docs/tutorials/cell_detection.html">Cell detection tutorial, QuPath documentation</a></li>
+  <li id="s9"><a href="https://qupath.readthedocs.io/en/stable/docs/scripting/workflows.html">Workflows, QuPath documentation</a></li>
+  <li id="s10"><a href="https://qupath.readthedocs.io/en/stable/docs/scripting/workflows_to_scripts.html">Workflows to scripts, QuPath documentation</a></li>
+  <li id="s11"><a href="https://qupath.readthedocs.io/en/stable/docs/scripting/overview.html">Custom scripts, QuPath documentation</a></li>
+  <li id="s12"><a href="https://qupath.readthedocs.io/en/stable/docs/deep/index.html">Deep learning, QuPath documentation</a></li>
+  <li id="s13"><a href="https://qupath.readthedocs.io/en/stable/docs/deep/stardist.html">StarDist, QuPath documentation</a></li>
+</ol></div>
+<p class="fine" style="margin-top:20px">Facts about QuPath come only from the sources above, checked in December 2026. Where we say a source does not describe something, that means we did not find it there, not that QuPath lacks it. Spot a mistake? <a class="tlink" href="contact.html">Tell us</a> and we&rsquo;ll fix it.</p>
+<p class="kicker" style="margin-top:48px">More comparisons</p><div class="chips"><a class="chip" href="vs-ctan.html">Cognate vs CTAn</a><a class="chip" href="vs-bonej.html">Cognate vs BoneJ</a><a class="chip" href="vs-fiji.html">Cognate vs Fiji / ImageJ</a><a class="chip" href="vs-dragonfly.html">Cognate vs Dragonfly</a><a class="chip" href="vs-imaris.html">Cognate vs Imaris</a><a class="chip" href="vs-amira.html">Cognate vs Amira</a><a class="chip" href="compare.html">All tools in one table</a></div>
+</article>
 </div></section>
-<section><div class="wrap"><div class="night cta fade">
+<section class="endcta"><div class="wrap"><div class="night cta fade">
   <div><h2 class="display">See it for yourself.</h2><p style="margin-top:16px;max-width:460px">Try the review step in your browser, or read how a full run works.</p></div>
   <div class="acts"><a class="btn light lg" href="demo.html">Try the demo</a><a class="btn ghost lg" href="docs.html">Read the docs</a></div>
 </div></div></section>
@@ -57,7 +173,7 @@
     <nav class="foot-cols" aria-label="Footer">
       <div><p class="fh">Product</p><a href="omaha.html">Omaha</a><a href="pipelines.html">Pipelines</a><a href="demo.html">Demo</a><a href="roadmap.html">Roadmap</a></div>
       <div><p class="fh">Learn</p><a href="docs.html">Docs</a><a href="rules.html">Rules</a><a href="compare.html">All tools compared</a></div>
-      <div><p class="fh">Compare</p><a href="vs-ctan.html">vs CTAn</a><a href="vs-bonej.html">vs BoneJ</a><a href="vs-fiji.html">vs Fiji / ImageJ</a><a href="vs-dragonfly.html">vs Dragonfly</a><a href="vs-imaris.html">vs Imaris</a><a href="vs-amira.html">vs Amira</a><a href="vs-qupath.html">vs QuPath</a></div>
+      <div><p class="fh">Compare</p><a href="vs-ctan.html">Cognate vs CTAn</a><a href="vs-bonej.html">Cognate vs BoneJ</a><a href="vs-fiji.html">Cognate vs Fiji / ImageJ</a><a href="vs-dragonfly.html">Cognate vs Dragonfly</a><a href="vs-imaris.html">Cognate vs Imaris</a><a href="vs-amira.html">Cognate vs Amira</a><a href="vs-qupath.html">Cognate vs QuPath</a></div>
       <div><p class="fh">Contact</p><a href="contact.html">Get updates</a><a href="contact.html#lab">Tell us about your lab</a><a href="https://h-ardy.github.io/nod/">Nod, also by Hardy</a></div>
     </nav>
   </div>

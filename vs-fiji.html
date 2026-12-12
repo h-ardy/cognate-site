@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cognate vs Fiji / ImageJ: Cognate</title>
-<meta name="description" content="Cognate compared with Fiji / ImageJ: what each is for, cost and license, and the role of AI, with sources.">
+<meta name="description" content="Fiji gives scientists a superb open toolbox and leaves the assembly, scripting and record keeping to them. Cognate, now in development, is designed to do that work for you: AI picks a validated pipeline, tested code makes every number, and a named person signs off.">
 <meta property="og:title" content="Cognate vs Fiji / ImageJ: Cognate">
 <meta property="og:description" content="Cognate compared with Fiji / ImageJ: what each is for, cost and license, and the role of AI, with sources.">
 <meta property="og:image" content="media/omaha-poster.jpg">
@@ -12,6 +12,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="compare.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -25,24 +26,151 @@
   </div>
 </header>
 <main id="main">
-<section class="phead"><div class="wrap fade"><p class="kicker">Compare</p><h1 class="display">Cognate vs Fiji / ImageJ.</h1><p class="lede">How Cognate sits next to Fiji / ImageJ. They do different jobs, and Cognate is built to be checked against the tools labs already trust.</p></div></section>
-<section class="tight"><div class="wrap">
-  <div class="scroll fade"><table class="tbl vs">
-    <thead><tr><th></th><th>Cognate Omaha</th><th>Fiji / ImageJ</th></tr></thead>
-    <tbody><tr><td>Made by</td><td>Hardy Wang</td><td>Open-source community</td></tr><tr><td>What it&rsquo;s for</td><td>Guided analysis from raw scans to a checked result and methods text. Starts with micro-CT bone volume.</td><td>General scientific image analysis with a large plugin ecosystem.<sup><a href="#s1">1</a></sup></td></tr><tr><td>Cost and license</td><td>Not set. In development.</td><td>Free. ImageJ is public domain in the US; Fiji is GPL.<sup><a href="#s1">1</a></sup></td></tr><tr><td>Role of AI</td><td>Planned: an AI model reads your request and proposes the pipeline and settings. Today the app matches keywords. Code does every calculation either way.</td><td>Depends on plugins.</td></tr><tr><td>Who approves results</td><td>A named person approves the settings on their own images before any result counts.</td><td>Not described in the cited source.</td></tr><tr><td>Methods write-up</td><td>Filled in from the signed run record.</td><td>Not described in the cited source.</td></tr></tbody></table></div>
-  <p class="fine fade">Facts about Fiji / ImageJ come only from the sources below, checked in December 2026. &ldquo;Not described in the cited source&rdquo; means we didn&rsquo;t find it there, not that Fiji / ImageJ lacks it. Spot a mistake? <a class="tlink" href="contact.html">Tell us</a> and we&rsquo;ll fix it.</p>
-</div></section>
+<section class="phead"><div class="wrap fade"><p class="kicker">Compare</p><h1 class="display">Cognate vs Fiji / ImageJ.</h1><p class="lede">Fiji gives scientists a superb open toolbox and leaves the assembly, scripting and record keeping to them. Cognate, now in development, is designed to do that work for you: AI picks a validated pipeline, tested code makes every number, and a named person signs off.</p><p class="fine byline">A long read from the Cognate team. Sources checked December 2026. Cognate is in development and not yet released.</p></div></section>
+<section class="tight"><div class="wrap docs">
+<nav class="toc fade" aria-label="On this page"><p>Contents</p><a href="#abstract">Abstract</a><a href="#intro">Introduction</a><a href="#what-fiji">What Fiji is</a><a href="#what-cognate">What Cognate is</a><a href="#workflow">Workflow compared</a><a href="#efficiency">Efficiency</a><a href="#ai">AI-native by design</a><a href="#reproducibility">Reproducibility and records</a><a href="#privacy">Data privacy</a><a href="#cost">Cost and licensing</a><a href="#where-fiji-wins">Where Fiji is better today</a><a href="#validation">How Cognate will be checked</a><a href="#conclusion">Conclusion</a><a href="#references">References</a></nav>
+<article class="doc fade">
+<h2 id="abstract">Abstract</h2>
+<p>Fiji, the "batteries-included" distribution of ImageJ, is a long-established open-source platform for biological image analysis. It is free, open source, extensible and backed by two well-cited 2012 papers. It is also a general toolkit: the scientist chooses the menu commands, sets the parameters, records or writes a macro to repeat them, and keeps track of what was done. This article compares that workflow with Cognate, a desktop app now in development that is designed around a different split of labour. In Cognate, an AI model is planned to read a plain-language request and choose a validated pipeline and its settings, tested code produces every number, a named person approves the settings, and the app writes a signed run record and a methods paragraph. We describe both tools from their own documentation, show where the time goes in each, and say plainly where Fiji is the better choice today. Cognate has not yet been validated on real data, and we describe how it will be.</p>
 
-<section><div class="wrap"><div class="grid3 fade">
-  <div class="card"><span class="tag">Fiji / ImageJ</span><p>Fiji and ImageJ are general scientific image analysis tools with a large plugin ecosystem, free to use.<sup><a href="#s1">1</a></sup></p></div>
-  <div class="card"><span class="tag">Cognate</span><p>Cognate is narrower on purpose. Each pipeline is fixed and tested, so a lab gets the same steps for every sample without building its own macro.</p></div>
-  <div class="card"><span class="tag">Checking</span><p>Where a Cognate pipeline overlaps with an ImageJ method, the ImageJ result is one of the tools it is checked against.</p></div>
-</div></div></section>
+<h2 id="intro">Introduction: the cost of a general toolkit</h2>
+<p>Most lab image analysis is not hard because the math is hard. It is hard because the path from a folder of raw files to a number in a figure has many small steps, and every one of them is a chance to drift. Open the file. Pick a channel. Apply a filter. Choose a threshold. Run a measurement. Copy the result. Do it again for the next image, with the same settings, and remember months later what those settings were.</p>
+<p>Fiji handles each of those steps well. Its strength is that it gives you a large, open set of tools and lets you combine them any way you like. The cost of that strength is that the combining, the repeating and the record keeping are left to the person at the keyboard. The ImageJ project's own batch tutorial makes the point directly. A macro recorded from menu clicks "will only ever work on the image that was loaded", and running it one image at a time "is not ideal!"<sup><a href="#s6">6</a></sup> The fix it teaches is to edit the recorded code and write a <code>for</code> loop over the folder.<sup><a href="#s6">6</a></sup> That is a reasonable fix for someone comfortable with code. For many bench scientists it is a wall.</p>
+<p>Cognate starts from the other end. It is designed to offer a small number of finished, validated pipelines, each tied to a kind of instrument data, and to handle the repetition and bookkeeping itself. The question here is simple: for the routine measurements a lab makes every week, which design gets a checked, reportable number with less effort and a better record?</p>
 
-<section><div class="wrap"><div class="sources fade"><p class="kicker">Sources</p><ol><li id="s1"><a href="https://imagej.net/Licensing">Licensing, ImageJ wiki</a></li></ol></div>
-  <p class="kicker" style="margin-top:48px">More comparisons</p><div class="chips"><a class="chip" href="vs-ctan.html">Cognate vs CTAn</a><a class="chip" href="vs-bonej.html">Cognate vs BoneJ</a><a class="chip" href="vs-dragonfly.html">Cognate vs Dragonfly</a><a class="chip" href="vs-imaris.html">Cognate vs Imaris</a><a class="chip" href="vs-amira.html">Cognate vs Amira</a><a class="chip" href="vs-qupath.html">Cognate vs QuPath</a><a class="chip" href="compare.html">All tools in one table</a></div>
+<h2 id="what-fiji">What Fiji is</h2>
+<h3>Origins</h3>
+<p>Fiji grows out of a long line of software. NIH Image, the predecessor of ImageJ, "was created by Wayne Rasband at NIH in 1987", at a time when "there was no image analysis program for the Macintosh computer".<sup><a href="#s4">4</a></sup> Rasband later rewrote it in Java for cross-platform use, and ImageJ became, in the words of its history paper, "a product of need and user driven development and collaboration".<sup><a href="#s4">4</a></sup></p>
+<p>Fiji ("Fiji Is Just ImageJ") was started as an open-source project to address limits in ImageJ's architecture for biological image analysis, by "bundling all required components into a self-contained package that will run on any computer platform".<sup><a href="#s3">3</a></sup> Today the project describes Fiji as "an image processing package", a "batteries-included" distribution of ImageJ2 "bundling a lot of plugins which facilitate scientific image analysis".<sup><a href="#s1">1</a></sup></p>
+<h3>What it offers</h3>
+<ul>
+<li><strong>Platforms.</strong> Builds for Windows, macOS and Linux, including Apple Silicon and arm64.<sup><a href="#s1">1</a></sup></li>
+<li><strong>Updates and extensions.</strong> An automatic update function and update sites for adding plugins.<sup><a href="#s1">1</a></sup> The 2012 paper describes the Updater as a way for "new algorithms [to] reach its broad user base as soon as possible".<sup><a href="#s3">3</a></sup></li>
+<li><strong>Scripting.</strong> A built-in Script Editor and support for many languages, including the ImageJ Macro language, Python, Groovy, JavaScript and others.<sup><a href="#s5">5</a></sup> A macro recorder turns menu actions into code.<sup><a href="#s4">4</a></sup><sup><a href="#s6">6</a></sup></li>
+<li><strong>Domain plugins.</strong> For example BoneJ, "a collection of skeletal biology plug-ins for ImageJ", which computes bone volume fraction (BV/TV), trabecular thickness, connectivity, anisotropy and more.<sup><a href="#s8">8</a></sup> Or StarDist, a cell and nucleus detection plugin that applies trained neural network models.<sup><a href="#s9">9</a></sup></li>
+<li><strong>Reach.</strong> The Fiji paper reported that updater records show Fiji "is used in every major academic research center throughout the world".<sup><a href="#s3">3</a></sup></li>
+</ul>
+<p>In short, Fiji is a mature, open, community platform. Nothing in this article is meant to suggest otherwise.</p>
+
+<h2 id="what-cognate">What Cognate is</h2>
+<p>Cognate is a desktop app for Mac and Windows, being built for research labs. Its job is to turn raw instrument data into checked measurements, figures and a methods paragraph. It is made by Hardy Wang, who works in a university osteoarthritis lab. The current development version is called "Omaha". It is not released, and its price and license are not set.</p>
+<h3>The rules it is built on</h3>
+<ul>
+<li>Every number comes from tested code. The AI only picks the pipeline and its settings; it never produces a measurement.</li>
+<li>Images never leave the computer.</li>
+<li>A named person approves the settings on their own images before any result counts.</li>
+<li>Every run is logged in a signed, chained run record that includes a hash of the settings and hashes of every input file.</li>
+<li>The same settings are applied across a batch.</li>
+<li>Each pipeline is validated against a trusted tool, such as CTAn or ImageJ, before it counts.</li>
+</ul>
+<h3>What exists today</h3>
+<p>The development build has been tested on synthetic test scans only. It has a desktop window with a local analysis engine that runs only on the user's own machine. The user picks a folder, and the engine refuses paths outside it. One pipeline exists: micro-CT bone volume and BV/TV. It reports both a 2D voxel-count value and a 3D surface-based value, because CTAn computes 2D and 3D values in those two different ways. There is a set-up screen to adjust settings, an approval step, and a save step that recomputes input file hashes and refuses to save if anything has changed. Each run writes a results folder with the run record and a methods paragraph from a fixed template. A 3D view lets the user look at the segmented bone; no numbers come from that view.</p>
+<p>Today, requests are matched to the pipeline by keyword. The AI model that will read plain-language requests is planned, not built. Comparison with CTAn on a real scan is the first milestone and has not happened yet.</p>
+<h3>What is planned</h3>
+<p>Specifications are written, with no code yet, for a micro-CT 3D render, histology scoring assistance (OARSI and Mankin), gel electrophoresis, and after those western blot, qPCR, ELISA, stained area and cell counting. An optional "Assist" feature is also planned. It would be off by default, would operate other apps one approved step at a time, would log each step, and would never produce measurements.</p>
+
+<h2 id="workflow">Workflow compared: from raw data to a reported number</h2>
+<p>Take a common task: measure the same quantity on every image in a folder, the same way, and report it. Here is how each tool is meant to get there.</p>
+<h3>In Fiji</h3>
+<ol>
+<li>Install Fiji, then, if the measurement needs a plugin, enable its update site. For BoneJ the documented route is Help &rsaquo; Update, Manage update sites, tick BoneJ and Fiji-Latest, apply and restart.<sup><a href="#s8">8</a></sup> StarDist needs three update sites (CSBDeep, StarDist and TensorFlow).<sup><a href="#s9">9</a></sup></li>
+<li>Open one image and work out the steps by hand from the menus: filtering, thresholding, separating objects, measuring. The batch tutorial's own example chains Bio-Formats import, Gaussian blur, thresholding, Watershed and particle counting.<sup><a href="#s6">6</a></sup></li>
+<li>Turn on the macro recorder so each menu action is captured as a line of code. The tutorial warns that some commands "will not be recorded, or not recorded correctly".<sup><a href="#s6">6</a></sup></li>
+<li>Edit the recorded macro so it works on any image, not just the one that was open.<sup><a href="#s6">6</a></sup></li>
+<li>Add a loop over the folder, close images as you go, and save outputs with names that do not overwrite each other.<sup><a href="#s6">6</a></sup> Alternatively, use Process &rsaquo; Batch &rsaquo; Macro or a script template.<sup><a href="#s7">7</a></sup></li>
+<li>Collect the results table, then write down, somewhere, which version, plugins and parameters were used, so the methods section can be written later.</li>
+</ol>
+<p>Each step is well supported. But the user is the one who designs the pipeline, writes or edits the code, and keeps the record.</p>
+<h3>In Cognate, as designed</h3>
+<ol>
+<li>Choose the folder of raw scans.</li>
+<li>Say what you want in plain language. Today the app matches keywords; the plan is for an AI model to read the request and choose the pipeline and starting settings.</li>
+<li>Review the settings on your own images in the set-up screen, adjust them, and approve them under your name.</li>
+<li>The same approved settings run across the whole batch. Tested code does every calculation.</li>
+<li>Save. The app re-checks every input file's hash, refuses if anything changed, and writes the results, a signed run record and a methods paragraph to a results folder.</li>
+</ol>
+<p>The scientific judgement step stays: a person looks at the segmentation on their own data and approves it. What goes away is the assembly work (finding the right commands, recording, editing code, writing loops) and the bookkeeping afterwards.</p>
+
+<h2 id="efficiency">Efficiency: where the time goes</h2>
+<p>We will not put numbers on Cognate's speed. It has not been benchmarked, and the only pipeline that exists has been run on synthetic data. What we can do is look at which steps exist in each workflow, because steps that do not exist take no time.</p>
+<h3>Building the pipeline</h3>
+<p>In Fiji, the pipeline is built by the user from general tools. That is what makes Fiji flexible, and it is also where a large share of the time goes, especially the first time a lab measures something new. Cognate is designed so that the pipeline is already built, validated against a trusted tool, and selected for the user. The time the user spends is on checking the result, not on constructing the method.</p>
+<h3>Keeping settings the same</h3>
+<p>Manual work invites drift. A threshold nudged on image 14 and not on image 15 is a common, silent source of error. In Fiji, consistency depends on running the same macro every time, which in turn depends on the user having written one. In Cognate, applying the same settings across a batch is a product rule, not a habit.</p>
+<h3>Writing it up</h3>
+<p>After the analysis, a Fiji user still has to reconstruct what was done for the methods section: which plugin, which version, which parameters. Cognate already writes a methods paragraph from a fixed template for its one built pipeline, alongside a run record of the settings and input files. That is time saved at the point where labs most often lose details.</p>
+<h3>One app, not one tool per job</h3>
+<p>Fiji is extended one plugin at a time, each with its own update site, settings and documentation.<sup><a href="#s1">1</a></sup><sup><a href="#s8">8</a></sup><sup><a href="#s9">9</a></sup> Labs also run separate, often instrument-specific programs for data that is not an image at all. Cognate is planned as one app across instruments (micro-CT, histology, gels, blots, qPCR, ELISA and others), with one approval step, one record format and one methods writer. Only the micro-CT pipeline exists today.</p>
+
+<h2 id="ai">AI-native by design</h2>
+<p>Fiji can run AI models. StarDist, for example, lets the user "select a neural network model from the dropdown list" and apply trained models for nuclei detection, with training done in a separate Python package.<sup><a href="#s9">9</a></sup> That is AI as a plugin: a specific model that does a specific analysis step inside a workflow the user still assembles and runs.</p>
+<p>Cognate puts AI in a different place. The plan is for the AI model to sit at the front of the workflow, read a request written the way a scientist would say it, and choose the pipeline and its settings. It is designed never to produce a measurement. Every number comes from tested, conventional code that has been checked against a trusted tool. This split is deliberate. Language models are good at turning a messy request into a structured choice. They are not something you want generating the value that goes into a figure.</p>
+<p>So the comparison is not "AI versus no AI". Fiji hosts AI models for analysis steps. Cognate is designed so that AI removes the work of choosing and configuring the method, while the numbers stay deterministic and a person approves. Today the request matching is keyword-based; the AI model is not built yet.</p>
+
+<h2 id="reproducibility">Reproducibility, records and the methods section</h2>
+<p>Fiji supports reproducible work. A saved macro or script is a precise record of the steps, and the project's Script Editor and many supported languages make that practical.<sup><a href="#s5">5</a></sup> BoneJ asks users to cite the specific release they used, which is good practice.<sup><a href="#s8">8</a></sup> But all of this is opt-in. If the user worked through menus and did not record, the record is whatever they wrote in a notebook.</p>
+<p>Cognate is designed so that the record is not optional. Every run produces a signed, chained run record with a hash of the settings and a hash of each input file. Before saving, the app recomputes those input hashes and refuses to save if any file has changed. A named person's approval is part of the record. A methods paragraph is written from a fixed template. These parts exist in the development build today for the micro-CT pipeline.</p>
+
+<h2 id="privacy">Data privacy and where images live</h2>
+<p>Fiji is desktop software that runs on the user's own computer, and the sources reviewed here describe no cloud processing for its core analysis.<sup><a href="#s1">1</a></sup> Its updater does connect to a server to fetch updates; the 2012 paper describes it offering to download updates from the main server each time Fiji launches.<sup><a href="#s3">3</a></sup> On privacy of image data, the two tools are on similar ground.</p>
+<p>Cognate makes local processing a product rule. Images never leave the computer. The analysis engine listens only on the local machine, and it refuses to read files outside the folder the user chose. When the planned AI model is added, the same rule applies: the images stay on the computer. For labs working with unpublished or clinical-adjacent data, having that rule written into the design, rather than depending on which plugins are installed, is a real advantage.</p>
+
+<h2 id="cost">Cost, licensing and access</h2>
+<p>Fiji is open source. It is distributed under the GNU GPL, builds on the ImageJ2 core (BSD 2-Clause), and includes the original ImageJ, which is in the public domain in the United States.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup> The licensing page notes that the public-domain waiver "applies only to U.S. law".<sup><a href="#s2">2</a></sup> Plugins have their own licenses, and not every extension is free of charge: the BoneJ page notes that its BoneJ+ GPU extensions are sold on a pay-per-use basis.<sup><a href="#s1">1</a></sup><sup><a href="#s8">8</a></sup> This openness is one of the reasons ImageJ grew; its history paper notes that the code "could be freely used in any form".<sup><a href="#s4">4</a></sup></p>
+<p>Cognate's price and license are not set. We will not guess. What can be said is that the costs of a free tool are not only the license. They include the hours spent assembling and scripting workflows and reconstructing methods later. Cognate is designed to cut those hours, and its eventual price should be judged against them.</p>
+
+<div class="tblwrap"><table class="tbl">
+<thead><tr><th></th><th>Fiji / ImageJ</th><th>Cognate (in development)</th></tr></thead>
+<tbody>
+<tr><td>Status</td><td>Released and mature<sup><a href="#s3">3</a></sup></td><td>Development build; one pipeline, tested on synthetic scans only</td></tr>
+<tr><td>Who builds the workflow</td><td>The user, from menus, plugins and scripts<sup><a href="#s5">5</a></sup><sup><a href="#s6">6</a></sup></td><td>Validated pipelines; AI planned to choose pipeline and settings</td></tr>
+<tr><td>Batch processing</td><td>Macro, script template or Process &rsaquo; Batch<sup><a href="#s7">7</a></sup></td><td>Default; same approved settings across the batch</td></tr>
+<tr><td>AI</td><td>Available through plugins such as StarDist<sup><a href="#s9">9</a></sup></td><td>Planned to choose method only; never produces numbers</td></tr>
+<tr><td>Run record</td><td>Up to the user (saved scripts, notes)</td><td>Signed, chained record with settings and file hashes</td></tr>
+<tr><td>Methods paragraph</td><td>Written by the user</td><td>Generated from a fixed template</td></tr>
+<tr><td>Human approval</td><td>Informal</td><td>Required, by a named person</td></tr>
+<tr><td>License</td><td>GPL (Fiji), public domain (ImageJ, U.S.)<sup><a href="#s2">2</a></sup></td><td>Not set</td></tr>
+</tbody>
+</table></div>
+
+<h2 id="where-fiji-wins">Where Fiji is the better choice today</h2>
+<p>An honest comparison has to say this clearly: for most labs, today, Fiji is the right tool for most image analysis, and Cognate cannot replace it yet.</p>
+<ul>
+<li><strong>It exists and is validated by use.</strong> Fiji has been released for years, is backed by a peer-reviewed paper, and is used across major research centres.<sup><a href="#s3">3</a></sup> Cognate is not released and has not been compared with a trusted tool on real data.</li>
+<li><strong>Breadth.</strong> Fiji covers a huge range of image types and methods through its bundled plugins and update sites.<sup><a href="#s1">1</a></sup> Cognate has one pipeline.</li>
+<li><strong>Open source.</strong> Anyone can read and change Fiji's code.<sup><a href="#s1">1</a></sup> For some labs and some journals that matters a great deal.</li>
+<li><strong>Exploration.</strong> When you do not yet know what to measure, an open toolbox is better than a set of fixed pipelines. Fiji is built for exactly that kind of open-ended work.</li>
+<li><strong>Specialist bone analysis.</strong> BoneJ already offers measures Cognate does not plan in its first release, such as trabecular thickness, connectivity and anisotropy.<sup><a href="#s8">8</a></sup></li>
+<li><strong>Price.</strong> Fiji is free to download. Cognate's price is not set.</li>
+</ul>
+<p>Cognate's case is narrower and, we think, stronger for that: for routine, repeated measurements where the method is known and the main risks are drift, missing records and lost time, a validated, AI-guided, record-keeping app should be the better tool once it is built and checked.</p>
+
+<h2 id="validation">How Cognate will be checked</h2>
+<p>A pipeline in Cognate does not count until it has been validated against a tool the field already trusts. For micro-CT bone volume and BV/TV, the reference is CTAn. That is why the built pipeline reports both a 2D voxel-count value and a 3D surface-based value: CTAn computes its 2D and 3D values differently, and a fair comparison needs to match each one. The first milestone is to run Cognate and CTAn on the same real scan and compare. That has not happened yet, and until it does, Cognate's micro-CT numbers should not be used for research.</p>
+<p>For image-based pipelines such as stained area and cell counting, ImageJ and Fiji are natural reference tools, and the product rules name ImageJ among the trusted tools that pipelines will be validated against. Where a lab already has a Fiji macro for a measurement, that macro becomes a useful benchmark: run both on the same images, with the same settings, and compare. If Cognate's number does not agree within an acceptable tolerance, the pipeline does not ship.</p>
+
+<h2 id="conclusion">Conclusion</h2>
+<p>Fiji is a remarkable piece of shared scientific infrastructure: open, broad, extensible and trusted. Its design puts the scientist in charge of building the workflow, and for exploratory and unusual analyses that is exactly right.</p>
+<p>For routine measurements, that design leaves the assembly, the scripting and the record keeping to the scientist, as Fiji's own tutorials document.<sup><a href="#s6">6</a></sup></p>
+<p>Cognate is being built to take that work away. An AI model is planned to turn a plain-language request into a validated pipeline and settings. Tested code produces every number. A named person approves. Every run is recorded and signed, the methods paragraph is written for you, and the images never leave the computer. It is one app planned to span the instruments a lab uses, designed in 2026 with AI at its core rather than added on.</p>
+<p>None of that is a reason to stop using Fiji today. Cognate is in development, and it has to earn trust the same way Fiji did: by being checked against trusted tools on real data, in public. If it passes that test, it should let scientists spend their time on the science rather than on the clicking and the bookkeeping.</p>
+<h2 id="references">References</h2>
+<div class="sources"><ol>
+  <li id="s1"><a href="https://imagej.net/software/fiji/">Fiji, ImageJ Wiki (imagej.net)</a></li>
+  <li id="s2"><a href="https://imagej.net/licensing/">Licensing, ImageJ Wiki (imagej.net)</a></li>
+  <li id="s3"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3855844">Schindelin J. et al., "Fiji: an open-source platform for biological-image analysis", Nature Methods 9(7), 2012 (PMC author manuscript)</a></li>
+  <li id="s4"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5554542">Schneider C.A., Rasband W.S., Eliceiri K.W., "NIH Image to ImageJ: 25 years of image analysis", Nature Methods 9(7):671-675, 2012 (PMC author manuscript)</a></li>
+  <li id="s5"><a href="https://imagej.net/Scripting">Scripting, ImageJ Wiki (imagej.net)</a></li>
+  <li id="s6"><a href="https://imagej.net/tutorials/batch-processing-with-ij-macro">Batch processing with ImageJ Macro, ImageJ Wiki tutorial (imagej.net)</a></li>
+  <li id="s7"><a href="https://imagej.net/Batch">Batch processing, ImageJ Wiki (imagej.net)</a></li>
+  <li id="s8"><a href="https://imagej.net/BoneJ">BoneJ, ImageJ Wiki (imagej.net)</a></li>
+  <li id="s9"><a href="https://imagej.net/StarDist">StarDist, ImageJ Wiki (imagej.net)</a></li>
+</ol></div>
+<p class="fine" style="margin-top:20px">Facts about Fiji / ImageJ come only from the sources above, checked in December 2026. Where we say a source does not describe something, that means we did not find it there, not that Fiji / ImageJ lacks it. Spot a mistake? <a class="tlink" href="contact.html">Tell us</a> and we&rsquo;ll fix it.</p>
+<p class="kicker" style="margin-top:48px">More comparisons</p><div class="chips"><a class="chip" href="vs-ctan.html">Cognate vs CTAn</a><a class="chip" href="vs-bonej.html">Cognate vs BoneJ</a><a class="chip" href="vs-dragonfly.html">Cognate vs Dragonfly</a><a class="chip" href="vs-imaris.html">Cognate vs Imaris</a><a class="chip" href="vs-amira.html">Cognate vs Amira</a><a class="chip" href="vs-qupath.html">Cognate vs QuPath</a><a class="chip" href="compare.html">All tools in one table</a></div>
+</article>
 </div></section>
-<section><div class="wrap"><div class="night cta fade">
+<section class="endcta"><div class="wrap"><div class="night cta fade">
   <div><h2 class="display">See it for yourself.</h2><p style="margin-top:16px;max-width:460px">Try the review step in your browser, or read how a full run works.</p></div>
   <div class="acts"><a class="btn light lg" href="demo.html">Try the demo</a><a class="btn ghost lg" href="docs.html">Read the docs</a></div>
 </div></div></section>
@@ -57,7 +185,7 @@
     <nav class="foot-cols" aria-label="Footer">
       <div><p class="fh">Product</p><a href="omaha.html">Omaha</a><a href="pipelines.html">Pipelines</a><a href="demo.html">Demo</a><a href="roadmap.html">Roadmap</a></div>
       <div><p class="fh">Learn</p><a href="docs.html">Docs</a><a href="rules.html">Rules</a><a href="compare.html">All tools compared</a></div>
-      <div><p class="fh">Compare</p><a href="vs-ctan.html">vs CTAn</a><a href="vs-bonej.html">vs BoneJ</a><a href="vs-fiji.html">vs Fiji / ImageJ</a><a href="vs-dragonfly.html">vs Dragonfly</a><a href="vs-imaris.html">vs Imaris</a><a href="vs-amira.html">vs Amira</a><a href="vs-qupath.html">vs QuPath</a></div>
+      <div><p class="fh">Compare</p><a href="vs-ctan.html">Cognate vs CTAn</a><a href="vs-bonej.html">Cognate vs BoneJ</a><a href="vs-fiji.html">Cognate vs Fiji / ImageJ</a><a href="vs-dragonfly.html">Cognate vs Dragonfly</a><a href="vs-imaris.html">Cognate vs Imaris</a><a href="vs-amira.html">Cognate vs Amira</a><a href="vs-qupath.html">Cognate vs QuPath</a></div>
       <div><p class="fh">Contact</p><a href="contact.html">Get updates</a><a href="contact.html#lab">Tell us about your lab</a><a href="https://h-ardy.github.io/nod/">Nod, also by Hardy</a></div>
     </nav>
   </div>
