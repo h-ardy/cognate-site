@@ -35,7 +35,7 @@
 
 <h2 id="intro">Introduction</h2>
 <p>Ask anyone who has run a micro-CT bone study where the time went, and the answer is rarely the scan. It is the hours afterward. Each sample has to be oriented, the region of interest has to be placed relative to a landmark such as the growth plate, a threshold has to be chosen and held constant, and the outputs have to be collected, checked and pasted into a statistics program.</p>
-<p>These steps matter scientifically, not only practically. Campbell and Sophocleous advise that one user should pick the threshold and keep it constant across a study, because differences in user choice can be larger than the experimental effect being measured.<sup><a href="#s8">8</a></sup> Christiansen found that voxel size and segmentation method change commonly reported trabecular outcomes by large amounts, and noted that thresholding methods are not consistent between groups and are not always clearly communicated.<sup><a href="#s11">11</a></sup> A multi-system study by Verdelis and colleagues found that trabecular thickness and number differed significantly between three scanner and software combinations, and concluded that absolute values should not be compared directly across systems.<sup><a href="#s10">10</a></sup></p>
+<p>These steps matter scientifically, not only practically. Campbell and Sophocleous advise that one user should pick the threshold and keep it constant across a study when large changes in mineralisation are not expected, because differences in user choice can be larger than the experimental effect being measured.<sup><a href="#s8">8</a></sup> Christiansen found that voxel size and segmentation method change commonly reported trabecular outcomes by large amounts, and noted that thresholding methods are not consistent between groups and are not always clearly communicated.<sup><a href="#s11">11</a></sup> A multi-system study by Verdelis and colleagues found that trabecular thickness and number differed significantly between three scanner and software combinations, and concluded that absolute values should not be compared directly across systems.<sup><a href="#s10">10</a></sup></p>
 <p>So the problem is twofold. The work is slow, and the record of how the work was done is often incomplete. The 2010 guidelines from Bouxsein and colleagues set out which scan settings, image processing and segmentation details a paper should report, and a minimum set of outcome variables.<sup><a href="#s9">9</a></sup> Meeting those guidelines is a matter of bookkeeping, and bookkeeping done by hand is where errors creep in. Cognate is designed around both halves of that problem.</p>
 
 <h2 id="ctan">What CTAn is</h2>
@@ -68,7 +68,7 @@
 <li>Compute the region of interest boundaries as percentages of that length, draw elliptical regions on the top and bottom slices, let CTAn interpolate between them, then scroll through every slice to check.</li>
 <li>Build a task list for multilevel Otsu thresholding, run it on control samples in BatMan, and average the thresholds.</li>
 <li>Convert each threshold to density using the Bone Mineral Density tab and the calibration phantoms.</li>
-<li>Build and reload separate task lists for low, mid and high density ranges, and run them in BatMan, which the authors note "will take some hours, depending on the number of samples."</li>
+<li>Build a second task list that thresholds and saves the bone at low, mid and high density ranges in turn, and run it in BatMan, which the authors note "will take some hours, depending on the number of samples being assessed."</li>
 <li>Copy BV/TV from the output CSV files into Excel, convert slice numbers to distances, and plot and test in Prism.</li>
 </ol>
 <p>Every one of these steps is reasonable. Several are manual and repeated per sample. The settings live in task list files, the region positions live in the user's notes, and the link between a number in Prism and the exact settings that produced it is kept by the person, not the software.</p>
@@ -85,7 +85,7 @@
 <h2 id="efficiency">Efficiency: where the time goes</h2>
 <p>We will not quote speedups. Cognate has not been timed against CTAn on real data, and any number here would be invented. What we can do is point to where the time goes in a CTAn study and say how Cognate is designed to remove it.</p>
 <h3>Building and maintaining task lists</h3>
-<p>In CTAn, batch work means assembling plug-ins into a task list, saving it, and running it in BatMan.<sup><a href="#s1">1</a></sup> Walker et al. build one list to find thresholds and three more for the density ranges, reloading each in turn.<sup><a href="#s7">7</a></sup> That is real expertise, and it has to be learned. In Cognate, the pipeline is the unit. The plan is that you say what you want and the AI selects a pipeline whose steps are already written and tested. You review settings, not plumbing.</p>
+<p>In CTAn, batch work means assembling plug-ins into a task list, saving it, and running it in BatMan.<sup><a href="#s1">1</a></sup> Walker et al. build one list to find thresholds and a second, longer one that measures each density range in turn.<sup><a href="#s7">7</a></sup> That is real expertise, and it has to be learned. In Cognate, the pipeline is the unit. The plan is that you say what you want and the AI selects a pipeline whose steps are already written and tested. You review settings, not plumbing.</p>
 <h3>Bookkeeping between programs</h3>
 <p>The Walker workflow passes through NRecon, DataViewer, CTAn, BatMan, Excel and Prism.<sup><a href="#s7">7</a></sup> Each hand-off is a chance to paste the wrong column or lose track of which settings went with which file. Cognate is designed to keep measurement, record and methods text together in one results folder, so there is less to copy and less to reconcile.</p>
 <h3>Keeping settings constant</h3>
@@ -100,7 +100,7 @@
 <p>A second planned feature, called Assist, would be off by default and could operate other apps one approved step at a time, with every step logged. It would never produce measurements. In a lab that keeps CTAn for some tasks, Assist is meant to reduce clicking in that program without taking over its role.</p>
 
 <h2 id="records">Reproducibility, records and the methods section</h2>
-<p>Verdelis and colleagues found that some trabecular outcomes differed by more than twofold between scanner and software systems, and recommended relative comparisons within one system over absolute comparisons across systems.<sup><a href="#s10">10</a></sup> Christiansen showed that voxel size and segmentation method shift results substantially.<sup><a href="#s11">11</a></sup> The practical lesson is that a number means little without its settings attached.</p>
+<p>Verdelis and colleagues found that some trabecular outcomes differed by more than twofold between scanner and software systems, and concluded that absolute values cannot be compared across systems for all measurements. They noted that studies on one instrument can express differences as a percentage of a reference group.<sup><a href="#s10">10</a></sup> Christiansen showed that voxel size and segmentation method shift results substantially.<sup><a href="#s11">11</a></sup> The practical lesson is that a number means little without its settings attached.</p>
 <p>CTAn produces result files from its analyses, and BatMan writes outputs per dataset.<sup><a href="#s7">7</a></sup> Linking those outputs back to the exact task list version, threshold and region used is left to the lab's own discipline.</p>
 <p>Cognate makes that link part of the software. Every run is logged in a signed, chained run record that includes a hash of the settings and hashes of each input file. When results are saved, Cognate recomputes the input hashes and refuses to save if any file changed since approval. The record names the person who approved. The methods paragraph is generated from the same record, so the text and the numbers cannot drift apart. This is built today for the BV/TV pipeline.</p>
 <p>The goal is that a reviewer, a new student, or the same researcher two years later can open a results folder and see what was done, to which files, with which settings, approved by whom.</p>
@@ -136,7 +136,7 @@
 <p>Much of that is built for one pipeline on synthetic data, and much is still a plan. The next honest step is to put Cognate and CTAn side by side on a real scan and publish what happens.</p>
 
 <div class="tblwrap"><table class="tbl">
-<thead><tr><th></th><th>CTAn</th><th>Cognate (in development)</th></tr></thead>
+<thead><tr><th><span class="sr">Topic</span></th><th>CTAn</th><th>Cognate (in development)</th></tr></thead>
 <tbody>
 <tr><td>Status</td><td>Released, used in published studies</td><td>Not released; tested on synthetic scans</td></tr>
 <tr><td>Scope</td><td>Micro-CT morphometry and densitometry, many plug-ins</td><td>BV/TV built; other instruments planned</td></tr>
