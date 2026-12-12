@@ -6,17 +6,18 @@
 <body><canvas id="c" width="1280" height="720"></canvas>
 <script type="module">
 // Cognate intro film.
-// 0 to 8 s: licensed stock footage (Mixkit Stock Video Free License, see the site README) with the opening line.
-// 8 s on: drawn here from a made-up scan. Slices scroll, stack up and become a 3D model; a person types the
+// 0 to 13.8 s: licensed stock footage (Mixkit and Pexels, see the credits in the site README) with the opening line.
+// 13.8 s on: drawn here from a made-up scan. Slices scroll, stack up and become a 3D model; a person types the
 // settings, the model is cut to the region, and the bone volume is counted from the same made-up volume.
 // Every number on screen is computed from that made-up volume and is labelled as example data.
 // Add ?nointro to skip loading the footage (used when only the drawn part is re-rendered).
 import * as THREE from 'three';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
 
-const W = 1280, H = 720, FPS = 24, DUR = 37.5, INTRO = 8.0;
+const W = 1280, H = 720, FPS = 24, DUR = 35.7, INTRO = 13.8;
+const ACC = '#2D873F', ACC_L = '#38A84F', ACC_RGB = '45,135,63', ACC_L_RGB = '56,168,79', ACC_MESH = '#48BE62';
 const NOINTRO = new URLSearchParams(location.search).has('nointro');
-const CLIPS = NOINTRO ? [] : [['a', 71, 0, 2.95], ['b', 71, 2.45, 5.4], ['c', 78, 4.9, 8.15]].map(([d, n, t0, t1]) => ({ t0, t1, img: Array.from({ length: n }, (_, i) => { const im = new Image(); im.src = `footage/${d}/${String(i + 1).padStart(3, '0')}.jpg`; return im; }) }));
+const CLIPS = NOINTRO ? [] : [['a', 60, 0, 2.45], ['r1', 43, 2.0, 3.75], ['r2', 50, 3.3, 5.35], ['mo', 46, 4.9, 6.75], ['ob', 46, 6.3, 8.15], ['di', 46, 7.7, 9.55], ['ci', 46, 9.1, 10.95], ['c', 82, 10.5, 13.9]].map(([d, n, t0, t1]) => ({ t0, t1, img: Array.from({ length: n }, (_, i) => { const im = new Image(); im.src = `footage/${d}/${String(i + 1).padStart(3, '0')}.jpg`; return im; }) }));
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
 const ease = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
@@ -116,7 +117,7 @@ const grow = P(0, -1, 0, 2), bot = P(0, 1, 0, 2), top = P(0, -1, 0, 2), above = 
 const boneMat = (planes) => new THREE.MeshStandardMaterial({ color: '#E7E0CF', roughness: 0.55, metalness: 0, side: THREE.DoubleSide, clippingPlanes: planes });
 const ghostMat = (planes = [], inter = false) => new THREE.MeshBasicMaterial({ color: '#8E8C84', transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, clippingPlanes: planes, clipIntersection: inter });
 const mInner = new THREE.Mesh(mcInner.geometry, boneMat([grow, bot, top, above]));
-const amberMat = boneMat([grow, bot, top, below]); amberMat.color.set('#E3A62C'); amberMat.emissive = new THREE.Color('#3a2300'); amberMat.roughness = 0.45;
+const amberMat = boneMat([grow, bot, top, below]); amberMat.color.set(ACC_MESH); amberMat.emissive = new THREE.Color('#0b2a12'); amberMat.roughness = 0.45;
 const mAmber = new THREE.Mesh(mcInner.geometry, amberMat);
 const ghostInnerPlanes = [P(0, -1, 0, 2), P(0, 1, 0, 2)];
 const mInnerGhost = new THREE.Mesh(mcInner.geometry, ghostMat(ghostInnerPlanes, true));
@@ -130,8 +131,8 @@ mInnerGhost.renderOrder = mCortexG.renderOrder = mRingG.renderOrder = 5;
 const circ = (r, color, op) => { const g = new THREE.BufferGeometry().setFromPoints(Array.from({ length: 129 }, (_, i) => new THREE.Vector3(Math.cos(i / 128 * Math.PI * 2) * r, 0, Math.sin(i / 128 * Math.PI * 2) * r)));
   return new THREE.Line(g, new THREE.LineBasicMaterial({ color, transparent: true, opacity: op, toneMapped: false, depthWrite: false })); };
 const scanRing = circ(R_OUT + 0.03, '#F2F0E9', 0); scene.add(scanRing);
-const roiTopRing = circ(ROI_R, '#E3A62C', 0), roiBotRing = circ(ROI_R, '#E3A62C', 0); scene.add(roiTopRing, roiBotRing);
-const roiSides = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: '#E3A62C', transparent: true, opacity: 0, toneMapped: false, depthWrite: false })); scene.add(roiSides);
+const roiTopRing = circ(ROI_R, ACC_L, 0), roiBotRing = circ(ROI_R, ACC_L, 0); scene.add(roiTopRing, roiBotRing);
+const roiSides = new THREE.LineSegments(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: ACC_L, transparent: true, opacity: 0, toneMapped: false, depthWrite: false })); scene.add(roiSides);
 
 // ---- the settings a person types (example values)
 const DIAM = '1.40', S_FROM = '060', S_TO = '420', NSLICE = 480, GREY_A = 96, GREY_B = 118;
@@ -191,9 +192,9 @@ const greyAt = (T) => Math.round(lerp(GREY_A, GREY_B, eio((T - 15.8) / 1.5)));
 function box(x, y, w, h, r, fill, stroke) { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1; ctx.stroke(); } }
 function inputField(k, label, value, active, a, T, unit) {
   const [x, y, w] = F[k];
-  box(x, y, w, 36, 8, 'rgba(10,10,9,.9)', active ? 'rgba(227,166,44,.95)' : 'rgba(242,240,233,.16)');
+  box(x, y, w, 36, 8, 'rgba(10,10,9,.9)', active ? `rgba(${ACC_L_RGB},.95)` : 'rgba(242,240,233,.16)');
   text(value, x + 12, y + 18, 16, a, { font: 'IBM Plex Mono', color: '242,240,233', rise: 0, weight: 500 });
-  if (active && Math.floor(T * 2.4) % 2 === 0) { ctx.save(); ctx.font = '500 16px "IBM Plex Mono"'; const tw = ctx.measureText(value).width; ctx.fillStyle = '#E3A62C'; ctx.fillRect(x + 13 + tw, y + 9, 1.6, 18); ctx.restore(); }
+  if (active && Math.floor(T * 2.4) % 2 === 0) { ctx.save(); ctx.font = '500 16px "IBM Plex Mono"'; const tw = ctx.measureText(value).width; ctx.fillStyle = ACC_L; ctx.fillRect(x + 13 + tw, y + 9, 1.6, 18); ctx.restore(); }
   if (unit) text(unit, x + w + 12, y + 18, 14, a, { ...MONO, spacing: 0, rise: 0 });
   if (label) text(label, x, y - 16, 12, a, { ...MONO, rise: 0 });
 }
@@ -206,7 +207,7 @@ function panel(T) {
   // region
   const dv = T < 11.7 ? '1.80' : typed(DIAM, T, 11.85);
   inputField('diam', 'REGION DIAMETER', dv, T > 11.6 && T < 12.75, 1, T, 'mm');
-  if (T > 11.6 && T < 11.85) { ctx.fillStyle = 'rgba(227,166,44,.28)'; ctx.fillRect(F.diam[0] + 10, F.diam[1] + 8, 46, 20); }
+  if (T > 11.6 && T < 11.85) { ctx.fillStyle = `rgba(${ACC_L_RGB},.3)`; ctx.fillRect(F.diam[0] + 10, F.diam[1] + 8, 46, 20); }
   // slices
   inputField('from', 'SLICES', T < 13.55 ? '001' : typed(S_FROM, T, 13.7), T > 13.5 && T < 14.45, 1, T);
   text('to', F.to[0] - 23, F.to[1] + 18, 14, 1, { ...MONO, spacing: 0, rise: 0 });
@@ -215,16 +216,16 @@ function panel(T) {
   const g = T < 15.8 ? GREY_A : greyAt(T);
   inputField('grey', 'BONE THRESHOLD', String(g), T > 15.7 && T < 17.5, 1, T);
   const sy = F.grey[1] + 18;
-  ctx.fillStyle = '#3A3A36'; ctx.fillRect(SL0, sy - 2, SL1 - SL0, 4); ctx.fillStyle = '#E3A62C'; ctx.fillRect(SL0, sy - 2, slX(g) - SL0, 4);
+  ctx.fillStyle = '#3A3A36'; ctx.fillRect(SL0, sy - 2, SL1 - SL0, 4); ctx.fillStyle = ACC_L; ctx.fillRect(SL0, sy - 2, slX(g) - SL0, 4);
   ctx.beginPath(); ctx.arc(slX(g), sy, T > 15.8 && T < 17.4 ? 10 : 8, 0, 7); ctx.fill();
   text('0', SL0, sy + 22, 11, 1, { ...MONO, spacing: 0, color: '120,118,110', rise: 0 }); text('255', SL1, sy + 22, 11, 1, { ...MONO, spacing: 0, align: 'right', color: '120,118,110', rise: 0 });
   // measure button
   const pressed = T > 18.05 && T < 18.25, done = T > 18.3;
   const [bx, by, bw] = F.btn;
-  box(bx, by, bw + (done ? 40 : 0), 40, 20, done ? '#E6F2E9' : pressed ? '#c98f1c' : '#E3A62C');
+  box(bx, by, bw + (done ? 40 : 0), 40, 20, done ? '#E6F2E9' : pressed ? '#236b32' : ACC);
   if (done) { ctx.strokeStyle = '#1F5A33'; ctx.lineWidth = 2.4; ctx.beginPath(); ctx.moveTo(bx + 20, by + 20); ctx.lineTo(bx + 27, by + 27); ctx.lineTo(bx + 40, by + 12); ctx.stroke();
     text('Measured', bx + 52, by + 20, 15, 1, { color: '31,90,51', weight: 600, rise: 0 }); }
-  else text('Measure', bx + bw / 2, by + 20, 15, 1, { align: 'center', color: '23,18,8', weight: 600, rise: 0 });
+  else text('Measure', bx + bw / 2, by + 20, 15, 1, { align: 'center', color: '255,255,255', weight: 600, rise: 0 });
   ctx.restore();
 }
 
@@ -241,7 +242,10 @@ function placeCamera(T) {
 // ---- the drawn film, T = seconds after the footage
 const tmpQ = new THREE.Quaternion(), flatQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0));
 const proj = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; };
-function drawn(T, f) {
+// the demo runs at SPEED x; the slogan and end card keep normal pace
+const SPEED = 1.5, DEMO_END = 23.2, D_FAST = DEMO_END / SPEED;
+function drawn(Tr, f) {
+  const T = Tr < D_FAST ? Tr * SPEED : DEMO_END + (Tr - D_FAST);
   placeCamera(T);
   // slices: scroll face-on (0.5 to 3.6), tip into the stack (3.4 to 5.4), fade as the model rises (6 to 9.6)
   const spread = lerp(1.45, 1, eio((T - 3.6) / 2.6));
@@ -324,12 +328,12 @@ function drawn(T, f) {
   if (na > 0) {
     const [ax, ay] = proj(0.45, 0.2, 0.45);
     const lx = 840, ly = 250, k = ease((T - 19.0) / .5);
-    ctx.save(); ctx.globalAlpha = na; ctx.strokeStyle = 'rgba(227,166,44,.85)'; ctx.lineWidth = 1.4;
+    ctx.save(); ctx.globalAlpha = na; ctx.strokeStyle = `rgba(${ACC_L_RGB},.85)`; ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(lerp(ax, lx - 14, k), lerp(ay, ly + 46, k)); ctx.lineTo(lerp(ax, lx - 14, k), lerp(ay, ly + 46, k)); ctx.stroke();
-    ctx.fillStyle = '#E3A62C'; ctx.beginPath(); ctx.arc(ax, ay, 4, 0, 7); ctx.fill(); ctx.restore();
+    ctx.fillStyle = ACC_L; ctx.beginPath(); ctx.arc(ax, ay, 4, 0, 7); ctx.fill(); ctx.restore();
     const c = ease((T - 19.2) / 1.3);
     text('BONE VOLUME', lx, ly, 13, na, MONO);
-    text((RESULT.bv * c).toFixed(3) + ' mm³', lx, ly + 46, 56, na, { color: '227,166,44', weight: 600, spacing: -1.5 });
+    text((RESULT.bv * c).toFixed(3) + ' mm³', lx, ly + 46, 56, na, { color: ACC_L_RGB, weight: 600, spacing: -1.5 });
     text('BV/TV  ' + (RESULT.bvtv * c).toFixed(1) + ' %', lx, ly + 98, 18, na, { font: 'IBM Plex Mono', color: '217,215,207', weight: 400 });
     text('EXAMPLE VALUES, MADE-UP SCAN', lx, ly + 130, 11, na, { ...MONO, color: '120,118,110' });
   }
@@ -337,7 +341,7 @@ function drawn(T, f) {
 
   // slogan
   text('Let scientists be scientists.', W / 2, H / 2 - 30, 64, win(T, 23.2, 26.0, .8, .5), { align: 'center', spacing: -1.5 });
-  text('Hours of clicking and adjusting become minutes of checking.', W / 2, H / 2 + 46, 26, win(T, 23.9, 26.0, .8, .5), { align: 'center', color: '227,166,44', weight: 400 });
+  text('Hours of clicking and adjusting become minutes of checking.', W / 2, H / 2 + 46, 26, win(T, 23.9, 26.0, .8, .5), { align: 'center', color: ACC_L_RGB, weight: 400 });
   // end card
   const a6 = win(T, 26.3, 29.6, .7, .1);
   if (a6 > 0) {
@@ -358,13 +362,13 @@ function intro(f) {
   ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, W, H);
   for (const c of CLIPS) {
     if (t < c.t0 || t > c.t1) continue;
-    const a = Math.min(ease((t - c.t0) / .5), ease((c.t1 - t) / .5)), k = Math.min(c.img.length - 1, Math.floor((t - c.t0) * FPS));
+    const a = Math.min(c.t0 === 0 ? ease(t / .5) : ease((t - c.t0) / .45), ease((c.t1 - t) / .45)), k = Math.min(c.img.length - 1, Math.floor((t - c.t0) * FPS));
     const z = 1 + 0.06 * ((t - c.t0) / (c.t1 - c.t0)), w = W * z, h = H * z;
     ctx.save(); ctx.globalAlpha = a; ctx.drawImage(c.img[k], (W - w) / 2, (H - h) / 2, w, h); ctx.restore();
   }
   const g = ctx.createLinearGradient(0, H * .45, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.55)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 54); ctx.fillRect(0, H - 54, W, 54);
-  text('Every discovery starts as data.', W / 2, H - 150, 54, win(t, 5.3, 7.7, .7, .5), { align: 'center', spacing: -1 });
+  text('Every discovery starts as data.', W / 2, H - 150, 54, win(t, 11.2, 13.5, .7, .5), { align: 'center', spacing: -1 });
   finish(f);
 }
 function frame(f) { const t = f / FPS; if (t < INTRO) intro(f); else drawn(t - INTRO, f); }
