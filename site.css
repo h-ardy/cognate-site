@@ -286,21 +286,35 @@ footer > .wrap{position:relative;z-index:1}
 .chip:hover{box-shadow:inset 0 0 0 1px var(--ink-3);color:var(--ink)}
 @media (max-width:760px) and (min-width:601px){.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
 
-/* Dec 18 round: green end box, footer closed with round bottom corners, Dibu's doghouse from Nod */
+/* Dec 18 round: green end box, footer closed with round bottom corners, Dibu from Nod */
 .endcta .night{background:var(--accent);color:#fff}
 .endcta .night h2{color:#fff}
 .endcta .night .btn.light{background:#fff;color:#14361C}
 .endcta .night .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
 .endcta .night .btn.ghost:hover{background:rgba(255,255,255,.12)}
-footer{border-radius:clamp(20px,2.6vw,36px);margin-bottom:var(--side)}
-.foot-brand{align-items:flex-end}
-.foot-brand p{margin-right:auto;align-self:flex-end;padding-bottom:.6em}
-.foot-house{display:block;flex:none;width:clamp(170px,20vw,260px);margin-bottom:calc(-1 * clamp(36px,4vw,56px) - 1px);transition:transform .7s var(--ease)}
-.foot-house:hover{transform:translateY(-4px)}
-.foot-house:focus-visible{outline:2px solid var(--accent-night);outline-offset:4px;border-radius:8px}
-.house-svg{display:block;width:100%;height:auto}
-.dibu-peek *{vector-effect:non-scaling-stroke;stroke-width:2.1px}
+footer{border-radius:clamp(20px,2.6vw,36px);margin-bottom:var(--side);overflow:visible}
+.foot-mtn{clip-path:inset(0 round 0 0 clamp(20px,2.6vw,36px) clamp(20px,2.6vw,36px))}
 .status.built{background:var(--accent-soft);color:var(--accent-ink)}
-@media (max-width:600px){.foot-house{width:150px;margin-left:auto}}
-@media (min-width:901px){.foot-brand{flex-wrap:nowrap}.foot-brand p{flex:1 1 auto;min-width:0}}
-@media (max-width:900px){.foot-brand{flex-wrap:wrap}.foot-house{margin-left:auto}}
+/* Dibu from Nod: looks over the top of the footer with his paws hanging over the edge */
+footer,main:has(>section.endcta:last-child)+footer{margin-top:max(var(--endgap),150px)}
+.fred-svg{display:block;width:100%;height:auto;overflow:visible}
+.fred-svg .eyes{transform-box:fill-box;transform-origin:center;animation:fredblink 5.6s infinite}
+.fred-svg .ear-l{transform-box:view-box;transform-origin:92px 92px;transition:transform .7s var(--ease)}
+.fred-svg .ear-r{transform-box:view-box;transform-origin:168px 92px;animation:fredear 8s var(--ease) infinite}
+@keyframes fredblink{0%,93%,100%{transform:scaleY(1)}95.5%{transform:scaleY(.1)}98%{transform:scaleY(1)}}
+@keyframes fredear{0%,72%,86%,100%{transform:rotate(0)}76%{transform:rotate(8deg)}81%{transform:rotate(-2deg)}}
+.fred-svg:hover .ear-l{transform:rotate(-9deg)}
+.fred-ledge{position:absolute;right:9%;bottom:100%;width:140px;height:160px;overflow:hidden;pointer-events:none;z-index:2}
+.fred-link{display:block;position:absolute;inset:0}
+.fred-ledge .fred-svg{position:absolute;left:0;bottom:0;pointer-events:auto;transform:translateY(102%);transition:transform 1.2s cubic-bezier(.22,1,.36,1)}
+.fred-ledge.up .fred-svg{transform:translateY(0)}
+.fred-paws{position:absolute;right:9%;top:-20px;width:140px;z-index:3;pointer-events:none;opacity:0;transform:translateY(-16px);transition:opacity .5s cubic-bezier(.22,1,.36,1) .65s,transform .8s cubic-bezier(.22,1,.36,1) .65s}
+.fred-paws svg{display:block;width:100%;height:auto;overflow:visible}
+.fred-ledge.up+.fred-paws{opacity:1;transform:none}
+/* his house, drawn as faint as the mountain lines, standing on the line under Contact */
+.foot-cols div:last-child{position:relative}
+.foot-house{display:block;width:150px;margin-top:auto;margin-bottom:calc(-8px - clamp(48px,5vw,72px));opacity:.55;transition:opacity .4s var(--ease)}
+.foot-house:hover{opacity:.85;background:none}
+.house-svg{display:block;width:100%;height:auto}
+@media (max-width:700px){.fred-ledge,.fred-paws{width:100px;right:18px}.fred-ledge{height:118px}.fred-paws{top:-14px}footer,main:has(>section.endcta:last-child)+footer{margin-top:max(var(--endgap),112px)}.foot-house{width:120px}}
+@media (prefers-reduced-motion:reduce){.fred-svg .eyes,.fred-svg .ear-r{animation:none}.fred-ledge .fred-svg,.fred-paws{transition:none}}
