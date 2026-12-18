@@ -285,3 +285,22 @@ footer > .wrap{position:relative;z-index:1}
 .chip{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;font-size:14.5px;color:var(--ink-2);transition:box-shadow .15s,color .15s}
 .chip:hover{box-shadow:inset 0 0 0 1px var(--ink-3);color:var(--ink)}
 @media (max-width:760px) and (min-width:601px){.foot-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Dec 18 round: green end box, footer closed with round bottom corners, Dibu's doghouse from Nod */
+.endcta .night{background:var(--accent);color:#fff}
+.endcta .night h2{color:#fff}
+.endcta .night .btn.light{background:#fff;color:#14361C}
+.endcta .night .btn.ghost{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}
+.endcta .night .btn.ghost:hover{background:rgba(255,255,255,.12)}
+footer{border-radius:clamp(20px,2.6vw,36px);margin-bottom:var(--side)}
+.foot-brand{align-items:flex-end}
+.foot-brand p{margin-right:auto;align-self:flex-end;padding-bottom:.6em}
+.foot-house{display:block;flex:none;width:clamp(170px,20vw,260px);margin-bottom:calc(-1 * clamp(36px,4vw,56px) - 1px);transition:transform .7s var(--ease)}
+.foot-house:hover{transform:translateY(-4px)}
+.foot-house:focus-visible{outline:2px solid var(--accent-night);outline-offset:4px;border-radius:8px}
+.house-svg{display:block;width:100%;height:auto}
+.dibu-peek *{vector-effect:non-scaling-stroke;stroke-width:2.1px}
+.status.built{background:var(--accent-soft);color:var(--accent-ink)}
+@media (max-width:600px){.foot-house{width:150px;margin-left:auto}}
+@media (min-width:901px){.foot-brand{flex-wrap:nowrap}.foot-brand p{flex:1 1 auto;min-width:0}}
+@media (max-width:900px){.foot-brand{flex-wrap:wrap}.foot-house{margin-left:auto}}
