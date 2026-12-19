@@ -313,16 +313,9 @@ footer,main:has(>section.endcta:last-child)+footer{margin-top:max(var(--endgap),
 .fred-ledge.up+.fred-paws{opacity:1;transform:none}
 /* his house, drawn as faint as the mountain lines, standing on the line under Contact */
 .foot-cols div:last-child{position:relative}
-.foot-house{display:block;width:150px;margin-top:auto;margin-bottom:calc(-8px - clamp(48px,5vw,72px));opacity:.55;transition:opacity .4s var(--ease)}
-.foot-house:hover{opacity:.85;background:none}
+.foot-house{display:block;width:150px;margin-top:auto;margin-bottom:calc(-8px - clamp(48px,5vw,72px))}
+.foot-house:hover{background:none}
 .house-svg{display:block;width:100%;height:auto}
 @media (max-width:700px){.fred-ledge,.fred-paws{width:100px;right:18px}.fred-ledge{height:118px}.fred-paws{top:-14px}footer,main:has(>section.endcta:last-child)+footer{margin-top:max(var(--endgap),112px)}.foot-house{width:120px}}
 @media (prefers-reduced-motion:reduce){.fred-svg .eyes,.fred-svg .ear-r{animation:none}.fred-ledge .fred-svg,.fred-paws{transition:none}}
-/* visit-count question (Hack a Track loads only after a yes) */
-.consent{position:fixed;left:var(--side);right:var(--side);bottom:var(--side);z-index:50;max-width:760px;margin:0 auto;display:flex;align-items:center;gap:16px 24px;padding:16px 18px 16px 22px;background:#11120F;color:#C9C7BF;border-radius:18px;box-shadow:0 12px 40px rgba(0,0,0,.25);font-size:14px;line-height:1.5}
-.consent p{margin:0;flex:1}
-.consent a{color:#EDEBE4}
-.consent div{display:flex;gap:8px;flex:none}
-.consent .btn{height:38px;padding:0 16px;font-size:14px;background:#EDEBE4;color:#11120F}
-.consent .btn.ghost{background:transparent;color:#EDEBE4;box-shadow:inset 0 0 0 1px rgba(237,235,228,.4)}
-@media (max-width:640px){.consent{flex-direction:column;align-items:stretch}.consent div .btn{flex:1}}
+.foot-house .house-lines{transition:stroke-opacity .4s var(--ease)}.foot-house:hover .house-lines{stroke-opacity:.85}
