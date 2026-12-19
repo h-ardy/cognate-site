@@ -126,3 +126,34 @@
   addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
   addEventListener('scroll', () => { if (!raf && px >= 0) raf = requestAnimationFrame(tick); }, { passive: true });
 })();
+
+// ---------- visit counts (Hack a Track): asks first, loads only after a yes. The answer is kept in localStorage.
+(() => {
+  const KEY = 'cognate-analytics';
+  const get = () => { try { return localStorage.getItem(KEY); } catch (e) { return null; } };
+  const set = (v) => { try { localStorage.setItem(KEY, v); } catch (e) {} };
+  const load = () => {
+    document.querySelectorAll('script[data-consent="analytics"]').forEach((tag) => {
+      const s = document.createElement('script');
+      s.defer = true; s.src = tag.dataset.src; s.setAttribute('data-project', tag.dataset.project);
+      tag.after(s);
+    });
+  };
+  document.querySelectorAll('[data-analytics-reset]').forEach((b) => b.addEventListener('click', () => {
+    try { localStorage.removeItem(KEY); localStorage.removeItem('_av'); } catch (e) {}
+    location.reload();
+  }));
+  const answer = get();
+  if (answer === 'yes') { load(); return; }
+  if (answer === 'no') return;
+  const bar = document.createElement('div');
+  bar.className = 'consent';
+  bar.setAttribute('role', 'region');
+  bar.setAttribute('aria-label', 'Visit counts');
+  bar.innerHTML = '<p>Can we count your visit? Hack a Track keeps a random ID in your browser so return visits are counted. It never stores your IP address. <a href="privacy.html">Privacy</a></p><div><button class="btn" type="button" data-a="yes">Yes, count it</button><button class="btn ghost" type="button" data-a="no">No thanks</button></div>';
+  bar.addEventListener('click', (e) => {
+    const a = e.target.closest('button[data-a]'); if (!a) return;
+    set(a.dataset.a); bar.remove(); if (a.dataset.a === 'yes') load();
+  });
+  document.body.append(bar);
+})();
