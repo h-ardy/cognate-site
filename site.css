@@ -319,3 +319,6 @@ footer,main:has(>section.endcta:last-child)+footer{margin-top:max(var(--endgap),
 @media (max-width:700px){.fred-ledge,.fred-paws{width:100px;right:18px}.fred-ledge{height:118px}.fred-paws{top:-14px}footer,main:has(>section.endcta:last-child)+footer{margin-top:max(var(--endgap),112px)}.foot-house{width:120px}}
 @media (prefers-reduced-motion:reduce){.fred-svg .eyes,.fred-svg .ear-r{animation:none}.fred-ledge .fred-svg,.fred-paws{transition:none}}
 .foot-house .house-lines{transition:stroke-opacity .4s var(--ease)}.foot-house:hover .house-lines{stroke-opacity:.85}
+/* Fellows Fund badge, under Try it on the home page */
+.hero .pill.ff{display:flex;width:fit-content;height:38px;margin:18px auto 0;padding-right:16px;gap:8px}
+.pill.ff img{width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line)}
