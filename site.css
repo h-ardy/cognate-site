@@ -319,6 +319,13 @@ footer,main:has(>section.endcta:last-child)+footer{margin-top:max(var(--endgap),
 @media (max-width:700px){.fred-ledge,.fred-paws{width:100px;right:18px}.fred-ledge{height:118px}.fred-paws{top:-14px}footer,main:has(>section.endcta:last-child)+footer{margin-top:max(var(--endgap),112px)}.foot-house{width:120px}}
 @media (prefers-reduced-motion:reduce){.fred-svg .eyes,.fred-svg .ear-r{animation:none}.fred-ledge .fred-svg,.fred-paws{transition:none}}
 .foot-house .house-lines{transition:stroke-opacity .4s var(--ease)}.foot-house:hover .house-lines{stroke-opacity:.85}
-/* Fellows Fund badge, under Try it on the home page */
-.hero .pill.ff{display:flex;width:fit-content;height:38px;margin:18px auto 0;padding-right:16px;gap:8px}
-.pill.ff img{width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line)}
+/* Fellows Fund badge beside the logo, with a light green scribble over it */
+.ff{position:relative;display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 18px 0 7px;margin-left:-10px;border-radius:999px;overflow:hidden;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;font-size:16px;font-weight:500;color:var(--ink);white-space:nowrap;flex:none;transition:box-shadow .15s}
+.ff:hover{box-shadow:inset 0 0 0 1px var(--ink-3)}
+.ff img{width:30px;height:30px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.ff i{font-style:normal}
+.ff::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.1;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 44' preserveAspectRatio='none'%3E%3Cpath d='M6 33C12 22 19 10 26 7C29 7 17 34 21 37C26 37 38 9 45 6C49 7 35 35 40 38C46 37 57 11 65 7C69 8 55 33 60 37C66 37 79 8 86 6C90 8 75 36 81 38C87 37 99 10 107 7C111 8 97 34 102 37C108 37 120 9 128 6C132 8 117 35 123 38C129 37 141 11 149 7C153 8 139 33 144 37C150 37 162 8 170 6C174 8 159 36 165 38C171 37 183 10 191 7C195 8 181 34 186 37C192 37 204 9 212 6C216 8 202 35 207 38C213 37 224 14 233 9' fill='none' stroke='%232D873F' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+@media (min-width:901px) and (max-width:1120px){.ff i{display:none}}
+@media (max-width:480px){.top .brand{flex:none}.top .wrap{gap:20px}.ff{height:38px;font-size:14px;gap:7px;padding:0 13px 0 5px}.ff img{width:28px;height:28px}}
+@media (max-width:430px){.ff i{display:none}}
+@media (max-width:350px){.top .wrap{gap:14px}.top .menu{padding:8px 0}}
