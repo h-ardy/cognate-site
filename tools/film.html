@@ -6,18 +6,27 @@
 <body><canvas id="c" width="1280" height="720"></canvas>
 <script type="module">
 // Cognate intro film.
-// 0 to 13.8 s: licensed stock footage (Mixkit and Pexels, see the credits in the site README) with the opening line.
+// 0 to 13.8 s: real footage, 17 fast shots (NASA, Mixkit, Pexels and a cell biology dataset; see the credits in the site README).
 // 13.8 s on: drawn here from a made-up scan. Slices scroll, stack up and become a 3D model; a person types the
 // settings, the model is cut to the region, and the bone volume is counted from the same made-up volume.
 // Every number on screen is computed from that made-up volume and is labelled as example data.
+// The closing lines play over the blue cell clip (footage/end).
 // Add ?nointro to skip loading the footage (used when only the drawn part is re-rendered).
 import * as THREE from 'three';
 import { MarchingCubes } from 'three/addons/objects/MarchingCubes.js';
+import { makeWorkflow, WF_DUR } from './workflow.js';
 
-const W = 1280, H = 720, FPS = 24, DUR = 35.7, INTRO = 13.8;
+const W = 1280, H = 720, FPS = 24, DUR = 35.7 + WF_DUR, INTRO = 13.8;
 const ACC = '#2D873F', ACC_L = '#38A84F', ACC_RGB = '45,135,63', ACC_L_RGB = '56,168,79', ACC_MESH = '#48BE62';
 const NOINTRO = new URLSearchParams(location.search).has('nointro');
-const CLIPS = NOINTRO ? [] : [['a', 60, 0, 2.45], ['r1', 43, 2.0, 3.75], ['r2', 50, 3.3, 5.35], ['mo', 46, 4.9, 6.75], ['ob', 46, 6.3, 8.15], ['di', 46, 7.7, 9.55], ['ci', 46, 9.1, 10.95], ['c', 82, 10.5, 13.9]].map(([d, n, t0, t1]) => ({ t0, t1, img: Array.from({ length: n }, (_, i) => { const im = new Image(); im.src = `footage/${d}/${String(i + 1).padStart(3, '0')}.jpg`; return im; }) }));
+// one line per shot: folder, length in frames. Hard cuts: the aurora and a mountain, then roughly oldest events first. 331 frames in all.
+const SHOTS = [['aur', 24], ['peak', 26], ['engine', 17], ['moonw', 16],
+  ['type1', 15], ['type2', 15], ['type4', 14], ['r1', 18], ['r2', 23], ['walk', 21],
+  ['sun', 15], ['mars1', 18], ['mars2', 14], ['board', 15], ['scope', 14], ['tetra', 32], ['blue', 34]];
+let at = 0;
+const CLIPS = NOINTRO ? [] : SHOTS.map(([d, n], i) => ({ f0: at, f1: (at += n), dir: i % 2 ? -1 : 1, img: Array.from({ length: n }, (_, i) => { const im = new Image(); im.src = `footage/${d}/${String(i + 1).padStart(3, '0')}.jpg`; return im; }) }));
+// the blue cells again, under the closing lines
+const END = Array.from({ length: 156 }, (_, i) => { const im = new Image(); im.src = `footage/end/${String(i + 1).padStart(3, '0')}.jpg`; return im; });
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const clamp = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v;
 const ease = (t) => { t = clamp(t); return t * t * (3 - 2 * t); };
@@ -155,8 +164,6 @@ const grain = Array.from({ length: 6 }, () => { const c = document.createElement
   for (let i = 0; i < im.data.length; i += 4) { const v = rnd() * 255; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 9; } x.putImageData(im, 0, 0); return c; });
 function finish(f) {
   ctx.save(); ctx.globalCompositeOperation = 'overlay'; ctx.imageSmoothingEnabled = false; ctx.drawImage(grain[f % 6], 0, 0, W, H); ctx.restore();
-  const v = ctx.createRadialGradient(W / 2, H / 2, H * 0.35, W / 2, H / 2, H * 0.95);
-  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.72)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
 }
 function text(s, x, y, size, a, { font = 'Host Grotesk', color = '242,240,233', align = 'left', spacing = 0, weight = 500, rise = 10 } = {}) {
   if (a <= 0) return;
@@ -244,7 +251,11 @@ const tmpQ = new THREE.Quaternion(), flatQ = new THREE.Quaternion().setFromEuler
 const proj = (x, y, z) => { const v = new THREE.Vector3(x, y, z).project(camera); return [(v.x + 1) / 2 * W, (1 - v.y) / 2 * H]; };
 // the demo runs at SPEED x; the slogan and end card keep normal pace
 const SPEED = 1.5, DEMO_END = 23.2, D_FAST = DEMO_END / SPEED;
+let wf; const buildWf = () => makeWorkflow({ renderer, ctx, W, H, ACC, ACC_L, ACC_L_RGB, h: { clamp, ease, eio, lerp, win, text, MONO, cursorAt, typed, box, vn } });
 function drawn(Tr, f) {
+  // after the scan is measured, the custom workflows sequence plays (tools/workflow.js), then the slogan
+  if (Tr >= D_FAST && Tr < D_FAST + WF_DUR) { wf.render(Tr - D_FAST); finish(f); return; }
+  if (Tr >= D_FAST) Tr -= WF_DUR;
   const T = Tr < D_FAST ? Tr * SPEED : DEMO_END + (Tr - D_FAST);
   placeCamera(T);
   // slices: scroll face-on (0.5 to 3.6), tip into the stack (3.4 to 5.4), fade as the model rises (6 to 9.6)
@@ -340,8 +351,12 @@ function drawn(Tr, f) {
   text('Measured by tested code.', 80, H - 90, 40, win(T, 18.8, 22.6, .6, .6));
 
   // slogan
+  if (T >= DEMO_END) {
+    const e = T - DEMO_END, k = Math.min(END.length - 1, Math.round(e * FPS)), z = 1.02 + e * .012;
+    ctx.save(); ctx.globalAlpha = ease(e / .5) * ease((29.6 - T) / .35); ctx.drawImage(END[k], W * (1 - z) / 2, H * (1 - z) / 2, W * z, H * z); ctx.fillStyle = 'rgba(3,8,14,.62)'; ctx.fillRect(0, 0, W, H); ctx.restore();
+  }
   text('Letting scientists be scientists.', W / 2, H / 2 - 30, 64, win(T, 23.2, 26.0, .8, .5), { align: 'center', spacing: -1.5 });
-  text('Hours of clicking and adjusting become minutes of checking.', W / 2, H / 2 + 46, 26, win(T, 23.9, 26.0, .8, .5), { align: 'center', color: ACC_L_RGB, weight: 400 });
+  text('Hours of clicking and adjusting become minutes of checking.', W / 2, H / 2 + 46, 26, win(T, 23.9, 26.0, .8, .5), { align: 'center', color: '242,240,233', weight: 500 });
   // end card
   const a6 = win(T, 26.3, 29.6, .7, .1);
   if (a6 > 0) {
@@ -352,7 +367,7 @@ function drawn(Tr, f) {
     const k = 56 / 32; ctx.lineWidth = 3.6 * k; for (const [x1, y1, x2, y2] of [[12.65, 9.9, 12.65, 22.1], [16.85, 9.9, 19.35, 9.9], [16.85, 22.1, 19.35, 22.1]]) { ctx.beginPath(); ctx.moveTo(mx + x1 * k, my + y1 * k); ctx.lineTo(mx + x2 * k, my + y2 * k); ctx.stroke(); }
     ctx.restore();
     text('Cognate', W / 2 - total / 2 + 74, H / 2 - 12, 58, a6, { weight: 600, spacing: -1.5 });
-    text('INTRODUCING OMAHA', W / 2, H / 2 + 64, 15, a6, { ...MONO, align: 'center', spacing: 4 });
+    text('INTRODUCING OMAHA', W / 2, H / 2 + 64, 16, a6, { ...MONO, align: 'center', spacing: 4, weight: 500, color: '242,240,233' });
   }
   finish(f);
 }
@@ -360,11 +375,10 @@ function drawn(Tr, f) {
 function intro(f) {
   const t = f / FPS;
   ctx.fillStyle = '#050505'; ctx.fillRect(0, 0, W, H);
-  for (const c of CLIPS) {
-    if (t < c.t0 || t > c.t1) continue;
-    const a = Math.min(c.t0 === 0 ? ease(t / .5) : ease((t - c.t0) / .45), ease((c.t1 - t) / .45)), k = Math.min(c.img.length - 1, Math.floor((t - c.t0) * FPS));
-    const z = 1 + 0.06 * ((t - c.t0) / (c.t1 - c.t0)), w = W * z, h = H * z;
-    ctx.save(); ctx.globalAlpha = a; ctx.drawImage(c.img[k], (W - w) / 2, (H - h) / 2, w, h); ctx.restore();
+  const c = CLIPS.find((k) => f >= k.f0 && f < k.f1);
+  if (c) {
+    const k = f - c.f0, u = k / (c.f1 - c.f0), z = 1.05 + .05 * (c.dir > 0 ? u : 1 - u), w = W * z, h = H * z;   // small push in, then out
+    ctx.save(); ctx.globalAlpha = Math.min(ease((f + 1) / 6), ease((CLIPS.at(-1).f1 - f) / 8)); ctx.drawImage(c.img[Math.min(k, c.img.length - 1)], (W - w) / 2, (H - h) / 2, w, h); ctx.restore();
   }
   const g = ctx.createLinearGradient(0, H * .45, 0, H); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.55)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
   ctx.fillStyle = '#000'; ctx.fillRect(0, 0, W, 54); ctx.fillRect(0, H - 54, W, 54);
@@ -374,8 +388,8 @@ function intro(f) {
 function frame(f) { const t = f / FPS; if (t < INTRO) intro(f); else drawn(t - INTRO, f); }
 window.FRAMES = Math.round(FPS * DUR); window.INTRO_FRAMES = Math.round(FPS * INTRO);
 window.render = (f) => { frame(f); return cv.toDataURL('image/jpeg', 0.92); };
-window.ready = Promise.all(CLIPS.flatMap((c) => c.img.map((im) => im.decode())))
+window.ready = Promise.all([...CLIPS.flatMap((c) => c.img), ...END].map((im) => im.decode()))
   .then(() => document.fonts.ready)
   .then(() => Promise.all(['500 64px "Host Grotesk"', '600 20px "Host Grotesk"', '400 15px "IBM Plex Mono"', '500 15px "IBM Plex Mono"'].map((s) => document.fonts.load(s))))
-  .then(() => { for (const t of SLT) renderer.initTexture(t); return { bv: RESULT.bv, bvtv: RESULT.bvtv }; });
+  .then(() => { wf = buildWf(); for (const t of SLT) renderer.initTexture(t); return { bv: RESULT.bv, bvtv: RESULT.bvtv, wf: wf.info }; });
 </script></body></html>
