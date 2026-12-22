@@ -1,0 +1,65 @@
+/* model.html: charts against CTAn. Each bar chart is a table, so every value is readable as text. */
+.figs{display:grid;gap:16px}
+.cmp{margin:0;padding:28px 32px 22px;background:var(--card);border-radius:var(--r);box-shadow:inset 0 0 0 1px var(--line);--name:190px;--val:96px;--gap:24px;--k:2}
+.cmp.k1{--k:1}
+.cmp table{width:100%;border-collapse:collapse;table-layout:fixed}
+.cmp caption,.cmp figcaption{text-align:left;font-weight:600;font-size:19px;letter-spacing:-.01em;color:var(--ink);padding-bottom:12px}
+.cmp small{display:block;font-weight:400;font-size:14px;letter-spacing:0;color:var(--ink-3)}
+.cmp .c1{width:var(--name)}
+.cmp .c3{width:var(--val)}
+.cmp thead td{padding:0 var(--gap)}
+.cmp thead th{text-align:right;font:500 12.5px var(--mono);color:var(--ink-3);padding:0 0 8px}
+.cmp tbody th{text-align:left;font-weight:600;font-size:16px;line-height:1.35;color:var(--ink);padding:0}
+.cmp tbody th small{font-size:13.5px}
+.cmp .plot{padding:0 var(--gap)}
+.cmp .v{text-align:right;font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cmp .ax{display:block;position:relative;height:60px;background:var(--grid)}
+.cmp .b{position:absolute;height:12px;border-radius:0 4px 4px 0;background:var(--accent)}
+.cmp .b.neg{border-radius:4px 0 0 4px}
+.cmp .n2 .avg{top:17px}
+.cmp .n2 .max{top:31px}
+.cmp .n1 .b{top:24px}
+.cmp .max{background:#8CC79A}
+.cmp .key{display:flex;gap:18px;font-size:13.5px;color:var(--ink-2);padding-bottom:8px}
+.cmp .key span{display:inline-flex;align-items:center;gap:7px}
+.cmp .key i{width:14px;height:10px;border-radius:3px;background:var(--accent)}
+.cmp .key .max{background:#8CC79A}
+.cmp .scale{padding:0 calc(var(--val)*var(--k) + var(--gap)) 0 calc(var(--name) + var(--gap))}
+.cmp .scale>span{display:block;position:relative;height:26px}
+.cmp .scale span span{position:absolute;top:6px;transform:translateX(-50%);white-space:nowrap;font-size:13px;color:var(--ink-3)}
+.dr{display:grid;grid-template-columns:190px minmax(0,1fr) auto;gap:12px 24px;align-items:center;padding:16px 0}
+.dr+.dr{border-top:1px solid var(--line)}
+.dr h3{font-size:16px}
+.dr>b{font-weight:600;font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dr>b small{display:inline;font-size:15px}
+.ds{display:flex;flex-wrap:wrap;gap:6px}
+.ds i{width:14px;height:14px;border-radius:50%;background:var(--accent)}
+.ds i.off{background:none;box-shadow:inset 0 0 0 2px var(--ink-3)}
+.why{margin-top:16px}
+.why sup a{color:var(--accent-ink);text-decoration:none;font-weight:600}
+.sources sup a{color:var(--accent-ink);text-decoration:none;font-weight:600}
+.nexts{list-style:none;counter-reset:n;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 56px}
+.nexts li{counter-increment:n;border-top:1px solid var(--line);padding:24px 0 28px 44px;position:relative}
+.nexts li::before{content:counter(n);position:absolute;left:0;top:20px;font-size:26px;line-height:1.2;color:var(--ink-3)}
+.nexts b{font-weight:600;font-size:18px}
+.nexts p{margin-top:6px;color:var(--ink-2)}
+.sources{max-width:760px}
+@media (max-width:760px){
+  .nexts{grid-template-columns:minmax(0,1fr)}
+  .cmp{--name:0px;--val:74px;--gap:0px;padding:22px 20px 16px}
+  .cmp table,.cmp tbody,.cmp caption{display:block}
+  .cmp thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .cmp tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;column-gap:12px;align-items:end;padding-top:12px}
+  .cmp .plot{grid-column:1/-1;grid-row:2}
+  .cmp .v{font-size:14.5px}
+  .cmp .v::before{display:block;font:400 11.5px var(--sans);color:var(--ink-3)}
+  .cmp.k2 .v:nth-child(3)::before{content:"Average";padding-left:12px;background:linear-gradient(var(--accent),var(--accent)) 0 50%/8px 8px no-repeat}
+  .cmp.k2 .v:nth-child(4)::before{content:"Largest";padding-left:12px;background:linear-gradient(#8CC79A,#8CC79A) 0 50%/8px 8px no-repeat}
+  .cmp .ax{height:44px}
+  .cmp .n2 .avg{top:9px}.cmp .n2 .max{top:23px}.cmp .n1 .b{top:16px}
+  .cmp .scale{padding:0}
+  .cmp .scale span span:first-child{transform:none}
+  .cmp.k2 .scale span span:last-child{transform:translateX(-100%)}
+  .dr{grid-template-columns:minmax(0,1fr) auto}
+  .ds{grid-column:1/-1;grid-row:2}
+}

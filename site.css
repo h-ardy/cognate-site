@@ -79,6 +79,7 @@ main>section:last-child{padding-bottom:clamp(80px,10vw,140px)}
 .hero .oneliner{margin:22px auto 0;max-width:760px;font:500 clamp(20px,2vw,26px)/1.35 var(--sans);letter-spacing:-.015em;color:var(--ink)}
 .hero .lede{margin-top:12px}
 .hero .acts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero .see{margin-top:16px;font-size:15.5px}
 .hero .note{margin-top:14px;font-size:13.5px;color:var(--ink-3)}
 
 /* film: starts on its own; loader while it buffers; small pause button */
