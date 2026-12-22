@@ -32,13 +32,13 @@
   <div class="head fade"><h2 class="display">How close we got.</h2><p>BV/TV is the share of a region that is bone. Every scan landed within 0.02 percentage points of CTAn.</p></div>
   <div class="figs"><figure class="cmp dots fade"><figcaption>Scans that matched CTAn<small>One dot is one knee scan.</small></figcaption><div class="dr"><h3>BV/TV<small>within 0.02 percentage points</small></h3><div class="ds" role="img" aria-label="35 of 35 scans"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b aria-hidden="true">35<small> of 35</small></b></div></figure>
 <figure class="cmp fade k2" style="--grid:linear-gradient(var(--ink-3),var(--ink-3)) 0.00% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 50.00% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 100.00% 0/1px 100% no-repeat">
-  <table><caption>BV/TV, difference from CTAn<small>In percentage points. The whole axis is a fiftieth of one point.</small></caption>
+  <table><caption>BV/TV, difference from CTAn<small>BV/TV is already a percent, so these are percentage points. The whole axis is only 0.02%.</small></caption>
   <colgroup><col class="c1"><col><col class="c3"><col class="c3"></colgroup>
   <thead><tr><td></td><td><p class="key" aria-hidden="true"><span><i class="avg"></i>Average</span><span><i class="max"></i>Largest</span></p></td><th scope="col">Average</th><th scope="col">Largest</th></tr></thead>
   <tbody>
-    <tr><th scope="row">BV/TV<small>bone share of the region</small></th><td class="plot" aria-hidden="true"><span class="ax n2"><i class="b avg" style="left:0.00%;width:55.00%"></i><i class="b max" style="left:0.00%;width:85.00%"></i></span></td><td class="v">0.011</td><td class="v">0.017</td></tr>
+    <tr><th scope="row">BV/TV<small>bone share of the region</small></th><td class="plot" aria-hidden="true"><span class="ax n2"><i class="b avg" style="left:0.00%;width:55.00%"></i><i class="b max" style="left:0.00%;width:85.00%"></i></span></td><td class="v">0.011%</td><td class="v">0.017%</td></tr>
   </tbody></table>
-  <div class="scale" aria-hidden="true"><span><span style="left:0.00%">0</span><span style="left:50.00%">0.01</span><span style="left:100.00%">0.02</span></span></div>
+  <div class="scale" aria-hidden="true"><span><span style="left:0.00%">0</span><span style="left:50.00%">0.01%</span><span style="left:100.00%">0.02%</span></span></div>
 </figure>
 <figure class="cmp fade k2" style="--grid:linear-gradient(var(--line),var(--line)) 0.00% 0/1px 100% no-repeat,linear-gradient(var(--ink-3),var(--ink-3)) 50.00% 0/1px 100% no-repeat,linear-gradient(var(--line),var(--line)) 100.00% 0/1px 100% no-repeat">
   <table><caption>The other measures, difference from CTAn<small>In percent. Left of zero means Cognate reads lower.</small></caption>
@@ -79,10 +79,10 @@
 <section><div class="wrap">
   <div class="head fade"><h2 class="display">What we&rsquo;re doing next.</h2><p>These are plans and work in progress. None of it is released.</p></div>
   <ol class="nexts fade">
-    <li><b>Measure shapes we already know</b><p>We&rsquo;re running made-up spheres, rods and plates to find where the thickness, spacing and DA gaps come from.</p></li>
-    <li><b>Show CTAn-style counts beside ours</b><p>Built on a test copy. It still has to pass the full checks.</p></li>
-    <li><b>Change how closed porosity is counted</b><p>In a test, this cut the typical gap from 16.5% to 10.0%.</p></li>
-    <li><b>Open a region saved from CTAn in the app</b><p>This check ran outside the app. The next one is meant to go through it.</p></li>
+    <li><b>Fix thickness and spacing</b><p>We&rsquo;re measuring made-up spheres, rods and plates whose exact size we know. That shows which program is closer to the truth, and where the 2% comes from. If our code is wrong, we&rsquo;ll fix it. If the two programs just measure differently, we&rsquo;ll show a CTAn-style number beside ours. Then we&rsquo;ll run all 35 scans again.</p></li>
+    <li><b>Fix closed porosity</b><p>We&rsquo;ll measure the pores from the smooth surface of the bone instead of counting whole voxels. In a test, the typical gap fell from 16.5% to 10.0%, and all 35 scans got closer to CTAn. The change is built. It needs its full checks and a rerun of the 35 scans. We still have to find what causes the rest.</p></li>
+    <li><b>Show CTAn-style counts beside ours</b><p>This covers connectivity. It&rsquo;s built on a test copy and still has to pass the full checks.</p></li>
+    <li><b>Open a region saved from CTAn in the app</b><p>This check ran outside the app. The next one is meant to go through it. We&rsquo;re also still looking for the cause of the DA and Tb.Pf gaps.</p></li>
   </ol>
   <div class="sources fade"><p>How we checked: 36 scans had CTAn results. One had no saved region, so we left it out. These are our own early results and haven&rsquo;t been peer reviewed. The measures follow the usual names for bone micro-CT.<sup><a href="#r1">1</a></sup></p><ol>
   <li id="r1"><a href="https://pubmed.ncbi.nlm.nih.gov/20533309/">Bouxsein ML, Boyd SK, Christiansen BA, Guldberg RE, Jepsen KJ, M&uuml;ller R. Guidelines for assessment of bone microstructure in rodents using micro-computed tomography. J Bone Miner Res 2010;25(7):1468-86</a></li>
