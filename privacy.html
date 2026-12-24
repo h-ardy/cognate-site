@@ -20,7 +20,7 @@
   <div class="wrap">
     <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#0B0B0A"/><path d="M12.65 9.9L12.65 22.1 M16.85 9.9L19.35 9.9 M16.85 22.1L19.35 22.1" fill="none" stroke="#FFFFFF" stroke-width="3.6" stroke-linecap="round"/></svg>Cognate</a>
     <a class="ff" href="https://fellows.hackclub.com/" aria-label="Backed by Fellows Fund"><img src="media/fellows-fund.png" width="30" height="30" alt=""><span><i>Backed by </i>Fellows Fund</span></a>
-    <nav class="nav" id="nav" aria-label="Pages"><a href="omaha.html">Omaha</a><a href="pipelines.html">Pipelines</a><a href="workflows.html">Workflows</a><a href="docs.html">Docs</a><a href="demo.html">Demo</a></nav>
+    <nav class="nav" id="nav" aria-label="Pages"><a href="omaha.html">Omaha</a><a href="pipelines.html">Pipelines</a><a href="workflows.html">Workflows</a><a href="docs.html">Docs</a><a href="pricing.html">Pricing</a></nav>
     <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <a class="btn" href="contact.html">Get updates</a>
   </div>
@@ -33,8 +33,8 @@
 <h2>What this covers</h2>
 <p>This policy covers this website only. The Cognate app is still in development and is not available to download. It will get its own privacy policy before release. The app&rsquo;s design rule is that your images are processed on your computer and are not uploaded. The one planned exception is Assist, an optional feature you turn on yourself, which sends screenshots of your screen to the AI model while a task runs.</p>
 <h2>What we collect</h2>
-<p>We only collect what you type into the forms on the <a class="tlink" href="contact.html">Contact</a> page:</p>
-<ul><li>your email address</li><li>if you fill in the lab form, what your lab measures</li></ul>
+<p>We only collect what you type into the forms on the <a class="tlink" href="contact.html">Contact</a> page and the waitlist on the <a class="tlink" href="pricing.html">Pricing</a> page:</p>
+<ul><li>your email address</li><li>if you fill in the lab form, what your lab measures</li><li>if you join the waitlist, your lab or institution, the plan you picked, whether you want AI, and how many computers</li></ul>
 <p>We use this only to write to you about Cognate. We do not sell it, share it for advertising, or add you to anyone else&rsquo;s list.</p>
 <p>We also count visits with Hack a Track (see below). The site has no advertising.</p>
 <h2>Services that handle data for this site</h2>
@@ -46,7 +46,16 @@
 <p>Hack a Track is a small analytics service from Hack Club. It runs on every page. For each page you open it records the time, the page path, the site you came from (its name only), your country, timezone, device type, browser and operating system, and a random visitor ID. The ID is kept in your browser so return visits can be counted. It says nothing about you and is not shared with other sites.</p>
 <p>Hack a Track&rsquo;s <a class="tlink" href="https://github.com/hackclub/hackatrack/blob/main/docs/setup.md">documentation</a> says it never stores IP addresses, full browser details or full referring links, uses your IP address only to look up a country and to limit traffic, and deletes events after 13 months.</p>
 <h3>Formspree (forms)</h3>
-<p>The contact forms send what you type to Formspree, which forwards it to us. Formspree says its services are hosted with Amazon Web Services in the United States. See <a class="tlink" href="https://formspree.io/legal/privacy-policy">Formspree&rsquo;s privacy policy</a>.</p>
+<p>The contact and waitlist forms send what you type to Formspree, which forwards it to us. Formspree says its services are hosted with Amazon Web Services in the United States. See <a class="tlink" href="https://formspree.io/legal/privacy-policy">Formspree&rsquo;s privacy policy</a>.</p>
+<h2>Accounts and payments, when they open</h2>
+<p>There are no accounts yet and nothing on this site takes payment. When plans go on sale, our account server will keep:</p>
+<ul><li>your email address and the name on your licence</li><li>your plan, its price, its dates, and the payment company&rsquo;s order numbers</li><li>which computers hold a place on your plan, as a random ID each, and when they last checked in</li><li>if your plan has AI, for each AI request, which computer sent it, when, how much text it used and what it cost us, for about 13 months</li></ul>
+<p>It will not receive your scans or your run log. It will not keep passwords, because you sign in with a code sent by email.</p>
+<h3>AI requests</h3>
+<p>AI will be an optional part of a plan. If you buy a plan without it, nothing you type is sent to us or to the AI. If you have it, then when you send a request, the app will send what you typed, the settings you have open, a short summary of the current count, and the last few lines of the chat. This goes to our server, which passes it to Anthropic, the company that makes the AI (Claude), and hands the answer back. The app does not add file names or folders, but anything you type yourself is sent as you typed it, so leave out patient names and other private details.</p>
+<p>Our server will not store the words or the answers. It holds an answer in memory for up to 10 minutes, in case your connection drops, and then it is gone. Anthropic will not be told who you are, only a random-looking code for your plan.</p>
+<p>Anthropic keeps requests to the model we plan to use <a class="tlink" href="https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models">for 30 days</a>, and <a class="tlink" href="https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data">longer if a request is flagged for breaking its rules</a>. Its <a class="tlink" href="https://www.anthropic.com/legal/commercial-terms">commercial terms</a> say it may not train its models on this content.</p>
+<p>You will pay on the payment company&rsquo;s own page. We plan to use <a class="tlink" href="https://www.paddle.com/legal">Paddle</a>. It will handle your card details and billing address under its own privacy policy. We will never see your card number.</p>
 <h2>Cookies</h2>
 <p>This site sets no cookies. It keeps one random visitor ID from Hack a Track in your browser. See the <a class="tlink" href="cookies.html">cookie notice</a> for details.</p>
 <h2>Removing your details</h2>
@@ -88,7 +97,7 @@
       <p>Letting scientists be scientists.</p>
     </div>
     <nav class="foot-cols" aria-label="Footer">
-      <div><p class="fh">Product</p><a href="omaha.html">Omaha</a><a href="pipelines.html">Pipelines</a><a href="workflows.html">Workflows</a><a href="demo.html">Demo</a><a href="roadmap.html">Roadmap</a></div>
+      <div><p class="fh">Product</p><a href="omaha.html">Omaha</a><a href="pipelines.html">Pipelines</a><a href="workflows.html">Workflows</a><a href="pricing.html">Pricing</a><a href="roadmap.html">Roadmap</a></div>
       <div><p class="fh">Learn</p><a href="docs.html">Docs</a><a href="rules.html">Rules</a><a href="model.html">Our results</a><a href="compare.html">All tools compared</a></div>
       <div><p class="fh">Compare</p><a href="vs-ctan.html">Cognate vs CTAn</a><a href="vs-bonej.html">Cognate vs BoneJ</a><a href="vs-fiji.html">Cognate vs Fiji / ImageJ</a><a href="vs-dragonfly.html">Cognate vs Dragonfly</a><a href="vs-imaris.html">Cognate vs Imaris</a><a href="vs-amira.html">Cognate vs Amira</a><a href="vs-qupath.html">Cognate vs QuPath</a></div>
       <div><p class="fh">Contact</p><a href="contact.html">Get updates</a><a href="contact.html#lab">Tell us about your lab</a><a href="https://h-ardy.github.io/nod/">Nod, also by Hardy</a><a class="foot-house" href="https://h-ardy.github.io/nod/teams.html#dibu" aria-label="Dibu's house, from Nod"><svg class="house-svg" viewBox="8 18 304 199" aria-hidden="true"><path d="M20 108 L130 22 L240 108 L226 120 L214 110.8 V214 H46 V110.8 L34 120Z" fill="#11120F"/><path d="M236 214 C236 198 246 192 266 192 C286 192 296 198 296 214Z M256 186 C252 180 258 176 262 180 L272 180 C276 176 282 180 278 186 C282 192 276 196 272 192 L262 192 C258 196 252 192 256 186Z" fill="#11120F"/>
@@ -111,7 +120,7 @@
     <span>Made by Hardy Wang in Ohio.</span>
     <span>CTAn, CTvox, ImageJ, Fiji, BoneJ, Dragonfly, Imaris, Amira, QuPath, Image Lab and GraphPad Prism are trademarks of their owners and are named only for comparison. Cognate is not affiliated with them.</span>
   </div>
-  <nav class="wrap foot-legal" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a><span>Intro film opening footage from <a href="https://images.nasa.gov/">NASA</a>, a <a href="https://doi.org/10.5061/dryad.pk0p2ngp5">CC0 cell dataset</a>, <a href="https://mixkit.co/">Mixkit</a> (<a href="https://mixkit.co/license/">Mixkit Stock Video Free License</a>) and <a href="https://www.pexels.com/">Pexels</a> (<a href="https://www.pexels.com/license/">Pexels License</a>).</span></nav>
+  <nav class="wrap foot-legal" aria-label="Legal"><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><span>Intro film opening footage from <a href="https://images.nasa.gov/">NASA</a>, a <a href="https://doi.org/10.5061/dryad.pk0p2ngp5">CC0 cell dataset</a>, <a href="https://mixkit.co/">Mixkit</a> (<a href="https://mixkit.co/license/">Mixkit Stock Video Free License</a>) and <a href="https://www.pexels.com/">Pexels</a> (<a href="https://www.pexels.com/license/">Pexels License</a>).</span></nav>
 </footer>
 <script defer src="https://hackatrack.hackclub.com/t.js" data-project="pk_5ltx-hVJkk5FlSq5CNBZN72W"></script>
 <script src="cognate.js"></script>

@@ -2,9 +2,20 @@
 
 The public website for Cognate, a desktop app for research labs: scan data in, checked results out. The current release is called Omaha; later releases are named after cities.
 
-Pages: Home (`index.html`), Omaha, Pipelines, Docs, Compare, Demo, Rules, Roadmap and Contact. Plain HTML, CSS and JavaScript with no build step, served by GitHub Pages from the root of `main`. Styles are in `site.css`, the page script in `cognate.js`.
+Pages: Home (`index.html`), Omaha, Pipelines, Docs, Compare, Pricing, Rules, Roadmap and Contact. Plain HTML, CSS and JavaScript with no build step, served by GitHub Pages from the root of `main`. Styles are in `site.css`, the page script in `cognate.js`.
 
 `media/omaha.mp4` is the intro film (52 s). The first 13.8 seconds are 17 fast shots of real footage; everything after that is drawn by code (`tools/film.html`, and `tools/workflow.js` for the custom workflows part) from a made-up scan and made-up tissue sections. The closing lines play over the blue cell clip.
+
+### Pricing, sign-in and payment
+
+`pricing.html`, `account.html` and `pay.html` share `shop.js` and `pricing.css`. Prices are in `plans.js`. `shop-config.js` decides whether the page shows a waitlist (`open: false`, the default) or sign-in and checkout, which need the account server in the app repo (`backend/`). To try both together with pretend payments:
+
+```
+cd cognate/backend
+COGNATE_BILLING=test python -m cognate_accounts --data ./data serve --site ../../cognate-site
+```
+
+and set `open: true` in `shop-config.js`. The sign-in code lands in `data/outbox/`. `demo.html` only forwards old links to Pricing; the demo itself is in the git history.
 
 ### Footage credits
 
@@ -40,5 +51,7 @@ To rebuild the film, cut each clip into `tools/footage/<folder>/` as 24 fps 1280
 The drawn part uses three.js 0.187 from jsDelivr: the slices and the 3D surface (marching cubes) come from the same made-up volume, and the bone volume and BV/TV shown in the film are counted from that volume, so they are example values, not results. The custom workflows part is worked out the same way from made-up cells: every angle, count and the 9 of 10 agreement are example values, and the screen says so. The demo plays at 1.5x speed; the slogan and end card play at normal speed. Accent green matches the site: #2D873F for fills, #38A84F for thin lines and small text on dark, #48BE62 for the counted bone.
 
 The Compare page cites its sources inline. Recheck them before changing any claim about another tool.
+
+The AI limits (`ai_requests`, `assist_steps`) are in `plans.js` and written out in `pricing.html`; change both. When they are confirmed, take "proposed" out of `pricing.html`. The 14-day refund is marked proposed too, in `pricing.html`, `refunds.html` and `shop.js`.
 
 To preview locally: `python3 -m http.server`, then open http://localhost:8000.
