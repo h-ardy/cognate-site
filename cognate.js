@@ -8,6 +8,18 @@
   btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
 })();
 
+// ---------- the logo makes one slow full turn when you point at it, and always finishes
+(() => {
+  const link = document.querySelector('.brand'), mark = link && link.querySelector('.mark');
+  if (!mark || !mark.animate) return;
+  const turn = () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || mark.getAnimations().length) return;
+    mark.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 2400, easing: 'cubic-bezier(.5,0,.2,1)' });
+  };
+  link.addEventListener('pointerenter', turn);
+  link.addEventListener('focus', turn);
+})();
+
 // ---------- sections fade in once
 (() => {
   const els = document.querySelectorAll('.fade');

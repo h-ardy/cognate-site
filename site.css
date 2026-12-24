@@ -25,6 +25,7 @@ a{color:inherit}
 .top .wrap{display:flex;align-items:center;gap:28px;height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 19px var(--sans);letter-spacing:-.02em}
 .brand svg{width:26px;height:26px}
+.brand .mark{transform-box:view-box;transform-origin:50% 50%}
 .nav{display:flex;gap:4px;margin-left:auto}
 .nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-size:14.5px;color:var(--ink-2);transition:background .15s,color .15s}
 .nav a:hover{background:var(--bg-2);color:var(--ink)}
