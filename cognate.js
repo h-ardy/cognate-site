@@ -8,13 +8,35 @@
   btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
 })();
 
-// ---------- the logo makes one slow full turn when you point at it, and always finishes
+// ---------- the logo spins top down three times when you point at it, and always finishes
 (() => {
   const link = document.querySelector('.brand'), mark = link && link.querySelector('.mark');
-  if (!mark || !mark.animate) return;
+  if (!mark) return;
+  // The C and its stub as short rods, in the header svg's units. The top tips toward you and goes down, three times round.
+  // Rods keep their thickness from every side, so the mark never vanishes edge on.
+  const pts = (n, f) => Array.from({ length: n + 1 }, (_, i) => f(i / n));
+  const rods = [pts(48, (k) => { const a = (48 + 264 * k) * Math.PI / 180; return [.85 + 3.7 * Math.cos(a), 3.7 * Math.sin(a)]; }), pts(6, (k) => [-2.85 - 1.7 * k, 0])]
+    .flatMap((p) => p.slice(1).map((b, i) => [p[i], b]));
+  const turns = 3, ms = 2400, ease = (t) => t < .18 ? t * t / .18 : 1 - (1 - t) * (1 - t) / .82;
+  let g = null;
   const turn = () => {
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches || mark.getAnimations().length) return;
-    mark.animate([{ transform: 'rotate(0deg)' }, { transform: 'rotate(360deg)' }], { duration: 2400, easing: 'cubic-bezier(.5,0,.2,1)' });
+    if (g || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const ns = 'http://www.w3.org/2000/svg', t0 = performance.now();
+    g = document.createElementNS(ns, 'g'); g.setAttribute('stroke', mark.getAttribute('stroke')); g.setAttribute('stroke-linecap', 'round');
+    const lines = rods.map(() => g.appendChild(document.createElementNS(ns, 'line')));
+    const step = (now) => {
+      const t = Math.min(1, Math.max(0, (now - t0) / ms));
+      if (t === 1) { g.remove(); g = null; mark.style.display = ''; return; }
+      const a = ease(t) * turns * 2 * Math.PI, c = Math.cos(a), s = Math.sin(a);
+      rods.forEach(([p, q], i) => {
+        const kp = 30 / (30 + p[1] * s), kq = 30 / (30 + q[1] * s), l = lines[i];
+        l.setAttribute('x1', p[0] * kp); l.setAttribute('y1', p[1] * c * kp); l.setAttribute('x2', q[0] * kq); l.setAttribute('y2', q[1] * c * kq);
+        l.setAttribute('stroke-width', 2.8 * (kp + kq) / 2);
+      });
+      if (!g.parentNode) { mark.after(g); mark.style.display = 'none'; }
+      requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
   };
   link.addEventListener('pointerenter', turn);
   link.addEventListener('focus', turn);

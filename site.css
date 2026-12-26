@@ -24,8 +24,7 @@ a{color:inherit}
 .top.scrolled{border-bottom-color:var(--line)}
 .top .wrap{display:flex;align-items:center;gap:28px;height:68px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 19px var(--sans);letter-spacing:-.02em}
-.brand svg{width:24px;height:24px;overflow:visible}
-.brand .mark{transform-box:view-box;transform-origin:50% 50%}
+.brand svg{width:26px;height:26px;overflow:visible}
 .nav{display:flex;gap:4px;margin-left:auto}
 .nav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-size:14.5px;color:var(--ink-2);transition:background .15s,color .15s}
 .nav a:hover{background:var(--bg-2);color:var(--ink)}
