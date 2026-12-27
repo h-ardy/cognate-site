@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'self'; img-src 'self' blob: data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<title>Cognate Lite: grade tissue sections in your browser</title>
+<meta name="description" content="Grade cartilage sections with a suggestion that learns from your own grades. Runs in your browser. Pictures stay on your computer.">
+<meta name="referrer" content="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="lite.css">
+<link rel="icon" href="../favicon.svg?v=4" type="image/svg+xml">
+</head>
+<body>
+<header>
+  <a class="brand" href="../index.html"><svg viewBox="-6.3 -6.3 12.6 12.6" aria-hidden="true"><path d="M3.33 -2.75A3.7 3.7 0 1 0 3.33 2.75 M-2.85 0L-4.55 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>Cognate Lite</a>
+  <nav aria-label="Pages"><a href="../omaha.html">Omaha</a><a href="../pipelines.html">Pipelines</a><a href="../workflows.html">Workflows</a><a href="./" aria-current="page">Lite</a><a href="../docs.html">Docs</a><a href="../pricing.html">Pricing</a></nav>
+  <div class="tools" id="tools" hidden>
+    <button class="btn ghost" id="add">Add pictures</button>
+    <button class="btn" id="export">Export table</button>
+  </div>
+</header>
+<main>
+<section id="start">
+  <h1>Grade sections with an AI that learns how you grade</h1>
+  <p class="lede">Open your pictures and grade the first ten. It then suggests a grade for the rest, and you decide.</p>
+  <div class="acts"><button class="btn lg" id="open">Open pictures</button><button class="btn lg ghost" id="try">Try drawn sections</button></div>
+  <p class="jump"><a href="#how">How it works</a><a href="#tested">How well it does</a></p>
+  <p class="warn" id="startMsg" role="alert" hidden></p>
+  <div class="strip" id="strip" aria-hidden="true"></div>
+</section>
+<section id="bench" hidden>
+  <aside class="list">
+    <div class="listhead"><b id="count"></b><button class="link" id="names" aria-pressed="false">Show names</button></div>
+    <ol id="items"></ol>
+  </aside>
+  <div class="stage">
+    <div class="bar"><h2 id="title"></h2><span class="tag" id="drawnTag" hidden>Drawing, not tissue</span><span class="grow"></span>
+      <button class="link" id="savePic" hidden>Save picture</button><button class="link" id="another">Add a surface</button><button class="link" id="remove">Remove</button></div>
+    <div class="bar2"><div class="seg" id="tools2" role="group" aria-label="Tools"><button data-v="move" title="Move" aria-label="Move" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v16M2 10h16M10 2 7.8 4.2M10 2l2.2 2.2M10 18l-2.2-2.2M10 18l2.2-2.2M2 10l2.2-2.2M2 10l2.2 2.2M18 10l-2.2-2.2M18 10l-2.2 2.2"/></svg></button><button data-v="box" title="Box a surface" aria-label="Box a surface" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="5" width="14" height="10" rx="1" stroke-dasharray="3 2.2"/></svg></button><button data-v="arrow" title="Arrow" aria-label="Arrow" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4M8.5 4H16v7.5"/></svg></button><button data-v="line" title="Line" aria-label="Line" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 16 16 4"/></svg></button><button data-v="outline" title="Outline" aria-label="Outline" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 12C2 7 7 3 11 4s7 3 5 7-4 2-6 4-5 1-6-3Z"/></svg></button><button data-v="text" title="Text" aria-label="Text" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 5h12M10 5v11M7.5 16h5"/></svg></button></div>
+      <button class="link" id="undo" disabled>Undo</button><button class="link" id="erase" hidden>Delete</button><span class="grow"></span>
+      <button class="link" id="near">Zoom to surface</button><button class="link" id="fit" disabled>Fit</button>
+      <div class="seg"><button id="minus" aria-label="Zoom out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button><output id="zoomed">100%</output><button id="plus" aria-label="Zoom in"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg></button></div></div>
+    <div class="view" id="view"><canvas id="pic" tabindex="0" aria-label="Section picture"></canvas><input id="typing" maxlength="120" aria-label="Text on the picture" autocomplete="off" hidden></div>
+    <div class="nav2"><button class="btn ghost" id="prev">Previous</button><button class="btn ghost" id="next">Next</button></div>
+  </div>
+  <aside class="grade">
+    <div class="sug" id="sug" aria-live="polite"></div>
+    <div class="h3"><h3>Surface</h3><span class="tag" id="from" hidden></span></div>
+    <div class="pick" id="region" role="group" aria-label="Surface"><button data-v="medial">Medial</button><button data-v="lateral">Lateral</button><button data-v="tibia">Tibia</button><button data-v="femur">Femur</button></div>
+    <h3>Your grade</h3>
+    <div class="grades" id="grades" role="group" aria-label="Your grade"></div>
+    <p class="word" id="word"></p>
+    <label class="note">Note<input id="note" maxlength="300" autocomplete="off"></label>
+    <h3>On your grades so far</h3>
+    <div id="check"></div>
+    <details><summary>Settings</summary>
+      <label class="row"><input type="checkbox" id="first"> Grade before seeing the suggestion</label>
+      <label class="col">Scale<select id="scale"><option value="oarsi">OARSI mouse, 0 to 6</option><option value="own">My own grades</option></select></label>
+      <label class="col" id="ownRow" hidden>Grades, lowest first<input id="own" value="0, 1, 2, 3" autocomplete="off"></label>
+      <p class="warn" id="scaleMsg" role="alert" hidden></p>
+      <div class="acts"><button class="btn ghost" id="saveLearn">Save what it learned</button><button class="btn ghost" id="loadLearn">Load</button></div>
+    </details>
+  </aside>
+</section>
+<section id="how" class="text">
+  <h2>How it works</h2>
+  <div class="cols">
+    <div><h3>Check the boxes</h3><p>It finds the tibia and femur cartilage in each picture, boxes them and names them. Redraw any box that misses part of the surface, and change any name that is wrong.</p></div>
+    <div><h3>Grade the first ten</h3><p>It starts with no idea what your grades mean. Once you have given ten grades, at least three of them different, it looks for what goes with each grade in your pictures.</p></div>
+    <div><h3>Accept or correct</h3><p>Every surface shows a suggestion and the graded surfaces that look most like it. Your grade is the final one. The table keeps both.</p></div>
+  </div>
+  <p>Medial or lateral comes from the file name when it says so. If not, name the side on at least three joints of each kind. It learns what each side looks like in your pictures, and names the rest once it gets four in five right on the ones you named.</p>
+  <p>Zoom with a pinch, the mouse wheel or the buttons. Arrows, lines, outlines and text go on top of the picture and never change what the AI reads. They are listed in the table, and Save picture keeps a copy with the marks drawn in.</p>
+  <p>Suggestions stay hidden until they beat guessing your middle grade every time. The page checks this on your own grades by hiding one at a time.</p>
+  <p>Your pictures stay in this tab. There is no upload and no account. Closing the tab clears everything, marks too, so export first. Save what it learned keeps the grades and a set of numbers for each surface, with no pictures or file names, so you can load it next time.</p>
+</section>
+<section id="tested" class="text">
+  <h2>How well it does</h2>
+  <p>We tested the method on 192 cartilage surfaces from 49 mice, stained with Safranin O and graded 0 to 6 on the OARSI mouse scale by one scorer in one lab. It learned from some mice and was checked only on mice it had not seen, using the boxes the page draws by itself. These are averages over 25 to 40 random orders.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Grades given first</th><th>Agreement (weighted kappa)</th><th>Same grade or one step off</th><th>One step off by always guessing the middle</th></tr></thead>
+    <tbody><tr><td>10</td><td>0.19</td><td>66%</td><td>59%</td></tr><tr><td>20</td><td>0.25</td><td>68%</td><td>61%</td></tr><tr><td>40</td><td>0.37</td><td>72%</td><td>64%</td></tr><tr><td>80</td><td>0.45</td><td>75%</td><td>63%</td></tr></tbody>
+  </table></div>
+  <p>A kappa of 1 is perfect agreement and 0 is chance, so this is weak help after 10 grades and moderate help after 80. It is a second look, not a replacement for a scorer.</p>
+  <h3>Naming the surfaces</h3>
+  <p>The tibia and femur were found with fixed rules, no trained model. The rules were set on 52 pictures and then tried on 46 others from the same lab. There it boxed 80 of 92 surfaces along at least 60% of the length our desktop app boxes, and all 80 were named correctly as tibia or femur. We then changed the rules after looking at the misses, so there is no separate test of the version here. It needs red Safranin O stain and the femur at the top, and it can miss pale or badly worn cartilage.</p>
+  <p>Medial or lateral was right for 93% of pictures after naming 3 of each side, 96% after 5 and 97% after 10. Those are 98 pictures from the same 49 mice, all mounted the same way round. Expect less if yours are mounted in different ways.</p>
+  <h3>Limits</h3>
+  <ul>
+    <li>Not tested on other stains, species, joints, scales or microscopes.</li>
+    <li>The agreement shown while you grade can look better than it is if several of your surfaces come from the same animal.</li>
+    <li>For research only. Not for diagnosis or patient care.</li>
+    <li>Opens JPG, PNG and WebP. Save TIFF or slide files as PNG first.</li>
+  </ul>
+  <h3>Sources</h3>
+  <p>The OARSI mouse scale is from <a href="https://doi.org/10.1016/j.joca.2010.05.025">Glasson and others, 2010</a>. The grade wording here is shortened from the table reprinted in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9393909/">Physiological Reports, 2022</a>. The picture reader is <a href="https://huggingface.co/timm/resnet18.a1_in1k">ResNet-18 from timm</a> (<a href="LICENSE-resnet18.txt">Apache 2.0</a>), trained on everyday photos and not on tissue. No lab pictures or lab grades are in this page.</p>
+</section>
+</main>
+<footer><span>Cognate Lite is a small part of <a href="../index.html">Cognate</a>, a desktop app in development.</span><a href="../contact.html">Contact</a></footer>
+<input type="file" id="files" accept="image/png,image/jpeg,image/webp" multiple hidden>
+<input type="file" id="learnFile" accept="application/json,.json" hidden>
+<script type="module" src="app.js"></script>
+</body>
+</html>
