@@ -389,3 +389,4 @@ addEventListener('beforeunload', e => { if (!saved && items.some(i => !i.drawn &
 for (const t of ['dragover', 'dragleave', 'drop']) addEventListener(t, e => { if (t !== 'dragleave' && !e.dataTransfer?.types.includes('Files')) return; e.preventDefault(); document.body.classList.toggle('drop', t === 'dragover'); if (t === 'drop') open(e.dataTransfer.files); });
 new ResizeObserver(() => { if (!$('bench').hidden) paint(); }).observe($('view'));
 $('strip').append(...[[0, 1], [2, 6], [5, 4]].map(a => draw(...a)));
+$('open').disabled = $('try').disabled = false;   // off until everything here has loaded, so an early press is not lost
