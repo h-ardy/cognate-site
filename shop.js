@@ -108,24 +108,48 @@
     dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
     const line = (p, k, ai) => el('p', { className: 'sumline' }, el('span', {}, `${NAMES[p]}, ${computers(k)}, ${ai ? 'with' : 'without'} AI`), el('b', {}, money(total(p, k, ai)) + ' a year'));
 
+    // the form service passes these on by email. The preview copy puts its own send in place, so nothing leaves it.
+    const send = cfg.waitlist || (async (d) => {
+      let r;
+      try { r = await fetch('https://formspree.io/f/mkjrbyro', { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(d) }); }
+      catch (e) { throw new Error('Couldn’t reach the form service. Check your connection and try again.'); }
+      if (!r.ok) throw new Error('That didn’t go through. Try again in a minute.');
+    });
+    const checkEmail = (i) => {
+      const email = i.value.trim();
+      if (!/^\S+@\S+\.\S+$/.test(email)) { i.setAttribute('aria-invalid', 'true'); i.focus(); throw new Error('That doesn’t look like an email address.'); }
+      return email;
+    };
+
     const waitlist = (p, k, ai) => {
       const [l1, i1] = field('w-email', 'Work email', { type: 'email', autocomplete: 'email', placeholder: 'you@university.edu' });
       const [l2, i2] = field('w-lab', 'Lab or institution', { autocomplete: 'organization' });
       box.replaceChildren(el('h2', {}, 'Join the waitlist'), line(p, k, ai), el('p', { className: 'muted' }, 'Nothing to pay now. We’ll email you when Cognate can be downloaded and plans go on sale.'),
         form([l1, i1, l2, i2], 'Join the waitlist', async () => {
-          const email = i1.value.trim();
-          if (!/^\S+@\S+\.\S+$/.test(email)) { i1.setAttribute('aria-invalid', 'true'); i1.focus(); throw new Error('That doesn’t look like an email address.'); }
-          const send = cfg.waitlist || (async (d) => {
-            let r;
-            try { r = await fetch('https://formspree.io/f/mkjrbyro', { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(d) }); }
-            catch (e) { throw new Error('Couldn’t reach the form service. Check your connection and try again.'); }
-            if (!r.ok) throw new Error('That didn’t go through. Try again in a minute.');
-          });
+          const email = checkEmail(i1);
           await send({ form: 'Cognate waitlist', _subject: 'Cognate: waitlist, ' + NAMES[p], email, lab: i2.value.trim(), plan: NAMES[p], ai: ai ? 'yes' : 'no', computers: k });
           box.replaceChildren(el('h2', {}, 'You’re on the list.'), el('p', { className: 'muted' }, 'Nothing was charged. We’ll write to ', el('b', {}, email), ' when plans go on sale.'));
         }));
       i1.focus();
     };
+
+    // Founding lab partners pay half for Cognate on the Lab plan, for life; AI stays at full price (Hardy, 27 Dec 2026).
+    // A request only: the checkout has no half price.
+    const full = base('lab', plans.lab.seats), ai5 = plans.lab.seats * plans.ai_cents;
+    for (const [id, c] of [['p-full', full], ['p-half', full / 2], ['p-ai', ai5], ['p-fullai', full + ai5], ['p-halfai', full / 2 + ai5]]) $(id).textContent = money(c);
+    $('p-ask').addEventListener('click', () => {
+      const [l1, i1] = field('f-name', 'Your name', { autocomplete: 'name', maxLength: 120 });
+      const [l2, i2] = field('f-email', 'Work email', { type: 'email', autocomplete: 'email', placeholder: 'you@university.edu' });
+      const [l3, i3] = field('f-lab', 'Lab and institution', { autocomplete: 'organization', maxLength: 200 });
+      const [l4, i4] = field('f-what', 'What does your lab measure? (optional)', { required: false, maxLength: 500 });
+      box.replaceChildren(el('h2', {}, 'Become a founding lab partner'), el('p', { className: 'muted' }, 'Nothing to pay now, and asking doesn’t commit your lab to anything. We’ll write back by email.'),
+        form([l1, i1, l2, i2, l3, i3, l4, i4], 'Send request', async () => {
+          const email = checkEmail(i2);
+          await send({ form: 'Cognate founding lab partner', _subject: 'Cognate: founding lab partner request', name: i1.value.trim(), email, lab: i3.value.trim(), measures: i4.value.trim() });
+          box.replaceChildren(el('h2', {}, 'Request sent.'), el('p', { className: 'muted' }, 'Nothing was charged. We’ll write to ', el('b', {}, email), '.'));
+        }));
+      dlg.showModal(); i1.focus();
+    });
 
     const review = (p, k, ai, email) => {
       const [l, i] = field('b-holder', 'Name on the licence', { placeholder: 'Your lab, or you', maxLength: 120, autocomplete: 'organization' });

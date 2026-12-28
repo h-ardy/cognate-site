@@ -39,6 +39,20 @@
 .bd input:checked{background:var(--accent)}.bd input:checked::after{transform:translateX(18px)}
 .bd .off{display:block;border:0;min-height:0;padding:10px 0 0;font-size:14.5px}.bd .off:empty{display:none}
 @media (prefers-reduced-motion:reduce){.bd input,.bd input::after{transition:none}}
+.plan .half{align-self:flex-start;margin:-6px 0 24px;padding-top:6px;font-size:15.5px}
+/* founding lab partner */
+.partner{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px 56px;align-items:center;margin-top:16px;padding:36px 32px;background:var(--accent-soft);box-shadow:inset 0 0 0 1px #C6E2CC;scroll-margin-top:90px}
+.partner h2{font:600 clamp(26px,2.6vw,34px)/1.15 var(--sans);letter-spacing:-.02em}
+.partner .big{margin:12px 0 14px;font-size:19px;line-height:1.4;color:var(--ink)}
+.partner s{color:var(--ink-3);text-decoration-thickness:1.5px}
+.partner .price{color:var(--ink);font:500 clamp(38px,4.2vw,54px)/1.05 var(--serif);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.partner .price s{font-size:.55em;letter-spacing:-.02em}
+.partner .price small{font:500 16px var(--sans);letter-spacing:0;color:var(--ink-3)}
+.partner .sum{margin-top:8px}
+.partner .wo{display:flex;justify-content:space-between;gap:4px 16px;flex-wrap:wrap;margin:16px 0 20px;padding-top:14px;border-top:1px solid #C6E2CC;font-variant-numeric:tabular-nums}
+.partner .wo b{color:var(--ink)}
+.partner .btn{width:100%;height:48px}
+@media (max-width:760px){.partner{grid-template-columns:minmax(0,1fr);padding:28px 22px}}
 .fine{margin-top:20px;font-size:14.5px;color:var(--ink-3)}
 @media (max-width:960px){.plans{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.plan.lab{order:-1;grid-column:1/-1}}
 @media (max-width:640px){.plans{grid-template-columns:minmax(0,1fr)}.plan{padding:26px 22px}.plan.lab{order:0}}
