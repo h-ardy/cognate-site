@@ -26,7 +26,7 @@ const clamp = (v, top) => Math.min(top, Math.max(0, Math.round(v)));
 // graded: [{ numbers, rank }]. top: the highest rank on the scale. Returns null until there is enough to learn from.
 export function learn(graded, top) {
   const n = graded.length;
-  if (n < FIRST || new Set(graded.map(g => g.rank)).size < KINDS) return null;
+  if (n < FIRST || new Set(graded.map(g => g.rank)).size < Math.min(KINDS, top + 1)) return null;
   const D = graded[0].numbers.length, mu = new Float64Array(D), sd = new Float64Array(D);
   for (const g of graded) for (let j = 0; j < D; j++) mu[j] += g.numbers[j] / n;
   for (const g of graded) for (let j = 0; j < D; j++) sd[j] += (g.numbers[j] - mu[j]) ** 2 / n;

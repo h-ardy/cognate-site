@@ -18,23 +18,30 @@
   <a class="brand" href="../index.html"><svg viewBox="-6.3 -6.3 12.6 12.6" aria-hidden="true"><path d="M3.33 -2.75A3.7 3.7 0 1 0 3.33 2.75 M-2.85 0L-4.55 0" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg>Cognate Lite</a>
   <nav aria-label="Pages"><a href="../omaha.html">Omaha</a><a href="../pipelines.html">Pipelines</a><a href="../workflows.html">Workflows</a><a href="./" aria-current="page">Lite</a><a href="../docs.html">Docs</a><a href="../pricing.html">Pricing</a></nav>
   <div class="tools" id="tools" hidden>
+    <button class="btn ghost" id="addFolder">Add folder</button>
     <button class="btn ghost" id="add">Add pictures</button>
-    <button class="btn" id="export">Export table</button>
+    <button class="btn" id="export">Export</button>
   </div>
 </header>
 <main>
 <section id="start">
   <h1>Grade sections with an AI that learns how you grade</h1>
   <p class="lede">Open your pictures and grade the first ten. It then suggests a grade for the rest, and you decide.</p>
-  <div class="acts"><button class="btn lg" id="open" disabled>Open pictures</button><button class="btn lg ghost" id="try" disabled>Try drawn sections</button></div>
+  <div class="scales" id="scales" role="group" aria-label="Scoring scale"></div>
+  <p class="jump" id="scaleActs"><button class="link" data-do="edit">Edit scale</button><button class="link" data-do="file">Save scale as a file</button><button class="link" data-do="load">Open a scale file</button></p>
+  <label class="row" id="blindRow"><input type="checkbox" id="blind" checked> Blind grading, with names hidden and order shuffled</label>
+  <div class="acts"><button class="btn lg" id="openFolder" disabled>Open folder</button><button class="btn lg ghost" id="open" disabled>Open pictures</button><button class="btn lg ghost" id="try" disabled>Try drawn sections</button></div>
+  <p class="warn" id="startMsg" role="alert" hidden></p><button class="link" id="startBad" hidden>See which files</button>
+  <ul class="sets" id="sets" aria-label="Saved progress" hidden></ul>
   <p class="jump"><a href="#how">How it works</a><a href="#tested">How well it does</a></p>
-  <p class="warn" id="startMsg" role="alert" hidden></p>
   <div class="strip" id="strip" aria-hidden="true"></div>
 </section>
 <section id="bench" hidden>
   <aside class="list">
     <div class="listhead"><b id="count"></b><button class="link" id="names" aria-pressed="false">Show names</button></div>
+    <div class="listhead sub"><span id="opening" role="status" hidden></span><button class="link" id="bad" hidden></button></div>
     <ol id="items"></ol>
+    <p id="kept" hidden></p>
   </aside>
   <div class="stage">
     <div class="bar"><h2 id="title"></h2><span class="tag" id="drawnTag" hidden>Drawing, not tissue</span><span class="grow"></span>
@@ -43,25 +50,31 @@
       <button class="link" id="undo" disabled>Undo</button><button class="link" id="erase" hidden>Delete</button><span class="grow"></span>
       <button class="link" id="near">Zoom to surface</button><button class="link" id="fit" disabled>Fit</button>
       <div class="seg"><button id="minus" aria-label="Zoom out"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10"/></svg></button><output id="zoomed">100%</output><button id="plus" aria-label="Zoom in"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg></button></div></div>
-    <div class="view" id="view"><canvas id="pic" tabindex="0" aria-label="Section picture"></canvas><input id="typing" maxlength="120" aria-label="Text on the picture" autocomplete="off" hidden></div>
-    <div class="nav2"><button class="btn ghost" id="prev">Previous</button><button class="btn ghost" id="next">Next</button></div>
+    <div class="view" id="view"><canvas id="pic" tabindex="0" aria-label="Section picture"></canvas><input id="typing" maxlength="120" aria-label="Text on the picture" autocomplete="off" hidden><p id="lost" hidden>This picture was not found in the folder</p></div>
+    <div class="nav2"><button class="btn ghost" id="prev" aria-label="Go back one" title="Go back one"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4 6.5 10l6 6"/></svg></button><button class="btn ghost" id="next" aria-label="Go forward one" title="Go forward one"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m7.5 4 6 6-6 6"/></svg></button></div>
   </div>
   <aside class="grade">
     <div class="sug" id="sug" aria-live="polite"></div>
-    <div class="h3"><h3>Surface</h3><span class="tag" id="from" hidden></span></div>
+    <div class="h3" id="regionHead"><h3 id="regionName">Surface</h3><span class="tag" id="from" hidden></span></div>
     <div class="pick" id="region" role="group" aria-label="Surface"><button data-v="medial">Medial</button><button data-v="lateral">Lateral</button><button data-v="tibia">Tibia</button><button data-v="femur">Femur</button></div>
+    <div class="pick" id="areas" role="group" aria-label="Region" hidden></div>
+    <div class="parts" id="parts" role="group" aria-label="Score" hidden></div>
     <h3>Your grade</h3>
     <div class="grades" id="grades" role="group" aria-label="Your grade"></div>
-    <p class="word" id="word"></p>
+    <button class="btn onward off" id="onward" disabled>Next</button>
+    <div class="note" id="why" hidden><label for="reason">Reason</label><textarea id="reason" maxlength="300" rows="3"></textarea><div class="word" id="word" role="group" aria-label="Reasons to pick"></div></div>
     <label class="note">Note<input id="note" maxlength="300" autocomplete="off"></label>
-    <h3>On your grades so far</h3>
+    <div class="like" id="like"></div>
+    <h3 id="checkHead">On your grades so far</h3>
     <div id="check"></div>
     <details><summary>Settings</summary>
       <label class="row"><input type="checkbox" id="first"> Grade before seeing the suggestion</label>
-      <label class="col">Scale<select id="scale"><option value="oarsi">OARSI mouse, 0 to 6</option><option value="own">My own grades</option></select></label>
-      <label class="col" id="ownRow" hidden>Grades, lowest first<input id="own" value="0, 1, 2, 3" autocomplete="off"></label>
+      <label class="row"><input type="checkbox" id="blind2"> Blind grading</label>
+      <label class="col">Scale<select id="scale"></select></label>
+      <div class="acts" id="scaleActs2"><button class="btn ghost" data-do="edit">Edit scale</button><button class="btn ghost" data-do="file">Save scale as a file</button><button class="btn ghost" data-do="load">Open a scale file</button></div>
       <p class="warn" id="scaleMsg" role="alert" hidden></p>
       <div class="acts"><button class="btn ghost" id="saveLearn">Save what it learned</button><button class="btn ghost" id="loadLearn">Load</button></div>
+      <div class="acts" id="setActs"><button class="btn ghost" id="closeSet">Close this set</button><button class="btn ghost" id="clearSet">Clear progress</button></div>
     </details>
   </aside>
 </section>
@@ -73,12 +86,19 @@
     <div><h3>Accept or correct</h3><p>Every surface shows a suggestion and the graded surfaces that look most like it. Your grade is the final one. The table keeps both.</p></div>
   </div>
   <p>Medial or lateral comes from the file name when it says so. If not, name the side on at least three joints of each kind. It learns what each side looks like in your pictures, and names the rest once it gets four in five right on the ones you named.</p>
-  <p>Zoom with a pinch, the mouse wheel or the buttons. Arrows, lines, outlines and text go on top of the picture and never change what the AI reads. They are listed in the table, and Save picture keeps a copy with the marks drawn in.</p>
+  <p>Scroll over the picture to zoom in and out, and drag to move it. A pinch and the buttons work too. Arrows, lines, outlines and text go on top of the picture and never change what the AI reads. They are listed in the table, and Save picture keeps a copy with the marks drawn in.</p>
+  <p>A suggested grade can come with a reason, measured in that picture by fixed rules: how much of the depth and length is stained at less than half the strength of that surface's own strongest stain, and how much of the length is worn to under a quarter of its thickness. If the numbers do not support the suggested grade, it says so. It does not measure clefts, fibrillation, the tidemark or hypertrophic cells, so those have no reason until you write or pick one. Your reason is saved in the table beside the suggested one.</p>
+  <p>The Griffin Lab sheet asks for five scores on each surface: OARSI on its own, and four that add up to the Summed Mankin.</p>
+  <p>You can make your own scale and use it on other tissue. Give each grade a value and a label, then score the whole picture, regions you name, or the knee surfaces. A scale stays in this browser, and you can save it as a file to share. If your grades have no order, such as types of cell, suggestions stay off.</p>
   <p>Suggestions stay hidden until they beat guessing your middle grade every time. The page checks this on your own grades by hiding one at a time.</p>
-  <p>Your pictures stay in this tab. There is no upload and no account. Closing the tab clears everything, marks too, so export first. Save what it learned keeps the grades and a set of numbers for each surface, with no pictures or file names, so you can load it next time.</p>
+  <p>Open a folder and it takes in every picture inside, subfolders too. Pictures are opened as they are needed. Files that will not open are listed, and they get a line in the export. With blind grading on, file and folder names stay hidden until every grade is in.</p>
+  <p>Nothing is uploaded and there is no account. This browser keeps your progress as you work: grades, reasons, notes, boxes, marks, file names and the numbers it read, but not the pictures. Open the same folder again and it picks up where you left off. A picture that changed in the meantime is added again, ungraded, and the old grade is kept beside it. Clear progress removes it all, which is worth doing on a shared computer. A browser can also clear it by itself, for example after about a week without a visit in Safari, so export anything you need to keep.</p>
+  <p>Export makes one download: the table as Excel or CSV, and copies of the pictures with your boxes, grades and marks if you want them. If you are not finished, the file name and every row say so. Save what it learned keeps the grades and a set of numbers for each surface, with no pictures or file names, so you can load it next time.</p>
 </section>
 <section id="tested" class="text">
   <h2>How well it does</h2>
+  <p id="untested" hidden></p>
+  <div id="totals">
   <p>We tested the method on 192 cartilage surfaces from 49 mice, stained with Safranin O and graded 0 to 6 on the OARSI mouse scale by one scorer in one lab. It learned from some mice and was checked only on mice it had not seen, using the boxes the page draws by itself. These are averages over 25 to 40 random orders.</p>
   <div class="scroll"><table>
     <thead><tr><th>Grades given first</th><th>Agreement (weighted kappa)</th><th>Same grade or one step off</th><th>One step off by always guessing the middle</th></tr></thead>
@@ -88,19 +108,43 @@
   <h3>Naming the surfaces</h3>
   <p>The tibia and femur were found with fixed rules, no trained model. The rules were set on 52 pictures and then tried on 46 others from the same lab. There it boxed 80 of 92 surfaces along at least 60% of the length our desktop app boxes, and all 80 were named correctly as tibia or femur. We then changed the rules after looking at the misses, so there is no separate test of the version here. It needs red Safranin O stain and the femur at the top, and it can miss pale or badly worn cartilage.</p>
   <p>Medial or lateral was right for 93% of pictures after naming 3 of each side, 96% after 5 and 97% after 10. Those are 98 pictures from the same 49 mice, all mounted the same way round. Expect less if yours are mounted in different ways.</p>
+  </div>
+  <h3>The measured reasons</h3>
+  <p>On 250 made-up sections with known answers, stain loss was within 5 points for depth and 2 points for length. On 40 of our drawn sections, the worn length was in the right range on 39. It read 61% on the other, which was drawn worn over more than 75%. Real tissue is harder. On the 192 mouse surfaces above, stain loss followed the scorer's own stain scores only loosely (rank correlation 0.25), and some was found on all 13 surfaces the scorer gave a normal stain score. Depth runs to the bone edge, because the page cannot find the tidemark. Read a reason as a pointer, and check it on the picture.</p>
   <h3>Limits</h3>
   <ul>
     <li>Not tested on other stains, species, joints, scales or microscopes.</li>
     <li>The agreement shown while you grade can look better than it is if several of your surfaces come from the same animal.</li>
     <li>For research only. Not for diagnosis or patient care.</li>
-    <li>Opens JPG, PNG and WebP. Save TIFF or slide files as PNG first.</li>
+    <li>Opens JPG, PNG and WebP, and other pictures your browser can read. Slide scanner files, and TIFF in most browsers, have to be saved as PNG first.</li>
   </ul>
   <h3>Sources</h3>
-  <p>The OARSI mouse scale is from <a href="https://doi.org/10.1016/j.joca.2010.05.025">Glasson and others, 2010</a>. The grade wording here is shortened from the table reprinted in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9393909/">Physiological Reports, 2022</a>. The picture reader is <a href="https://huggingface.co/timm/resnet18.a1_in1k">ResNet-18 from timm</a> (<a href="LICENSE-resnet18.txt">Apache 2.0</a>), trained on everyday photos and not on tissue. No lab pictures or lab grades are in this page.</p>
+  <p>The OARSI mouse scale is from <a href="https://doi.org/10.1016/j.joca.2010.05.025">Glasson and others, 2010</a>. The wording on the OARSI scale here is shortened from the table reprinted in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9393909/">Physiological Reports, 2022</a>. The Griffin Lab sheet is that lab's mouse knee scoring sheet, updated 14 September 2014. We found no published version of its Mankin score ranges. The picture reader is <a href="https://huggingface.co/timm/resnet18.a1_in1k">ResNet-18 from timm</a> (<a href="LICENSE-resnet18.txt">Apache 2.0</a>), trained on everyday photos and not on tissue. No lab pictures or lab grades are in this page.</p>
 </section>
 </main>
 <footer><span>Cognate Lite is a small part of <a href="../index.html">Cognate</a>, a desktop app in development.</span><a href="../contact.html">Contact</a></footer>
-<input type="file" id="files" accept="image/png,image/jpeg,image/webp" multiple hidden>
+<dialog id="maker" aria-labelledby="makerTitle"><form id="makerForm">
+  <h2 id="makerTitle">Make your own scale</h2>
+  <label class="col">Name<input id="mName" maxlength="60" autocomplete="off"></label>
+  <fieldset><legend>Grades, lowest first</legend><div id="mGrades"></div><button type="button" class="link" id="mAdd">Add a grade</button></fieldset>
+  <label class="row"><input type="checkbox" id="mOrder"> The grades go in order</label>
+  <fieldset class="places"><legend>What you score</legend><label><input type="radio" name="where" value="whole"> Whole picture</label><label><input type="radio" name="where" value="regions"> Regions I name</label><label><input type="radio" name="where" value="knee"> Knee tibia and femur</label></fieldset>
+  <label class="col" id="mRegionsRow">Regions, with commas between<input id="mRegions" maxlength="500" autocomplete="off"></label>
+  <p class="warn" id="mMsg" role="alert" hidden></p>
+  <div class="acts"><button type="button" class="btn" id="mSave">Save and use</button><button type="button" class="btn ghost" id="mCancel">Cancel</button><span class="grow"></span><button type="button" class="link" id="mDelete">Delete scale</button></div>
+</form></dialog>
+<dialog id="ask" aria-labelledby="askTitle"><h2 id="askTitle"></h2><p id="askText"></p><div class="acts"><button class="btn" id="askYes">Clear and change</button><button class="btn ghost" id="askSave">Export</button><button class="btn ghost" id="askNo">Cancel</button></div></dialog>
+<dialog id="exporter" aria-labelledby="xTitle"><form id="xForm"><h2 id="xTitle">Export</h2>
+  <fieldset class="places"><legend>Table</legend><label><input type="radio" name="type" value="xlsx" checked> Excel</label><label><input type="radio" name="type" value="csv"> CSV</label></fieldset>
+  <label class="row"><input type="checkbox" id="xPics"> Add marked copies of the pictures</label>
+  <p class="warn" id="xNames" hidden>You are not finished, and this file shows the picture names.</p>
+  <p class="warn" id="xMsg" role="alert" hidden></p>
+  <div class="acts"><button type="button" class="btn" id="xGo">Export</button><button type="button" class="btn ghost" id="xNo">Cancel</button></div></form></dialog>
+<dialog id="wipe" aria-labelledby="wipeTitle"><h2 id="wipeTitle"></h2><p id="wipeText"></p><div class="acts"><button class="btn" id="wipeYes">Clear for good</button><button class="btn ghost" id="wipeSave">Export</button><button class="btn ghost" id="wipeNo">Cancel</button></div></dialog>
+<dialog id="badBox" aria-labelledby="badTitle"><h2 id="badTitle"></h2><p id="badText"></p><ul id="badList"></ul><div class="acts"><button class="btn" id="badNo">Close</button></div></dialog>
+<input type="file" id="scaleFile" accept="application/json,.json" hidden>
+<input type="file" id="files" accept="image/*" multiple hidden>
+<input type="file" id="folder" webkitdirectory multiple hidden>
 <input type="file" id="learnFile" accept="application/json,.json" hidden>
 <script type="module" src="app.js"></script>
 </body>
