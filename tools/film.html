@@ -367,7 +367,13 @@ function drawn(Tr, f) {
     ctx.translate(mx, my); ctx.scale(56 / 32, 56 / 32); ctx.lineWidth = 4.9; ctx.stroke(new Path2D('M21.82 11.19A6.475 6.475 0 1 0 21.82 20.81 M11.01 16L8.04 16'));
     ctx.restore();
     text('Cognate', W / 2 - total / 2 + 74, H / 2 - 12, 58, a6, { weight: 600, spacing: -1.5 });
-    text('INTRODUCING VISUALIZER 0', W / 2, H / 2 + 64, 16, a6, { ...MONO, align: 'center', spacing: 4, weight: 500, color: '242,240,233' });
+    // the 0 is Host Grotesk with a diagonal drawn through it, as on the site (.z0 in site.css)
+    ctx.save(); ctx.font = '500 16px "IBM Plex Mono"'; ctx.letterSpacing = '4px'; const words = 'INTRODUCING VISUALIZER ', ww = ctx.measureText(words).width; ctx.restore();
+    const x0 = W / 2 - (ww + 11) / 2, y0 = H / 2 + 64;
+    text(words, x0, y0, 16, a6, { ...MONO, spacing: 4, weight: 500, color: '242,240,233' });
+    ctx.save(); ctx.globalAlpha = a6; ctx.fillStyle = ctx.strokeStyle = 'rgb(242,240,233)'; ctx.font = '500 16px "IBM Plex Mono"'; ctx.textBaseline = 'middle';
+    const base = y0 + (1 - a6) * 10 - ctx.measureText('V').alphabeticBaseline; ctx.textBaseline = 'alphabetic'; ctx.font = '500 16px "Host Grotesk"'; ctx.fillText('0', x0 + ww, base);
+    ctx.translate(x0 + ww + 5.2, base - 5.6); ctx.rotate(33 * Math.PI / 180); ctx.lineWidth = 1.3; ctx.beginPath(); ctx.moveTo(0, -4.8); ctx.lineTo(0, 4.8); ctx.stroke(); ctx.restore();
   }
   finish(f);
 }

@@ -331,3 +331,7 @@ footer,main:has(>section.endcta:last-child)+footer{margin-top:max(var(--endgap),
 @media (max-width:430px){.ff i{display:none}}
 @media (max-width:350px){.top .wrap{gap:14px}.top .menu{padding:8px 0}}
 .chips.later li{background:var(--bg);color:var(--ink-3)}
+
+/* the slashed 0 in "Visualizer 0" (Host Grotesk has no slashed zero of its own) */
+.z0{position:relative;font-family:"Host Grotesk",system-ui,sans-serif;letter-spacing:0;white-space:nowrap}
+.z0::after{content:"";position:absolute;left:50%;top:50%;width:max(1.1px,.078em);height:.6em;background:currentColor;transform:translate(-50%,-50%) rotate(33deg);pointer-events:none}
