@@ -1,10 +1,10 @@
 # Cognate website
 
-The public website for Cognate, a desktop app for research labs: scan data in, checked results out. The current release is called Omaha; later releases are named after cities.
+The public website for Cognate, a desktop app for research labs: scan data in, checked results out. The first release is called Visualizer 0.
 
-Pages: Home (`index.html`), Omaha, Pipelines, Docs, Compare, Pricing, Rules, Roadmap and Contact. Plain HTML, CSS and JavaScript with no build step, served by GitHub Pages from the root of `main`. Styles are in `site.css`, the page script in `cognate.js`.
+Pages: Home (`index.html`), Visualizer 0, Workflows, Lite, Vision and Pricing in the menu; Docs, Compare, Rules, Roadmap and Contact from the footer. Plain HTML, CSS and JavaScript with no build step, served by GitHub Pages from the root of `main`. Styles are in `site.css`, the page script in `cognate.js`.
 
-`media/omaha.mp4` is the intro film (52 s). The first 13.8 seconds are 17 fast shots of real footage; everything after that is drawn by code (`tools/film.html`, and `tools/workflow.js` for the custom workflows part) from a made-up scan and made-up tissue sections. The closing lines play over the blue cell clip.
+`media/intro.mp4` is the intro film (52 s). The first 13.8 seconds are 17 fast shots of real footage; everything after that is drawn by code (`tools/film.html`, and `tools/workflow.js` for the custom workflows part) from a made-up scan and made-up tissue sections. The closing lines play over the blue cell clip.
 
 ### Pricing, sign-in and payment
 
@@ -15,7 +15,7 @@ cd cognate/backend
 COGNATE_BILLING=test python -m cognate_accounts --data ./data serve --site ../../cognate-site
 ```
 
-and set `open: true` in `shop-config.js`. The sign-in code lands in `data/outbox/`. `demo.html` only forwards old links to Pricing; the demo itself is in the git history.
+and set `open: true` in `shop-config.js`. The sign-in code lands in `data/outbox/`. `demo.html`, `omaha.html` and `pipelines.html` only forward old links (to Pricing, Visualizer 0 and Workflows); the old pages are in the git history.
 
 ### Footage credits
 

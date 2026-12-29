@@ -330,3 +330,4 @@ footer,main:has(>section.endcta:last-child)+footer{margin-top:max(var(--endgap),
 @media (max-width:480px){.top .brand{flex:none}.top .wrap{gap:20px}.ff{height:38px;font-size:14px;gap:7px;padding:0 13px 0 5px}.ff::after{background-size:19px 19px}.ff img{width:28px;height:28px}}
 @media (max-width:430px){.ff i{display:none}}
 @media (max-width:350px){.top .wrap{gap:14px}.top .menu{padding:8px 0}}
+.chips.later li{background:var(--bg);color:var(--ink-3)}

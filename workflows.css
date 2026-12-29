@@ -19,3 +19,8 @@
 @media (max-width:900px){#custom .split,#advanced .split{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:520px){.wf-steps{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.wf-in{stroke-dashoffset:0;transition:none}.wf-bar{transform:none;transition:none}.wf-msg{opacity:1;transition:none}}
+/* the combined page: jump links, small headings between the lists */
+.wf-jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.wf-sub{margin:clamp(40px,5vw,64px) 0 18px;font-size:22px}
+.wf-build{margin-top:clamp(48px,6vw,88px)}
+#built-in,#custom,#advanced{scroll-margin-top:0}

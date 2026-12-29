@@ -7,7 +7,7 @@
 <meta name="description" content="CTAn is the established tool for SkyScan micro-CT bone analysis. Cognate, still in development, is designed to keep the measurements in tested code while removing the task lists, copying and hand-written methods that surround them.">
 <meta property="og:title" content="Cognate vs CTAn: Cognate">
 <meta property="og:description" content="Cognate compared with CTAn: what each is for, cost and license, and the role of AI, with sources.">
-<meta property="og:image" content="https://h-ardy.github.io/cognate-site/media/omaha-poster.jpg">
+<meta property="og:image" content="https://h-ardy.github.io/cognate-site/media/intro-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -22,7 +22,7 @@
   <div class="wrap">
     <a class="brand" href="index.html"><svg viewBox="-6.3 -6.3 12.6 12.6" aria-hidden="true"><path class="mark" d="M3.33 -2.75A3.7 3.7 0 1 0 3.33 2.75 M-2.85 0L-4.55 0" fill="none" stroke="#0B0B0A" stroke-width="2.8" stroke-linecap="round"/></svg>Cognate</a>
     <a class="ff" href="https://fellows.hackclub.com/" aria-label="Backed by Fellows Fund"><img src="media/fellows-fund.png" width="30" height="30" alt=""><span><i>Backed by </i>Fellows Fund</span></a>
-    <nav class="nav" id="nav" aria-label="Pages"><a href="omaha.html">Omaha</a><a href="pipelines.html">Pipelines</a><a href="workflows.html">Workflows</a><a href="lite/">Lite</a><a href="docs.html">Docs</a><a href="pricing.html">Pricing</a></nav>
+    <nav class="nav" id="nav" aria-label="Pages"><a href="visualizer-0.html">Visualizer 0</a><a href="workflows.html">Workflows</a><a href="lite/">Lite</a><a href="vision.html">Vision</a><a href="pricing.html">Pricing</a></nav>
     <button class="menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <a class="btn" href="contact.html">Get updates</a>
   </div>
@@ -50,7 +50,7 @@
 <p>In the SkyScan software version used in the Verdelis study, BV/TV was listed as "directly measured / marching cubes method."<sup><a href="#s10">10</a></sup> This detail matters for any tool that wants to match CTAn, because a surface-based 3D volume and a simple 2D voxel count do not give identical numbers.</p>
 
 <h2 id="cognate">What Cognate is</h2>
-<p>Cognate is a desktop app for Mac and Windows that is being built to turn raw instrument data into checked measurements, figures and a methods paragraph. It is made by Hardy Wang, who works in a university osteoarthritis lab. The current development version is called Omaha. It is not released, and price and license are not set.</p>
+<p>Cognate is a desktop app for Mac and Windows that is being built to turn raw instrument data into checked measurements, figures and a methods paragraph. It is made by Hardy Wang, who works in a university osteoarthritis lab. The current development version is called Visualizer 0. It is not released, and price and license are not set.</p>
 <p>Cognate is AI-native by design, but in a narrow and deliberate way. The plan is that a person types what they want, for example "trabecular BV/TV in the distal femur, same settings as last batch", and an AI model reads that request and chooses the pipeline and settings. The AI never produces a number. Every measurement comes from tested code, and a named person must approve the settings on their own images before any result counts.</p>
 <h3>Built today</h3>
 <p>The development build has been tested on synthetic test scans, and its measuring code on 35 real scans. It includes a desktop window with a local Python engine that listens only on the computer itself; a folder picker, with the engine refusing any path outside the chosen folder; a micro-CT bone volume and BV/TV pipeline; a set-up screen for adjusting settings; an approval step; a save step that recomputes the input file hashes and refuses to save if anything changed; a results folder containing a run record and a methods paragraph written from a fixed template; and a 3D view of the segmented bone, which is for looking only and produces no numbers.</p>
@@ -207,7 +207,7 @@
       <p>Letting scientists be scientists.</p>
     </div>
     <nav class="foot-cols" aria-label="Footer">
-      <div><p class="fh">Product</p><a href="omaha.html">Omaha</a><a href="pipelines.html">Pipelines</a><a href="workflows.html">Workflows</a><a href="lite/">Lite</a><a href="pricing.html">Pricing</a><a href="roadmap.html">Roadmap</a></div>
+      <div><p class="fh">Product</p><a href="visualizer-0.html">Visualizer 0</a><a href="workflows.html">Workflows</a><a href="lite/">Lite</a><a href="vision.html">Vision</a><a href="pricing.html">Pricing</a><a href="roadmap.html">Roadmap</a></div>
       <div><p class="fh">Learn</p><a href="docs.html">Docs</a><a href="rules.html">Rules</a><a href="model.html">Our results</a><a href="compare.html">All tools compared</a></div>
       <div><p class="fh">Compare</p><a href="vs-ctan.html">Cognate vs CTAn</a><a href="vs-bonej.html">Cognate vs BoneJ</a><a href="vs-fiji.html">Cognate vs Fiji / ImageJ</a><a href="vs-dragonfly.html">Cognate vs Dragonfly</a><a href="vs-imaris.html">Cognate vs Imaris</a><a href="vs-amira.html">Cognate vs Amira</a><a href="vs-qupath.html">Cognate vs QuPath</a></div>
       <div><p class="fh">Contact</p><a href="contact.html">Get updates</a><a href="contact.html#lab">Tell us about your lab</a><a href="https://h-ardy.github.io/nod/">Nod, also by Hardy</a><a class="foot-house" href="https://h-ardy.github.io/nod/teams.html#dibu" aria-label="Dibu's house, from Nod"><svg class="house-svg" viewBox="8 18 304 199" aria-hidden="true"><path d="M20 108 L130 22 L240 108 L226 120 L214 110.8 V214 H46 V110.8 L34 120Z" fill="#11120F"/><path d="M236 214 C236 198 246 192 266 192 C286 192 296 198 296 214Z M256 186 C252 180 258 176 262 180 L272 180 C276 176 282 180 278 186 C282 192 276 196 272 192 L262 192 C258 196 252 192 256 186Z" fill="#11120F"/>
