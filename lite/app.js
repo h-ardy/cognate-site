@@ -4,13 +4,13 @@ import { find, SIDE } from './knee.js';
 import { drawMark, hitMark, describe } from './marks.js';
 import { draw, joint, SET } from './drawn.js';
 import { measure, WIDE } from './measure.js';
-import { reason } from './reasons.js';
+import { reason, firstGuess } from './reasons.js';
 import * as folder from './files.js';
 import * as shelf from './keep.js';
 import { Zip, xlsx } from './pack.js';
-import { OARSI, GRIFFIN, READY, partsOf, PLACES, KIND, list, clean, plain, layout, fits, mine, taken, store, drop, fresh, adopt } from './scales.js';
+import { OARSI, OLD, READY, partsOf, PLACES, KIND, list, clean, plain, layout, fits, mine, taken, store, drop, fresh, adopt } from './scales.js';
 
-const VERSION = '0.5.0', $ = id => document.getElementById(id);
+const VERSION = '0.6.0', $ = id => document.getElementById(id);
 let cur = OARSI, part = partsOf(cur)[0], scale = list(part), models = {}, before = null, items = [], extra = [], extraSides = [], at = 0, model = null, sides = null, made = 0, blind = true, namesShown = false, saved = true;
 const now = () => items[at], el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
@@ -131,7 +131,11 @@ function relearn() {
     if (!same) { const m = cur.ordered ? learn(graded, values.length - 1) : null; models[p.key] = { from: graded, m }; if (m) m.from = graded; }
     const m = models[p.key].m;
     for (const i of items) if (got(i, p) == null) {
-      const o = i.s[p.key] ||= {}; if (!m || !m.useful || !i.numbers) { o.sug = null; continue; } if (o.sug && o.sug.by === m && o.sug.on === i.numbers) continue;
+      const o = i.s[p.key] ||= {};
+      if (!m || !m.useful || !i.numbers) {         // OARSI alone starts with fixed rules (n is 0) until the scorer's own grades teach it something better
+        const g = cur === OARSI ? firstGuess(facts(i)) : null; if (g == null) o.sug = null; else if (!o.sug || o.sug.n || o.sug.on !== i.m) o.sug = { grade: g, n: 0, on: i.m, why: reason(p.key, g, i.m) }; continue;
+      }
+      if (o.sug && o.sug.by === m && o.sug.on === i.numbers) continue;
       const grade = values[m.suggest(i.numbers).rank]; o.sug = { grade, n: m.n, by: m, on: i.numbers, why: reason(p.key, grade, facts(i)) };
     }
   }
@@ -149,7 +153,7 @@ function give(g) {
 }
 function picks(i) {                                // reasons to choose from: what was measured, if it supports the grade, then the sheet's own words
   if (i.grade == null) return []; const w = reason(part.key, i.grade, facts(i)), g = part.grades[step(i.grade)];
-  return [w && w.supports && w.text, g.label, ...(part.also?.[i.grade] || [])].filter(Boolean);
+  return [w && w.supports && w.text, g.label].filter(Boolean);
 }
 function accept() { const i = now(), w = i.sug.why; give(i.sug.grade); if (w && w.supports && !i.reason) { i.reason = w.text; show(); } }
 function setPart(p) { if (document.activeElement === $('reason')) $('reason').blur(); part = p; scale = list(p); model = models[p.key]?.m || null; }
@@ -241,13 +245,13 @@ async function write() {
 }
 function record() {
   const P = partsOf(cur), n = new Map(pics.map((p, k) => [p, k]));
-  return { id: set1.id, v: 1, name: set1.name, loose: set1.loose, handles: set1.handles, when: Date.now(), scale: READY.includes(cur) ? cur.id : { id: cur.id, ...plain(cur) }, scaleName: cur.name, part: part.key, blind, first: $('first').checked, made, at, graded: items.filter(whole).length, total: items.length, extra, extraSides, bad,
+  return { id: set1.id, v: 1, name: set1.name, loose: set1.loose, handles: set1.handles, when: Date.now(), scale: cur === OARSI || cur === OLD ? cur.id : { id: cur.id, ...plain(cur) }, scaleName: cur.name, part: part.key, blind, first: $('first').checked, made, at, graded: items.filter(whole).length, total: items.length, extra, extraSides, bad,
     pics: pics.map(p => ({ path: p.path, print: p.print, w: p.w, h: p.h, code: p.code, side: p.side, from: p.from, marks: p.marks, found: p.found, lost: p.lost, joints: p.joints.map(({ box, side, from, numbers }) => ({ box, side, from, numbers })) })),
     items: items.map(i => ({ p: n.get(i.p), j: i.p.joints.indexOf(i.joint), region: i.region, kind: i.kind, kindFrom: i.kindFrom, box: i.box, note: i.note, touched: i.touched, error: i.error, numbers: i.numbers, m: i.m, s: Object.fromEntries(P.filter(p => i.s[p.key]?.grade != null).map(p => { const o = i.s[p.key]; return [p.key, { grade: o.grade, reason: o.reason, final: o.final && { ...o.final, sug: slim(o.final.sug) } }]; })) })) };
 }
 function restore(r, good, key) {                   // grades come back on the same pictures only: same place in the folder, same contents
   const files = new Map(good.map(f => [key(f), f])), paths = new Set(good.map(f => folder.rel(f.path)));
-  set(r.scale === 'oarsi' ? OARSI : r.scale === 'griffin' ? GRIFFIN : { id: r.scale.id, ...clean(r.scale) }); setPart(partsOf(cur).find(p => p.key === r.part) || partsOf(cur)[0]);
+  set(r.scale === 'oarsi' ? OARSI : r.scale === 'griffin' ? OLD : { id: r.scale.id, ...clean(r.scale) }); setPart(partsOf(cur).find(p => p.key === r.part) || partsOf(cur)[0]);
   set1 = { id: r.id, name: r.name, loose: r.loose, handles: [...(r.handles || [])], kept: true }; made = r.made; extra = r.extra; extraSides = r.extraSides; bad = r.bad.filter(b => b.print && files.has(key(b))).map(b => ({ ...b, path: files.get(key(b)).path })); other = 0; sight(r.blind); $('first').checked = r.first;
   pics = r.pics.map(q => { const f = files.get(key(q)), p = picture(f ? f.path : q.path, f?.file, { ...q, path: f ? f.path : q.path, placed: true, lost: f ? null : paths.has(folder.rel(q.path)) ? 'changed' : 'missing' }); p.joints = q.joints.map(j => ({ ...j, p })); pair(p); return p; });
   items = r.items.map(({ p, j, s, ...o }) => { const q = pics[p], i = item({ ...o, p: q, joint: q.joints[j], code: q.code, name: q.name, w: q.w, h: q.h }); Object.assign(i.s, s); return i; });
@@ -416,7 +420,7 @@ function marked(p, pic, boxes) {                   // a copy with the marks draw
   }
   p.marks.forEach(m => drawMark(g, m)); return c;
 }
-const again = i => { i.numbers = null; i.reading = 0; i.error = null; i.thumbed = false; i.big = null; i.m = undefined; withPic(i.p, b => { gauge(b, i); thumbs(i.p, b); }).catch(() => {}); };
+const again = i => { i.numbers = null; i.reading = 0; i.error = null; i.thumbed = false; i.big = null; i.m = undefined; withPic(i.p, b => { gauge(b, i); thumbs(i.p, b); soon(); }).catch(() => {}); };
 function box(b) {
   const i = now(), over = (p, q) => Math.max(0, Math.min(p.x + p.w, q.x + q.w) - Math.max(p.x, q.x)) * Math.max(0, Math.min(p.y + p.h, q.y + q.h) - Math.max(p.y, q.y));
   i.box = b; i.touched = true; stir();
@@ -457,26 +461,32 @@ function show() {
 }
 function suggestion(i) {
   const s = $('sug'), used = items.filter(x => x.grade != null && readable(x)), past = extra.filter(e => e.ranks[part.key] != null), graded = used.length + past.length, kinds = new Set([...used.map(x => step(x.grade)), ...past.map(x => x.ranks[part.key])]).size, need = Math.min(KINDS, scale.length);
-  const tag = () => part.key !== 'oarsi' && s.append(el('span', 'tag', cur.parts ? 'Not tested on this score' : 'Not tested on this scale')), because = q => q.why && s.append(el('p', q.why.supports === false ? 'why no' : 'why', `${q.why.text}. ${q.why.supports === false ? `This does not support ${q.grade}.` : q.why.note || ''}`.trim()));
+  const tag = () => { const q = i.grade != null ? i.final.sug : i.sug, t = !q.n ? 'Rough first guess' : part.key !== 'oarsi' ? cur.parts ? 'Not tested on this score' : 'Not tested on this scale' : ''; if (t) s.append(el('span', 'tag', t)); }, because = q => q.why && s.append(el('p', q.why.supports === false ? 'why no' : 'why', `${q.why.text}. ${q.why.supports === false ? `This does not support ${q.grade}.` : q.why.note || ''}`.trim()));
   s.className = 'sug'; s.replaceChildren(); $('like').replaceChildren();
   const say = (t, m) => { s.append(el('b', '', t)); if (m != null) { const d = el('div', 'meter'), f = el('i'); f.style.width = Math.round(100 * m) + '%'; d.append(f); s.append(d); } };
   if (noteText) say(noteText);
-  if (broken) return say(broken);
+  if (broken) { say(broken); if (!i.sug || i.sug.n || i.grade != null) return; }
   if (!cur.ordered) return say('Suggestions are off, because this scale has no order');
   if (i.grade != null) {
     const q = i.final && i.final.sug;
     if (!q) return say(i.final && i.final.given ? 'Graded by the drawing' : 'You graded this before there was a suggestion');
     s.className = 'sug on'; s.append(el('b', '', q.grade === i.grade ? 'You agreed with the suggestion' : `It suggested`)); s.append(el('div', 'big', q.grade)); because(q); tag(); return;
   }
+  if (i.sug && !i.sug.n) {
+    if (hide(i)) return say('Suggestion ready. It shows once you grade.');
+    s.className = 'sug on'; s.append(el('b', '', cur === OARSI ? 'AI OARSI score' : 'Suggested grade'), el('div', 'big', i.sug.grade)); because(i.sug); tag(); const b = el('button', 'btn', `Accept ${i.sug.grade}`); b.onclick = accept; s.append(b); return;
+  }
+  if (cur === OARSI && !i.error && i.kind && i.m === undefined) return say(`Reading this ${noun()}`);
   if (i.error) return say(cur.where === 'whole' ? 'This picture could not be read.' : `This ${noun()} could not be read. Try a different box.`);
   if (!readable(i)) return say(`Draw a box around ${i.region} to get a suggestion`);
+  if (cur === OARSI && i.m === null && graded < FIRST) return say(`Nothing to measure in this box, so there is no first guess`);
   if (graded < FIRST) return say(`Suggestions start after ${FIRST - graded} more ${FIRST - graded === 1 ? 'grade' : 'grades'}`, graded / FIRST);
   if (kinds < need) return say(`Suggestions start once you have used ${need} different grades`);
   if (loading != null && !i.numbers) return say(`Loading the picture reader, ${loading}%`, loading / 100);
   if (!i.numbers || !model || model.useful && !i.sug) { const n = items.filter(x => x.numbers).length, all = items.filter(readable).length; return say(`Reading ${noun()}s, ${n} of ${all}`, n / all); }
   if (!model.useful) return say('No suggestion yet. It does no better than guessing your middle grade. More grades may help.');
   if (hide(i)) return say('Suggestion ready. It shows once you grade.');
-  s.className = 'sug on'; s.append(el('b', '', 'Suggested grade'), el('div', 'big', i.sug.grade)); because(i.sug); tag();
+  s.className = 'sug on'; s.append(el('b', '', cur === OARSI ? 'AI OARSI score' : 'Suggested grade'), el('div', 'big', i.sug.grade)); because(i.sug); tag();
   const like = model.near(i.numbers).map(n => model.from[n]).filter(g => g.it).slice(0, 2);
   if (like.length) { const d = el('div', 'near'); for (const g of like) { const f = el('figure'); f.append(big(g.it), el('figcaption', '', `${both(g.it, true)}, you gave ${g.it.grade}`)); d.append(f); } if (cur.parts) $('like').append(el('h3', '', 'Looks most like'), d); else s.append(el('b', '', 'Looks most like'), d); }
   const b = el('button', 'btn', `Accept ${i.sug.grade}`); b.onclick = accept; s.append(b);
@@ -501,10 +511,10 @@ const cell = v => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s) && isNaN
 const TEXT = v => typeof v === 'string' && v !== '' && String(Number(v)) === v;
 function rows() {
   const P = partsOf(cur), many = P.length > 1, words = p => p.grades.map(g => g.label ? `${g.value} = ${g.label}` : g.value).join('; '), key = many ? P.map(p => `${p.name}: ${words(p)}`).join(' | ') : words(P[0]), on = cur.where === 'regions' ? `regions: ${cur.regions.join(', ')}` : PLACES[cur.where];
-  const each = ['suggested_grade', 'learned_from_grades', 'suggestion_seen_before_grading', 'final_grade', 'changed'], why = ['suggested_reason', 'reason_supports_suggestion', 'final_reason'], per = (n, p) => many ? n.map(x => `${p.key}_${x}`) : n;
+  const each = ['suggested_grade', 'learned_from_grades', 'suggestion_seen_before_grading', 'final_grade', 'changed', 'suggested_by', 'approved_by_person'], why = ['suggested_reason', 'reason_supports_suggestion', 'final_reason'], per = (n, p) => many ? n.map(x => `${p.key}_${x}`) : n;
   const head = ['section', 'file', 'folder', 'surface', 'surface_from', 'side_from', 'box_x', 'box_y', 'box_w', 'box_h', 'scale', ...P.flatMap(p => per(many ? [...each, ...why] : each, p)), ...(many ? ['summed_mankin'] : []), 'note', 'marks', 'graded_at', 'cognate_lite', 'scale_grades', ...(many ? [] : ['final_grade_label']), 'scored_on', ...(many ? [] : why), 'pale_depth_percent', 'pale_length_percent', 'worn_length_percent', 'names_hidden_when_graded', 'status', 'set_status'], up = p => p.path.split('/').slice(0, -1).join('/'), state = standing().text;
   const out = real().map(i => {
-    const b = i.box, m = facts(i), pc = v => m ? Math.round(100 * v) : '', of = p => { const o = i.s[p.key] || {}, q = o.final ? o.final.sug : o.sug, g = o.grade ?? null, w = q && q.why; return [[q ? q.grade : '', q ? q.n : '', o.final && q ? (o.final.seen ? 'yes' : 'no') : '', g ?? '', g != null && q ? (q.grade === g ? 'no' : 'yes') : ''], [w ? w.text : '', w ? (w.supports ? 'yes' : w.supports === null ? 'unclear' : 'no') : '', g != null && o.reason || '']]; }, all = P.map(of);
+    const b = i.box, m = facts(i), pc = v => m ? Math.round(100 * v) : '', of = p => { const o = i.s[p.key] || {}, q = o.final ? o.final.sug : o.sug, g = o.grade ?? null, w = q && q.why; return [[q ? q.grade : '', q ? q.n : '', o.final && q ? (o.final.seen ? 'yes' : 'no') : '', g ?? '', g != null && q ? (q.grade === g ? 'no' : 'yes') : '', q ? (q.n ? 'your grades' : 'fixed rules') : '', g != null ? 'yes' : q ? 'no' : ''], [w ? w.text : '', w ? (w.supports ? 'yes' : w.supports === null ? 'unclear' : 'no') : '', g != null && o.reason || '']]; }, all = P.map(of);
     const last = P.map(p => i.s[p.key]?.final?.when || '').sort().at(-1), g = got(i, P[0]), fin = P.map(p => got(i, p) != null && i.s[p.key].final).filter(Boolean);
     return [i.code, i.name, up(i.p), full(i), i.kindFrom, i.joint.side ? i.joint.from : i.joint.guess ? 'suggested' : '', b.x, b.y, b.w, b.h, cur.name, ...(many ? all.flat(2) : all[0][0]), ...(many ? [total(i) ?? ''] : []), i.note, i.p.marks.map(describe).join('; '), last, VERSION, key, ...(many ? [] : [g != null ? P[0].grades.find(x => x.value === g).label : '']), on, ...(many ? [] : all[0][1]), m ? pc(m.depth) : '', m ? pc(m.along) : '', m ? pc(m.worn) : '', fin.length ? (fin.every(f => f.blind) ? 'yes' : 'no') : '', `${whole(i) ? 'graded' : any(i) ? 'part graded' : 'not graded'}${i.p.lost === 'changed' ? ', picture changed since' : i.p.lost ? ', picture not found' : ''}`, state];
   });
@@ -528,6 +538,7 @@ async function make() {
   try {
     while (scanning) { go.textContent = `Opening pictures, ${todo.length + 1} to go`; await new Promise(r => setTimeout(r, 200)); if (stop()) return; }
     for (const i of real()) if (i.m === undefined && cur.where === 'knee' && i.kind && !i.p.lost) { await withPic(i.p, b => gauge(b, i)).catch(() => {}); if (stop()) return; }
+    relearn();
     const st = standing(), base = `${slug(set1 && !set1.loose ? set1.name : 'cognate-lite')}-grades${st.done ? '' : `-unfinished-${st.n}-of-${st.of}`}`, body = type === 'csv' ? '\ufeff' + table() : await book(); let name = `${base}.${type}`, data = body;
     if ($('xPics').checked) {
       const z = new Zip(), own = new Set(real().map(i => i.p)), list = pics.filter(p => own.has(p) && !p.lost); await z.add(name, body);
@@ -560,7 +571,7 @@ $('learnFile').onchange = async e => {
   const f = e.target.files[0]; e.target.value = ''; if (!f) return;
   try {
     const d = JSON.parse(await f.text()); if (d.kind !== 'cognate-lite-learned' || d.reader !== READER || !Array.isArray(d.scale)) throw 0;
-    const from = d.sheet === 'griffin' ? GRIFFIN : clean(d.rubric || (d.own ? { name: 'My own grades', where: 'knee', grades: d.scale.map(value => ({ value })) } : OARSI)); if (list(from).join() !== d.scale.join()) throw 0;
+    const from = d.sheet === 'griffin' ? OLD : clean(d.rubric || (d.own ? { name: 'My own grades', where: 'knee', grades: d.scale.map(value => ({ value })) } : OARSI)); if (list(from).join() !== d.scale.join()) throw 0;
     const more = d.surfaces.map(s => ({ numbers: unpack(s.numbers), ranks: Object.fromEntries(partsOf(from).map(p => [p.key, from.parts ? s.grades[p.key] : s.grade]).map(([k, v], n) => [k, v == null ? null : list(partsOf(from)[n]).indexOf(v)])) }));
     const moreSides = (d.joints || []).map(s => ({ numbers: unpack(s.numbers), medial: s.side === 'medial' })); if (moreSides.some(m => m.numbers.length !== 384 || !m.numbers.every(Number.isFinite))) throw 0;
     if (!more.length || more.some(m => Object.values(m.ranks).every(v => v == null) || Object.values(m.ranks).some(v => v != null && v < 0) || m.numbers.length !== 384 || !m.numbers.every(Number.isFinite))) throw 0;
@@ -574,16 +585,16 @@ $('learnFile').onchange = async e => {
 };
 // ---------- scoring scales
 function set(s) {                                  // only changes the scale and the words around it; use() looks after the grades
-  cur = s; models = {}; setPart(partsOf(s).find(p => p.key === part.key) || partsOf(s)[0]); before = null; const own = !READY.includes(s), all = [...READY, ...mine()]; if (!all.some(x => x.id === s.id)) all.push(s);
-  $('scales').replaceChildren(...all.map(x => { const b = el('button', '', x.name); b.setAttribute('aria-pressed', x.id === s.id); b.onclick = () => use(x); return b; }), (() => { const b = el('button', '', 'Make your own'); b.onclick = () => edit(); return b; })());
-  $('scale').replaceChildren(...all.map(x => new Option(x.name, x.id)), new Option('Make your own', 'new')); $('scale').value = s.id;
+  cur = s; models = {}; setPart(partsOf(s).find(p => p.key === part.key) || partsOf(s)[0]); before = null; const own = s !== OARSI && s !== OLD, all = [...READY, ...mine()]; if (!all.some(x => x.id === s.id)) all.push(s);
+  $('scales').replaceChildren(...all.map(x => { const b = el('button', '', x === OARSI ? 'AI OARSI score' : x.name); b.setAttribute('aria-pressed', x.id === s.id); b.onclick = () => use(x); return b; }), (() => { const b = el('button', '', 'Make your own'); b.onclick = () => edit(); return b; })());
+  $('scale').replaceChildren(...all.map(x => new Option(x === OARSI ? 'AI OARSI score' : x.name, x.id)), new Option('Make your own', 'new')); $('scale').value = s.id;
   for (const b of document.querySelectorAll('[data-do=edit],[data-do=file]')) b.hidden = !own;
   const w = s.where, n = noun(); $('regionHead').hidden = w === 'whole'; $('regionName').textContent = w === 'knee' ? 'Surface' : 'Region'; $('region').hidden = w !== 'knee'; $('areas').hidden = w !== 'regions';
   if (s.parts) { $('sug').before($('parts')); $('like').before($('regionHead'), $('region')); } else { $('sug').after($('regionHead'), $('region')); $('areas').after($('parts')); }   // with five scores to give, the scores and grades stay on screen
   $('another').hidden = $('near').hidden = w === 'whole'; $('another').textContent = `Add a ${n}`; $('near').textContent = `Zoom to ${n}`;
   const b = $('tools2').querySelector('[data-v=box]'); b.hidden = w === 'whole'; b.title = `Box a ${n}`; b.setAttribute('aria-label', b.title);
   $('grades').classList.toggle('long', scale.some(g => g.length > 4));
-  $('totals').hidden = own; $('untested').hidden = s === OARSI; $('untested').textContent = s === GRIFFIN ? 'On the Griffin Lab sheet, only the OARSI grade has been tested. Suggestions for the four Mankin scores have not.' : own ? `Suggestions have not been tested on ${s.name}. The only scale we measured is the OARSI mouse scale, on mouse knees.` : '';
+  $('totals').hidden = s !== OARSI; $('untested').hidden = s === OARSI; $('untested').textContent = s !== OARSI ? `Suggestions have not been tested on ${s.name}. The only scale we measured is the OARSI mouse scale, on mouse knees.` : '';
 }
 function ask(next, n, moved) {
   $('askTitle').textContent = `Change to ${next.name}?`;

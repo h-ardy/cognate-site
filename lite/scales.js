@@ -6,53 +6,11 @@ const words = {
   '6': 'Clefts or erosion to calcified cartilage, over 75% of the surface',
 };
 export const OARSI = { id: 'oarsi', name: 'OARSI mouse', where: 'knee', ordered: true, regions: [], grades: ['0', '0.5', '1', '2', '3', '4', '5', '6'].map(value => ({ value, label: words[value] })) };
-const rows = t => t.trim().split('\n').map(l => { const [value, label] = l.trim().split(' | '); return { value, label }; });
-// The Griffin Lab mouse knee sheet, updated 09/14/2014, in its own words. OARSI stands alone; the other four add up to the Summed Mankin.
-const parts = [
-  { key: 'oarsi', name: 'OARSI', grades: rows(`
-    0 | Normal
-    0.5 | Loss of Safranin-O without structural changes
-    1 | Small fibrillations without loss of cartilage
-    2 | Vertical clefts down to the layer immediately below the superficial layer and some loss of surface lamina
-    3 | Vertical clefts/erosion to the calcified cartilage extending to <25% of the articular surface
-    4 | Vertical clefts/erosion to the calcified cartilage extending to 25% - 50% of the articular surface
-    5 | Vertical clefts/erosion to the calcified cartilage extending to 50% - 75% of the articular surface
-    6 | Vertical clefts/erosion to the calcified cartilage extending >75% of the articular surface`), also: { 3: ['Damage deeper than grade 2 that stops short of the calcified cartilage'] } },   // the lab's own rule
-  { key: 'structure', name: 'Cartilage structure', short: 'Structure', sum: true, grades: rows(`
-    0 | Normal
-    1 | Undulating articular surface, but no fibrillation
-    2 | Mild superficial fibrillation involving < half of plateau/condyle
-    3 | Mild superficial fibrillation involving \u2265 half of plateau/condyle
-    4 | Mild fibrillation/clefts/loss involving up to 1/3 depth of noncalcified articular cartilage thickness in < half of plateau/condyle
-    5 | Mild fibrillation/clefts/loss involving up to 1/3 depth of noncalcified articular cartilage thickness in \u2265 half of plateau/condyle
-    6 | Moderate fibrillation/clefts/loss involving up to 2/3 depth of noncalcified articular cartilage thickness in < half of plateau/condyle
-    7 | Moderate fibrillation/clefts/loss involving up to 2/3 depth of noncalcified articular cartilage thickness in \u2265 half of plateau/condyle
-    8 | Severe fibrillation/clefts/loss involving > 2/3 depth of noncalcified articular cartilage thickness in < half of plateau/condyle
-    9 | Severe fibrillation/clefts/loss involving > 2/3 depth of noncalcified articular cartilage thickness in \u2265 half of plateau/condyle
-    10 | Clefts/loss of articular cartilage through tidemark
-    11 | Clefts/loss of articular cartilage through to subchondral bone`) },
-  { key: 'tidemark', name: 'Tidemark', sum: true, grades: rows(`
-    0 | None (only one tidemark)
-    1 | 2 tidemarks
-    2 | >2 tidemarks
-    3 | No visible tidemark remaining`) },
-  { key: 'safo', name: 'Saf-O staining', short: 'Saf-O', sum: true, grades: rows(`
-    0 | Normal (no loss of staining in non-calcified cartilage)
-    1 | Moderate loss of staining in up to 1/2 depth of noncalcified cartilage thickness and involving < half of plateau/condyle
-    2 | Moderate loss of staining in up to 1/2 depth of noncalcified cartilage thickness and involving \u2265 half of plateau/condyle
-    3 | Moderate loss of staining in > 1/2 depth of noncalcified cartilage thickness and involving < half of plateau/condyle
-    4 | Moderate loss of staining in > 1/2 depth of noncalcified cartilage thickness and involving \u2265 half of plateau/condyle
-    5 | Severe loss of staining in up to 1/2 depth of noncalcified cartilage thickness and involving < half of plateau/condyle
-    6 | Severe loss of staining in up to 1/2 depth of noncalcified cartilage thickness and involving \u2265 half of plateau/condyle
-    7 | Severe loss of staining in > 1/2 depth of noncalcified cartilage thickness and involving < half of plateau/condyle
-    8 | Severe loss of staining in > 1/2 depth of noncalcified cartilage thickness and involving \u2265 half of plateau/condyle`) },
-  { key: 'hypertrophic', name: 'Hypertrophic cells', short: 'Hypertrophic', sum: true, grades: rows(`
-    0 | 0-5 hypertrophic chondrocytes
-    1 | 6-10 hypertrophic chondrocytes
-    2 | >10 hypertrophic chondrocytes`) },
-];
-export const GRIFFIN = { id: 'griffin', name: 'Griffin Lab sheet', where: 'knee', ordered: true, regions: [], parts, grades: parts.flatMap(p => p.grades) };
-export const READY = [OARSI, GRIFFIN];
+// Version 0.5.0 had a sheet with five scores. It is gone, and this keeps sets graded on it opening and exporting, with the grade values and no wording.
+const five = [['oarsi', 'OARSI', OARSI.grades.map(g => g.value)], ['structure', 'Structure', 12], ['tidemark', 'Tidemark', 4], ['safo', 'Saf-O', 9], ['hypertrophic', 'Hypertrophic', 3]]
+  .map(([key, name, v], n) => ({ key, name, sum: n > 0, grades: (Array.isArray(v) ? v : [...Array(v).keys()].map(String)).map(value => ({ value, label: '' })) }));
+export const OLD = { id: 'griffin', name: 'Earlier five-score sheet', where: 'knee', ordered: true, regions: [], parts: five, grades: five.flatMap(p => p.grades) };
+export const READY = [OARSI];
 export const partsOf = s => s.parts || [{ key: s === OARSI ? 'oarsi' : 'own', name: '', grades: s.grades }];
 export const PLACES = { knee: 'knee surfaces', whole: 'whole picture', regions: 'own regions' }, KIND = 'cognate-lite-scale';
 export const list = s => s.grades.map(g => g.value);

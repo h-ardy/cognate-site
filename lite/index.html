@@ -26,7 +26,7 @@
 <main>
 <section id="start">
   <h1>Grade sections with an AI that learns how you grade</h1>
-  <p class="lede">Open your pictures and grade the first ten. It then suggests a grade for the rest, and you decide.</p>
+  <p class="lede">Open your pictures. It suggests an OARSI grade for each surface, learns from yours, and you decide.</p>
   <div class="scales" id="scales" role="group" aria-label="Scoring scale"></div>
   <p class="jump" id="scaleActs"><button class="link" data-do="edit">Edit scale</button><button class="link" data-do="file">Save scale as a file</button><button class="link" data-do="load">Open a scale file</button></p>
   <label class="row" id="blindRow"><input type="checkbox" id="blind" checked> Blind grading, with names hidden and order shuffled</label>
@@ -82,15 +82,15 @@
   <h2>How it works</h2>
   <div class="cols">
     <div><h3>Check the boxes</h3><p>It finds the tibia and femur cartilage in each picture, boxes them and names them. Redraw any box that misses part of the surface, and change any name that is wrong.</p></div>
-    <div><h3>Grade the first ten</h3><p>It starts with no idea what your grades mean. Once you have given ten grades, at least three of them different, it looks for what goes with each grade in your pictures.</p></div>
-    <div><h3>Accept or correct</h3><p>Every surface shows a suggestion and the graded surfaces that look most like it. Your grade is the final one. The table keeps both.</p></div>
+    <div><h3>Start from its first guess</h3><p>On the OARSI scale every surface gets a rough guess as soon as it is measured. Once you have given ten grades, at least three of them different, it looks for what goes with each grade in your pictures and suggests from that instead.</p></div>
+    <div><h3>Accept or correct</h3><p>A suggestion is not a grade until you accept it. Once it has learned from you, it also shows the graded surfaces that look most like this one. The table keeps both, and says which ones a person approved.</p></div>
   </div>
   <p>Medial or lateral comes from the file name when it says so. If not, name the side on at least three joints of each kind. It learns what each side looks like in your pictures, and names the rest once it gets four in five right on the ones you named.</p>
   <p>Scroll over the picture to zoom in and out, and drag to move it. A pinch and the buttons work too. Arrows, lines, outlines and text go on top of the picture and never change what the AI reads. They are listed in the table, and Save picture keeps a copy with the marks drawn in.</p>
   <p>A suggested grade can come with a reason, measured in that picture by fixed rules: how much of the depth and length is stained at less than half the strength of that surface's own strongest stain, and how much of the length is worn to under a quarter of its thickness. If the numbers do not support the suggested grade, it says so. It does not measure clefts, fibrillation, the tidemark or hypertrophic cells, so those have no reason until you write or pick one. Your reason is saved in the table beside the suggested one.</p>
-  <p>The Griffin Lab sheet asks for five scores on each surface: OARSI on its own, and four that add up to the Summed Mankin.</p>
   <p>You can make your own scale and use it on other tissue. Give each grade a value and a label, then score the whole picture, regions you name, or the knee surfaces. A scale stays in this browser, and you can save it as a file to share. If your grades have no order, such as types of cell, suggestions stay off.</p>
-  <p>Suggestions stay hidden until they beat guessing your middle grade every time. The page checks this on your own grades by hiding one at a time.</p>
+  <p>The AI OARSI score starts as a rough first guess from fixed rules, with nothing learned. Cartilage worn along part of the surface is 3 to 6 by how long that part is, stain loss alone is 0.5, and neither is 0. It never says 1 or 2, because it cannot see fibrillation or clefts. Scales you make have no first guess, so they start suggesting after ten grades.</p>
+  <p>What it learns from you is used only once it beats guessing your middle grade every time. The page checks this on your own grades by hiding one at a time.</p>
   <p>Open a folder and it takes in every picture inside, subfolders too. Pictures are opened as they are needed. Files that will not open are listed, and they get a line in the export. With blind grading on, file and folder names stay hidden until every grade is in.</p>
   <p>Nothing is uploaded and there is no account. This browser keeps your progress as you work: grades, reasons, notes, boxes, marks, file names and the numbers it read, but not the pictures. Open the same folder again and it picks up where you left off. A picture that changed in the meantime is added again, ungraded, and the old grade is kept beside it. Clear progress removes it all, which is worth doing on a shared computer. A browser can also clear it by itself, for example after about a week without a visit in Safari, so export anything you need to keep.</p>
   <p>Export makes one download: the table as Excel or CSV, and copies of the pictures with your boxes, grades and marks if you want them. If you are not finished, the file name and every row say so. Save what it learned keeps the grades and a set of numbers for each surface, with no pictures or file names, so you can load it next time.</p>
@@ -102,9 +102,9 @@
   <p>We tested the method on 192 cartilage surfaces from 49 mice, stained with Safranin O and graded 0 to 6 on the OARSI mouse scale by one scorer in one lab. It learned from some mice and was checked only on mice it had not seen, using the boxes the page draws by itself. These are averages over 25 to 40 random orders.</p>
   <div class="scroll"><table>
     <thead><tr><th>Grades given first</th><th>Agreement (weighted kappa)</th><th>Same grade or one step off</th><th>One step off by always guessing the middle</th></tr></thead>
-    <tbody><tr><td>10</td><td>0.19</td><td>66%</td><td>59%</td></tr><tr><td>20</td><td>0.25</td><td>68%</td><td>61%</td></tr><tr><td>40</td><td>0.37</td><td>72%</td><td>64%</td></tr><tr><td>80</td><td>0.45</td><td>75%</td><td>63%</td></tr></tbody>
+    <tbody><tr><td>None, fixed rules</td><td>0.13</td><td>49%</td><td></td></tr><tr><td>10</td><td>0.19</td><td>66%</td><td>59%</td></tr><tr><td>20</td><td>0.25</td><td>68%</td><td>61%</td></tr><tr><td>40</td><td>0.37</td><td>72%</td><td>64%</td></tr><tr><td>80</td><td>0.45</td><td>75%</td><td>63%</td></tr></tbody>
   </table></div>
-  <p>A kappa of 1 is perfect agreement and 0 is chance, so this is weak help after 10 grades and moderate help after 80. It is a second look, not a replacement for a scorer.</p>
+  <p>A kappa of 1 is perfect agreement and 0 is chance, so the first guess is very weak, and this is weak help after 10 grades and moderate help after 80. The first guess matched the scorer exactly on 16% of the 192 surfaces and said 0.5 on 174 of them. Always answering 1 would have been within one step more often, on 57%. It is a second look, not a replacement for a scorer.</p>
   <h3>Naming the surfaces</h3>
   <p>The tibia and femur were found with fixed rules, no trained model. The rules were set on 52 pictures and then tried on 46 others from the same lab. There it boxed 80 of 92 surfaces along at least 60% of the length our desktop app boxes, and all 80 were named correctly as tibia or femur. We then changed the rules after looking at the misses, so there is no separate test of the version here. It needs red Safranin O stain and the femur at the top, and it can miss pale or badly worn cartilage.</p>
   <p>Medial or lateral was right for 93% of pictures after naming 3 of each side, 96% after 5 and 97% after 10. Those are 98 pictures from the same 49 mice, all mounted the same way round. Expect less if yours are mounted in different ways.</p>
@@ -119,7 +119,7 @@
     <li>Opens JPG, PNG and WebP, and other pictures your browser can read. Slide scanner files, and TIFF in most browsers, have to be saved as PNG first.</li>
   </ul>
   <h3>Sources</h3>
-  <p>The OARSI mouse scale is from <a href="https://doi.org/10.1016/j.joca.2010.05.025">Glasson and others, 2010</a>. The wording on the OARSI scale here is shortened from the table reprinted in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9393909/">Physiological Reports, 2022</a>. The Griffin Lab sheet is that lab's mouse knee scoring sheet, updated 14 September 2014. We found no published version of its Mankin score ranges. The picture reader is <a href="https://huggingface.co/timm/resnet18.a1_in1k">ResNet-18 from timm</a> (<a href="LICENSE-resnet18.txt">Apache 2.0</a>), trained on everyday photos and not on tissue. No lab pictures or lab grades are in this page.</p>
+  <p>The OARSI mouse scale is from <a href="https://doi.org/10.1016/j.joca.2010.05.025">Glasson and others, 2010</a>. The wording on the OARSI scale here is shortened from the table reprinted in <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC9393909/">Physiological Reports, 2022</a>. The picture reader is <a href="https://huggingface.co/timm/resnet18.a1_in1k">ResNet-18 from timm</a> (<a href="LICENSE-resnet18.txt">Apache 2.0</a>), trained on everyday photos and not on tissue. No lab pictures or lab grades are in this page.</p>
 </section>
 </main>
 <footer><span>Cognate Lite is a small part of <a href="../index.html">Cognate</a>, a desktop app in development.</span><a href="../contact.html">Contact</a></footer>
