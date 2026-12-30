@@ -50,14 +50,14 @@
 <p>In the SkyScan software version used in the Verdelis study, BV/TV was listed as "directly measured / marching cubes method."<sup><a href="#s10">10</a></sup> This detail matters for any tool that wants to match CTAn, because a surface-based 3D volume and a simple 2D voxel count do not give identical numbers.</p>
 
 <h2 id="cognate">What Cognate is</h2>
-<p>Cognate is a desktop app for Mac and Windows that is being built to turn raw instrument data into checked measurements, figures and a methods paragraph. It is made by Hardy Wang, who works in a university osteoarthritis lab. The current development version is called Visualizer <span class="z0">0</span>. It is not released, and price and license are not set.</p>
+<p>Cognate is a desktop app for Mac and Windows that is being built to turn raw instrument data into checked measurements, figures and a methods paragraph. It is made by Hardy Wang, who works in a university osteoarthritis lab. The current development version is called Visualizer <span class="z0">0</span>. It is not released. Planned prices are on the <a class="tlink" href="pricing.html">Pricing</a> page, and plans are not on sale yet.</p>
 <p>Cognate is AI-native by design, but in a narrow and deliberate way. The plan is that a person types what they want, for example "trabecular BV/TV in the distal femur, same settings as last batch", and an AI model reads that request and chooses the pipeline and settings. The AI never produces a number. Every measurement comes from tested code, and a named person must approve the settings on their own images before any result counts.</p>
 <h3>Built today</h3>
 <p>The development build has been tested on synthetic test scans, and its measuring code on 35 real scans. It includes a desktop window with a local Python engine that listens only on the computer itself; a folder picker, with the engine refusing any path outside the chosen folder; a micro-CT bone volume and BV/TV pipeline; a set-up screen for adjusting settings; an approval step; a save step that recomputes the input file hashes and refuses to save if anything changed; a results folder containing a run record and a methods paragraph written from a fixed template; and a 3D view of the segmented bone, which is for looking only and produces no numbers.</p>
 <p>The BV/TV pipeline reports both a 2D voxel-count value and a 3D marching-cubes style value. It does this on purpose, so that its numbers can be lined up against the corresponding CTAn outputs.</p>
-<p>Today, requests are matched by keyword. The AI model that reads plain language is planned, not built.</p>
+<p>With an AI key added in Settings, Claude reads the request and proposes the pipeline and settings. Without a key, Cognate matches keywords.</p>
 <h3>Planned</h3>
-<p>Specifications are written, with no code yet, for a micro-CT 3D render, histology scoring assist (OARSI and Mankin), gel electrophoresis, and then western blot, qPCR, ELISA, stained area and cell counting. The point is one app across instruments, rather than one program per instrument.</p>
+<p>Image Studio makes 3D pictures from the same scan. Early versions of gels, western blots, nuclei counting and histology scored by a person are also built, and less tested. qPCR, ELISA and stained area have written specifications and no code yet. The point is one app across instruments, rather than one program per instrument.</p>
 
 <h2 id="workflow">Workflow compared</h2>
 <p>The clearest way to compare the two is to follow one sample from reconstructed slices to a reported number.</p>
@@ -77,7 +77,7 @@
 <h3>The Cognate path, as designed</h3>
 <ol>
 <li>Choose the folder of scans. (Built.)</li>
-<li>Type the request. Today a keyword match picks the BV/TV pipeline; the plan is for an AI model to read the full sentence and propose the pipeline and settings.</li>
+<li>Type the request. With an AI key, Claude reads the full sentence and proposes the pipeline and settings. Without one, a keyword match picks the pipeline.</li>
 <li>Review the proposed settings on your own images in the set-up screen and adjust them. (Built.)</li>
 <li>Approve as a named person. (Built.)</li>
 <li>Cognate runs the same settings across the batch, records file hashes and a settings hash, and writes results, a run record and a methods paragraph to a results folder. (Built for the BV/TV pipeline, on synthetic scans.)</li>
@@ -98,7 +98,7 @@
 <h2 id="ai">AI-native by design</h2>
 <p>None of the CTAn sources reviewed for this article describe machine learning or AI features in CTAn. Its automation is rule-based: automatic thresholds such as Otsu and Ridler-Calvard, and batch execution of saved task lists, including a start-after-reconstruction option.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup> That is a sound, transparent design, and we do not suggest otherwise.</p>
 <p>Cognate starts from a different question. In 2026, a lab can reasonably expect software to understand a sentence. The design question is where to put that capability so that it saves time without putting a single number at risk. Cognate's answer is to give the AI one job: read the request and choose the pipeline and settings. Tested code does every calculation. A named person approves the settings on their own images. The run record captures what was chosen and by whom.</p>
-<p>This is different from adding a chat window to an existing program. The approval step, the hashing and the methods template were built first, so that when the language model arrives it slots into a structure that already constrains it. To be clear, that model is not built yet. Today Cognate matches requests by keyword.</p>
+<p>This is different from adding a chat window to an existing program. The approval step, the hashing and the methods template were built first, so the language model works inside a structure that already constrains it. It is used only when an AI key is added. Without one, Cognate matches requests by keyword.</p>
 <p>A second planned feature, called Assist, would be off by default and could operate other apps one approved step at a time, with every step logged. It would never produce measurements. In a lab that keeps CTAn for some tasks, Assist is meant to reduce clicking in that program without taking over its role.</p>
 
 <h2 id="records">Reproducibility, records and the methods section</h2>
@@ -113,13 +113,13 @@
 
 <h2 id="cost">Cost, licensing and access</h2>
 <p>CTAn is supplied with SkyScan systems. The SkyScan 1272 manual lists it among the software preinstalled on the scanner workstation, and DirectIndustry describes it as bundled with SkyScan scanners.<sup><a href="#s4">4</a></sup><sup><a href="#s5">5</a></sup> We could not find a public price for a stand-alone CTAn license. Bruker's online store does sell paid license packages for its micro-CT software, for example a network-based NRecon upgrade license for existing installations.<sup><a href="#s6">6</a></sup> Some Bruker method notes are available only to registered Bruker users.<sup><a href="#s2">2</a></sup> The sources describe a Windows environment.<sup><a href="#s4">4</a></sup><sup><a href="#s6">6</a></sup></p>
-<p>Cognate's price and license have not been set. It is being built for both Mac and Windows, and as one app across instrument types rather than a program tied to one scanner family. Until pricing exists, we make no cost comparison.</p>
+<p>Cognate's planned prices are on the <a class="tlink" href="pricing.html">Pricing</a> page, and plans are not on sale yet. It is being built for both Mac and Windows, and as one app across instrument types rather than a program tied to one scanner family. We found no public price for CTAn on its own, so we make no cost comparison.</p>
 
 <h2 id="better">Where CTAn is the better choice today</h2>
 <p>For any study that needs to run now, CTAn is the better choice. That is not a close call.</p>
 <ul>
 <li><strong>It exists and is established.</strong> CTAn has been used in published bone research for many years, including the protocols and studies cited here.<sup><a href="#s7">7</a></sup><sup><a href="#s8">8</a></sup><sup><a href="#s12">12</a></sup> Cognate is not released and has been tested on synthetic scans and one first set of real scans.</li>
-<li><strong>It covers far more.</strong> CTAn offers cortical analysis, density calibration with phantoms, individual object analysis, local orientation, watershed separation, many filters and more.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup><sup><a href="#s3">3</a></sup> Cognate has one pipeline, BV/TV.</li>
+<li><strong>It covers far more.</strong> CTAn offers cortical analysis, density calibration with phantoms, individual object analysis, local orientation, watershed separation, many filters and more.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup><sup><a href="#s3">3</a></sup> Cognate's main pipeline covers bone volume and BV/TV, with a few structure measures that do not all match CTAn yet.</li>
 <li><strong>It fits the scanner.</strong> CTAn ships with the SkyScan workstation alongside reconstruction and rendering tools, and BatMan can start right after reconstruction.<sup><a href="#s2">2</a></sup><sup><a href="#s4">4</a></sup></li>
 <li><strong>It gives experts full control.</strong> Researchers who want to design novel analyses step by step, like the multi-density method of Walker et al., can do so in CTAn's task lists.<sup><a href="#s7">7</a></sup> Cognate's pipelines are deliberately narrower.</li>
 <li><strong>It has vendor support and method notes.</strong> Bruker publishes method notes such as MN9 on density calibration.<sup><a href="#s3">3</a></sup></li>
@@ -129,27 +129,27 @@
 <h2 id="validation">How Cognate will be checked against CTAn</h2>
 <p>Cognate's rule is that no pipeline counts until it has been validated against a trusted tool. For micro-CT, that tool is CTAn.</p>
 <p>The first milestone is a comparison on a real scan: the same reconstructed dataset, the same region and the same threshold, analysed in CTAn and in Cognate, with BV/TV and its components compared. Because CTAn's 3D volumes are surface-based in the version reported by Verdelis et al.,<sup><a href="#s10">10</a></sup> Cognate reports both a 2D voxel-count value and a 3D marching-cubes style value, so that like is compared with like. A first comparison of the measuring step, on 35 real scans with regions a person drew, is done. <a class="tlink" href="model.html">See what matched and what didn&rsquo;t</a>. A full run through the app is still to come.</p>
-<p>Beyond that first scan, the plan is to repeat the check across samples and across the outcomes that Bouxsein et al. list as the minimum for trabecular bone: bone volume fraction, trabecular number, thickness and separation.<sup><a href="#s9">9</a></sup> Only BV/TV is built today. Each further pipeline will go through the same gate before its numbers count.</p>
+<p>Beyond that first scan, the plan is to repeat the check across samples and across the outcomes that Bouxsein et al. list as the minimum for trabecular bone: bone volume fraction, trabecular number, thickness and separation.<sup><a href="#s9">9</a></sup> BV/TV matches CTAn on those 35 scans. Thickness, spacing and number are about 2% off, and we do not know why yet. Each further pipeline will go through the same gate before its numbers count.</p>
 <p>Until that comparison is published, Cognate should not be used for reported results.</p>
 
 <h2 id="conclusion">Conclusion</h2>
 <p>CTAn is a capable, validated tool that gives an expert detailed control over micro-CT analysis. Its cost is not in what it can measure but in how much of the surrounding work is left to the person: placing regions, keeping thresholds constant, managing task lists, moving numbers between programs, and writing a methods section that matches what was actually done. The literature shows that those choices change results, and that they are not always reported clearly.<sup><a href="#s10">10</a></sup><sup><a href="#s11">11</a></sup></p>
-<p>Cognate is designed for 2026 rather than adapted to it. An AI model is planned to read a plain request and choose the pipeline and settings. Tested code computes every number. A named person approves. Every run is signed, hashed and chained, and the methods paragraph comes from the same record. Images stay on the computer. One app is meant to cover micro-CT, histology, gels and more, instead of one program per instrument.</p>
-<p>Much of that is built for one pipeline on synthetic data, and much is still a plan. A first comparison with CTAn on 35 real scans is done for the measuring step (<a class="tlink" href="model.html">results</a>). The next step is to explain the measures that did not match.</p>
+<p>Cognate is designed for 2026 rather than adapted to it. An AI model reads a plain request and proposes the pipeline and settings. Tested code computes every number. A named person approves. Every run is signed, hashed and chained, and the methods paragraph comes from the same record. Images stay on the computer. One app is meant to cover micro-CT, histology, gels and more, instead of one program per instrument.</p>
+<p>Much of that is built for micro-CT. The other instruments are early versions or still a plan. A first comparison with CTAn on 35 real scans is done for the measuring step (<a class="tlink" href="model.html">results</a>). The next step is to explain the measures that did not match.</p>
 
 <div class="tblwrap"><table class="tbl">
 <thead><tr><th><span class="sr">Topic</span></th><th>CTAn</th><th>Cognate (in development)</th></tr></thead>
 <tbody>
 <tr><td>Status</td><td>Released, used in published studies</td><td>Not released; first comparison on real scans done</td></tr>
 <tr><td>Scope</td><td>Micro-CT morphometry and densitometry, many plug-ins</td><td>BV/TV built; other instruments planned</td></tr>
-<tr><td>Setting up a batch</td><td>Build task lists, run in BatMan</td><td>Type a request; AI choice of pipeline planned (keyword match today)</td></tr>
+<tr><td>Setting up a batch</td><td>Build task lists, run in BatMan</td><td>Type a request; Claude proposes the pipeline with an AI key, keyword match without one</td></tr>
 <tr><td>Who computes numbers</td><td>CTAn algorithms</td><td>Tested code; AI never produces a number</td></tr>
 <tr><td>Approval</td><td>Not described in sources</td><td>Named person approves settings (built)</td></tr>
 <tr><td>Run record</td><td>Result files; linking to settings is up to the lab</td><td>Signed, chained record with settings and file hashes (built)</td></tr>
 <tr><td>Methods text</td><td>Written by hand</td><td>Generated from the run record (built, fixed template)</td></tr>
 <tr><td>Where images live</td><td>Local workstation</td><td>Local computer only</td></tr>
 <tr><td>Platform</td><td>Windows workstation per sources</td><td>Mac and Windows (planned release)</td></tr>
-<tr><td>Price</td><td>Supplied with SkyScan systems; no public stand-alone price found</td><td>Not set</td></tr>
+<tr><td>Price</td><td>Supplied with SkyScan systems; no public stand-alone price found</td><td>Planned prices on the <a class="tlink" href="pricing.html">Pricing</a> page</td></tr>
 </tbody>
 </table></div>
 <h2 id="references">References</h2>

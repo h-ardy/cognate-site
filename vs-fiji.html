@@ -33,7 +33,7 @@
 <nav class="toc fade" aria-label="On this page"><p>Contents</p><a href="#abstract">Abstract</a><a href="#intro">Introduction</a><a href="#what-fiji">What Fiji is</a><a href="#what-cognate">What Cognate is</a><a href="#workflow">Workflow compared</a><a href="#efficiency">Efficiency</a><a href="#ai">AI-native by design</a><a href="#reproducibility">Reproducibility and records</a><a href="#privacy">Data privacy</a><a href="#cost">Cost and licensing</a><a href="#where-fiji-wins">Where Fiji is better today</a><a href="#validation">How Cognate will be checked</a><a href="#conclusion">Conclusion</a><a href="#references">References</a></nav>
 <article class="doc fade">
 <h2 id="abstract">Abstract</h2>
-<p>Fiji, the "batteries-included" distribution of ImageJ, is a long-established open-source platform for biological image analysis. It is free, open source, extensible and backed by two well-cited 2012 papers. It is also a general toolkit: the scientist chooses the menu commands, sets the parameters, records or writes a macro to repeat them, and keeps track of what was done. This article compares that workflow with Cognate, a desktop app now in development that is designed around a different split of labour. In Cognate, an AI model is planned to read a plain-language request and choose a tested pipeline and its settings, tested code produces every number, a named person approves the settings, and the app writes a signed run record and a methods paragraph. We describe both tools from their own documentation, show where the time goes in each, and say plainly where Fiji is the better choice today. Cognate has not yet been validated on real data, and we describe how it will be.</p>
+<p>Fiji, the "batteries-included" distribution of ImageJ, is a long-established open-source platform for biological image analysis. It is free, open source, extensible and backed by two well-cited 2012 papers. It is also a general toolkit: the scientist chooses the menu commands, sets the parameters, records or writes a macro to repeat them, and keeps track of what was done. This article compares that workflow with Cognate, a desktop app now in development that is designed around a different split of labour. In Cognate, an AI model reads a plain-language request and proposes a tested pipeline and its settings, tested code produces every number, a named person approves the settings, and the app writes a signed run record and a methods paragraph. We describe both tools from their own documentation, show where the time goes in each, and say plainly where Fiji is the better choice today. Cognate's bone volume measuring has been compared with CTAn on 35 real scans, and we describe the checks still to come.</p>
 
 <h2 id="intro">Introduction: the cost of a general toolkit</h2>
 <p>Most lab image analysis is not hard because the math is hard. It is hard because the path from a folder of raw files to a number in a figure has many small steps, and every one of them is a chance to drift. Open the file. Pick a channel. Apply a filter. Choose a threshold. Run a measurement. Copy the result. Do it again for the next image, with the same settings, and remember months later what those settings were.</p>
@@ -55,7 +55,7 @@
 <p>In short, Fiji is a mature, open, community platform. Nothing in this article is meant to suggest otherwise.</p>
 
 <h2 id="what-cognate">What Cognate is</h2>
-<p>Cognate is a desktop app for Mac and Windows, being built for research labs. Its job is to turn raw instrument data into checked measurements, figures and a methods paragraph. It is made by Hardy Wang, who works in a university osteoarthritis lab. The current development version is called "Visualizer <span class="z0">0</span>". It is not released, and its price and license are not set.</p>
+<p>Cognate is a desktop app for Mac and Windows, being built for research labs. Its job is to turn raw instrument data into checked measurements, figures and a methods paragraph. It is made by Hardy Wang, who works in a university osteoarthritis lab. The current development version is called "Visualizer <span class="z0">0</span>". It is not released. Planned prices are on the <a class="tlink" href="pricing.html">Pricing</a> page, and plans are not on sale yet.</p>
 <h3>The rules it is built on</h3>
 <ul>
 <li>Every number comes from tested code. The AI only picks the pipeline and its settings; it never produces a measurement.</li>
@@ -67,9 +67,9 @@
 </ul>
 <h3>What exists today</h3>
 <p>The development build has been tested on synthetic test scans, and its measuring code on 35 real scans. It has a desktop window with a local analysis engine that runs only on the user's own machine. The user picks a folder, and the engine refuses paths outside it. One pipeline exists: micro-CT bone volume and BV/TV. It reports both a 2D voxel-count value and a 3D surface-based value, because CTAn computes 2D and 3D values in those two different ways. There is a set-up screen to adjust settings, an approval step, and a save step that recomputes input file hashes and refuses to save if anything has changed. Each run writes a results folder with the run record and a methods paragraph from a fixed template. A 3D view lets the user look at the segmented bone; no numbers come from that view.</p>
-<p>Today, requests are matched to the pipeline by keyword. The AI model that will read plain-language requests is planned, not built. A first comparison with CTAn on 35 real scans is done for the measuring step (<a class="tlink" href="model.html">results</a>).</p>
+<p>With an AI key added in Settings, Claude reads the request and proposes the pipeline and settings. Without a key, Cognate matches keywords. A first comparison with CTAn on 35 real scans is done for the measuring step (<a class="tlink" href="model.html">results</a>).</p>
 <h3>What is planned</h3>
-<p>Specifications are written, with no code yet, for a micro-CT 3D render, histology scoring assistance (OARSI and Mankin), gel electrophoresis, and after those western blot, qPCR, ELISA, stained area and cell counting. An optional "Assist" feature is also planned. It would be off by default, would operate other apps one approved step at a time, would log each step, and would never produce measurements.</p>
+<p>Image Studio makes 3D pictures from the same scan. Early versions of gels, western blots, nuclei counting and histology scored by a person are also built, and less tested. qPCR, ELISA and stained area have written specifications and no code yet. An optional "Assist" feature is also planned. It would be off by default, would operate other apps one approved step at a time, would log each step, and would never produce measurements.</p>
 
 <h2 id="workflow">Workflow compared: from raw data to a reported number</h2>
 <p>Take a common task: measure the same quantity on every image in a folder, the same way, and report it. Here is how each tool is meant to get there.</p>
@@ -86,7 +86,7 @@
 <h3>In Cognate, as designed</h3>
 <ol>
 <li>Choose the folder of raw scans.</li>
-<li>Say what you want in plain language. Today the app matches keywords; the plan is for an AI model to read the request and choose the pipeline and starting settings.</li>
+<li>Say what you want in plain language. With an AI key, Claude reads the request and proposes the pipeline and starting settings. Without one, the app matches keywords.</li>
 <li>Review the settings on your own images in the set-up screen, adjust them, and approve them under your name.</li>
 <li>The same approved settings run across the whole batch. Tested code does every calculation.</li>
 <li>Save. The app re-checks every input file's hash, refuses if anything changed, and writes the results, a signed run record and a methods paragraph to a results folder.</li>
@@ -102,12 +102,12 @@
 <h3>Writing it up</h3>
 <p>After the analysis, a Fiji user still has to reconstruct what was done for the methods section: which plugin, which version, which parameters. Cognate already writes a methods paragraph from a fixed template for its one built pipeline, alongside a run record of the settings and input files. That is time saved at the point where labs most often lose details.</p>
 <h3>One app, not one tool per job</h3>
-<p>Fiji is extended one plugin at a time, each with its own update site, settings and documentation.<sup><a href="#s1">1</a></sup><sup><a href="#s8">8</a></sup><sup><a href="#s9">9</a></sup> Labs also run separate, often instrument-specific programs for data that is not an image at all. Cognate is planned as one app across instruments (micro-CT, histology, gels, blots, qPCR, ELISA and others), with one approval step, one record format and one methods writer. Only the micro-CT pipeline exists today.</p>
+<p>Fiji is extended one plugin at a time, each with its own update site, settings and documentation.<sup><a href="#s1">1</a></sup><sup><a href="#s8">8</a></sup><sup><a href="#s9">9</a></sup> Labs also run separate, often instrument-specific programs for data that is not an image at all. Cognate is planned as one app across instruments (micro-CT, histology, gels, blots, qPCR, ELISA and others), with one approval step, one record format and one methods writer. Micro-CT is the furthest along. Gels, blots and histology scoring are early versions, and qPCR and ELISA are not built.</p>
 
 <h2 id="ai">AI-native by design</h2>
 <p>Fiji can run AI models. StarDist, for example, lets the user "select a neural network model from the dropdown list" and apply trained models for nuclei detection, with training done in a separate Python package.<sup><a href="#s9">9</a></sup> That is AI as a plugin: a specific model that does a specific analysis step inside a workflow the user still assembles and runs.</p>
 <p>Cognate puts AI in a different place. The plan is for the AI model to sit at the front of the workflow, read a request written the way a scientist would say it, and choose the pipeline and its settings. It is designed never to produce a measurement. Every number comes from tested, conventional code that has been checked against a trusted tool. This split is deliberate. Language models are good at turning a messy request into a structured choice. They are not something you want generating the value that goes into a figure.</p>
-<p>So the comparison is not "AI versus no AI". Fiji hosts AI models for analysis steps. Cognate is designed so that AI removes the work of choosing and configuring the method, while the numbers stay deterministic and a person approves. Today the request matching is keyword-based; the AI model is not built yet.</p>
+<p>So the comparison is not "AI versus no AI". Fiji hosts AI models for analysis steps. Cognate is designed so that AI removes the work of choosing and configuring the method, while the numbers stay deterministic and a person approves. Without an AI key, the request matching is keyword-based.</p>
 
 <h2 id="reproducibility">Reproducibility, records and the methods section</h2>
 <p>Fiji supports reproducible work. A saved macro or script is a precise record of the steps, and the project's Script Editor and many supported languages make that practical.<sup><a href="#s5">5</a></sup> BoneJ asks users to cite the specific release they used, which is good practice.<sup><a href="#s8">8</a></sup> But all of this is opt-in. If the user worked through menus and did not record, the record is whatever they wrote in a notebook.</p>
@@ -115,23 +115,23 @@
 
 <h2 id="privacy">Data privacy and where images live</h2>
 <p>Fiji is desktop software that runs on the user's own computer, and the sources reviewed here describe no cloud processing for its core analysis.<sup><a href="#s1">1</a></sup> Its updater does connect to a server to fetch updates; the 2012 paper describes it offering to download updates from the main server each time Fiji launches.<sup><a href="#s3">3</a></sup> On privacy of image data, the two tools are on similar ground.</p>
-<p>Cognate makes local processing a product rule. Images never leave the computer. The analysis engine listens only on the local machine, and it refuses to read files outside the folder the user chose. When the planned AI model is added, the same rule applies: the images stay on the computer. For labs working with unpublished or clinical-adjacent data, having that rule written into the design, rather than depending on which plugins are installed, is a real advantage.</p>
+<p>Cognate makes local processing a product rule. Images never leave the computer. The analysis engine listens only on the local machine, and it refuses to read files outside the folder the user chose. When an AI model reads a request, it gets your words and the settings, not the images. For labs working with unpublished or clinical-adjacent data, having that rule written into the design, rather than depending on which plugins are installed, is a real advantage.</p>
 
 <h2 id="cost">Cost, licensing and access</h2>
 <p>Fiji is open source. It is distributed under the GNU GPL, builds on the ImageJ2 core (BSD 2-Clause), and includes the original ImageJ, which is in the public domain in the United States.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup> The licensing page notes that the public-domain waiver "applies only to U.S. law".<sup><a href="#s2">2</a></sup> Plugins have their own licenses, and not every extension is free of charge: the BoneJ page notes that its BoneJ+ GPU extensions are sold on a pay-per-use basis.<sup><a href="#s1">1</a></sup><sup><a href="#s8">8</a></sup> This openness is one of the reasons ImageJ grew; its history paper notes that the code "could be freely used in any form".<sup><a href="#s4">4</a></sup></p>
-<p>Cognate's price and license are not set. We will not guess. What can be said is that the costs of a free tool are not only the license. They include the hours spent assembling and scripting workflows and reconstructing methods later. Cognate is designed to cut those hours, and its eventual price should be judged against them.</p>
+<p>Cognate's planned prices are on the <a class="tlink" href="pricing.html">Pricing</a> page, and plans are not on sale yet. The costs of a free tool are not only the license. They include the hours spent assembling and scripting workflows and reconstructing methods later. Cognate is designed to cut those hours, and its price should be judged against them.</p>
 
 <div class="tblwrap"><table class="tbl">
 <thead><tr><th><span class="sr">Topic</span></th><th>Fiji / ImageJ</th><th>Cognate (in development)</th></tr></thead>
 <tbody>
 <tr><td>Status</td><td>Released and mature<sup><a href="#s3">3</a></sup></td><td>Development build; first comparison on real scans done</td></tr>
-<tr><td>Who builds the workflow</td><td>The user, from menus, plugins and scripts<sup><a href="#s5">5</a></sup><sup><a href="#s6">6</a></sup></td><td>Validated pipelines; AI planned to choose pipeline and settings</td></tr>
+<tr><td>Who builds the workflow</td><td>The user, from menus, plugins and scripts<sup><a href="#s5">5</a></sup><sup><a href="#s6">6</a></sup></td><td>Tested pipelines; Claude proposes the pipeline and settings with an AI key</td></tr>
 <tr><td>Batch processing</td><td>Macro, script template or Process &rsaquo; Batch<sup><a href="#s7">7</a></sup></td><td>Default; same approved settings across the batch</td></tr>
 <tr><td>AI</td><td>Available through plugins such as StarDist<sup><a href="#s9">9</a></sup></td><td>Planned to choose method only; never produces numbers</td></tr>
 <tr><td>Run record</td><td>Up to the user (saved scripts, notes)</td><td>Signed, chained record with settings and file hashes</td></tr>
 <tr><td>Methods paragraph</td><td>Written by the user</td><td>Generated from a fixed template</td></tr>
 <tr><td>Human approval</td><td>Informal</td><td>Required, by a named person</td></tr>
-<tr><td>License</td><td>GPL (Fiji), public domain (ImageJ, U.S.)<sup><a href="#s2">2</a></sup></td><td>Not set</td></tr>
+<tr><td>License</td><td>GPL (Fiji), public domain (ImageJ, U.S.)<sup><a href="#s2">2</a></sup></td><td>Commercial; source code not public</td></tr>
 </tbody>
 </table></div>
 
@@ -139,11 +139,11 @@
 <p>An honest comparison has to say this clearly: for most labs, today, Fiji is the right tool for most image analysis, and Cognate cannot replace it yet.</p>
 <ul>
 <li><strong>It exists and is validated by use.</strong> Fiji has been released for years, is backed by a peer-reviewed paper, and is used across major research centres.<sup><a href="#s3">3</a></sup> Cognate is not released and has only had a first comparison with a trusted tool on real data.</li>
-<li><strong>Breadth.</strong> Fiji covers a huge range of image types and methods through its bundled plugins and update sites.<sup><a href="#s1">1</a></sup> Cognate has one pipeline.</li>
+<li><strong>Breadth.</strong> Fiji covers a huge range of image types and methods through its bundled plugins and update sites.<sup><a href="#s1">1</a></sup> Cognate has one main pipeline, bone volume, and a few early ones.</li>
 <li><strong>Open source.</strong> Anyone can read and change Fiji's code.<sup><a href="#s1">1</a></sup> For some labs and some journals that matters a great deal.</li>
 <li><strong>Exploration.</strong> When you do not yet know what to measure, an open toolbox is better than a set of fixed pipelines. Fiji is built for exactly that kind of open-ended work.</li>
 <li><strong>Specialist bone analysis.</strong> BoneJ already offers measures Cognate does not plan in its first release, such as trabecular thickness, connectivity and anisotropy.<sup><a href="#s8">8</a></sup></li>
-<li><strong>Price.</strong> Fiji is free to download. Cognate's price is not set.</li>
+<li><strong>Price.</strong> Fiji is free to download. Cognate will be paid, and planned prices are on the <a class="tlink" href="pricing.html">Pricing</a> page.</li>
 </ul>
 <p>Cognate's case is narrower and, we think, stronger for that: for routine, repeated measurements where the method is known and the main risks are drift, missing records and lost time, a validated, AI-guided, record-keeping app should be the better tool once it is built and checked.</p>
 
@@ -154,7 +154,7 @@
 <h2 id="conclusion">Conclusion</h2>
 <p>Fiji is a remarkable piece of shared scientific infrastructure: open, broad, extensible and trusted. Its design puts the scientist in charge of building the workflow, and for exploratory and unusual analyses that is exactly right.</p>
 <p>For routine measurements, that design leaves the assembly, the scripting and the record keeping to the scientist, as Fiji's own tutorials document.<sup><a href="#s6">6</a></sup></p>
-<p>Cognate is being built to take that work away. An AI model is planned to turn a plain-language request into a tested pipeline and settings. Tested code produces every number. A named person approves. Every run is recorded and signed, the methods paragraph is written for you, and the images never leave the computer. It is one app planned to span the instruments a lab uses, designed in 2026 with AI at its core rather than added on.</p>
+<p>Cognate is being built to take that work away. An AI model turns a plain-language request into a tested pipeline and proposed settings. Tested code produces every number. A named person approves. Every run is recorded and signed, the methods paragraph is written for you, and the images never leave the computer. It is one app planned to span the instruments a lab uses, designed in 2026 with AI at its core rather than added on.</p>
 <p>None of that is a reason to stop using Fiji today. Cognate is in development, and it has to earn trust the same way Fiji did: by being checked against trusted tools on real data, in public. If it passes that test, it should let scientists spend their time on the science rather than on the clicking and the bookkeeping.</p>
 <h2 id="references">References</h2>
 <div class="sources"><ol>
