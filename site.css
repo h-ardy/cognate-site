@@ -186,6 +186,7 @@ main:has(>section.endcta:last-child)+footer{margin-top:var(--endgap)}
 .tbl sup a{color:var(--accent-ink);text-decoration:none;font-weight:600}
 .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--r)}
 .scroll .tbl{min-width:820px}
+@media (max-width:700px){.scroll .tbl.stack{min-width:0;display:block}.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.stack tbody,.stack tr,.stack td{display:block}.stack tr{padding:16px 20px;border-bottom:1px solid var(--line)}.stack tr:last-child{border-bottom:0}.stack td,.stack tr:last-child td{padding:0;border:0}.stack td+td{margin-top:8px}}
 .status{display:inline-block;font:500 11.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--bg-2);color:var(--ink-3);white-space:nowrap}
 .status.live{background:var(--accent-soft);color:var(--accent-ink)}
 .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
