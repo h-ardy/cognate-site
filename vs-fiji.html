@@ -59,7 +59,7 @@
 <h3>The rules it is built on</h3>
 <ul>
 <li>Every number comes from tested code. The AI only picks the pipeline and its settings; it never produces a measurement.</li>
-<li>Images never leave the computer.</li>
+<li>Images are processed on the computer and stay there, apart from <a class="tlink" href="docs.html#faq">two planned features</a> that are off unless you turn them on.</li>
 <li>A named person approves the settings on their own images before any result counts.</li>
 <li>Every run is logged in a signed, chained run record that includes a hash of the settings and hashes of every input file.</li>
 <li>The same settings are applied across a batch.</li>
@@ -115,7 +115,7 @@
 
 <h2 id="privacy">Data privacy and where images live</h2>
 <p>Fiji is desktop software that runs on the user's own computer, and the sources reviewed here describe no cloud processing for its core analysis.<sup><a href="#s1">1</a></sup> Its updater does connect to a server to fetch updates; the 2012 paper describes it offering to download updates from the main server each time Fiji launches.<sup><a href="#s3">3</a></sup> On privacy of image data, the two tools are on similar ground.</p>
-<p>Cognate makes local processing a product rule. Images never leave the computer. The analysis engine listens only on the local machine, and it refuses to read files outside the folder the user chose. When an AI model reads a request, it gets your words and the settings, not the images. For labs working with unpublished or clinical-adjacent data, having that rule written into the design, rather than depending on which plugins are installed, is a real advantage.</p>
+<p>Cognate makes local processing a product rule. Images are processed on the computer. The analysis engine listens only on the local machine, and it refuses to read files outside the folder the user chose. When an AI model reads a request, it gets your words and the settings, not the images. For labs working with unpublished or clinical-adjacent data, having that rule written into the design, rather than depending on which plugins are installed, is a real advantage.</p>
 
 <h2 id="cost">Cost, licensing and access</h2>
 <p>Fiji is open source. It is distributed under the GNU GPL, builds on the ImageJ2 core (BSD 2-Clause), and includes the original ImageJ, which is in the public domain in the United States.<sup><a href="#s1">1</a></sup><sup><a href="#s2">2</a></sup> The licensing page notes that the public-domain waiver "applies only to U.S. law".<sup><a href="#s2">2</a></sup> Plugins have their own licenses, and not every extension is free of charge: the BoneJ page notes that its BoneJ+ GPU extensions are sold on a pay-per-use basis.<sup><a href="#s1">1</a></sup><sup><a href="#s8">8</a></sup> This openness is one of the reasons ImageJ grew; its history paper notes that the code "could be freely used in any form".<sup><a href="#s4">4</a></sup></p>
@@ -154,7 +154,7 @@
 <h2 id="conclusion">Conclusion</h2>
 <p>Fiji is a remarkable piece of shared scientific infrastructure: open, broad, extensible and trusted. Its design puts the scientist in charge of building the workflow, and for exploratory and unusual analyses that is exactly right.</p>
 <p>For routine measurements, that design leaves the assembly, the scripting and the record keeping to the scientist, as Fiji's own tutorials document.<sup><a href="#s6">6</a></sup></p>
-<p>Cognate is being built to take that work away. An AI model turns a plain-language request into a tested pipeline and proposed settings. Tested code produces every number. A named person approves. Every run is recorded and signed, the methods paragraph is written for you, and the images never leave the computer. It is one app planned to span the instruments a lab uses, designed in 2026 with AI at its core rather than added on.</p>
+<p>Cognate is being built to take that work away. An AI model turns a plain-language request into a tested pipeline and proposed settings. Tested code produces every number. A named person approves. Every run is recorded and signed, the methods paragraph is written for you, and the images are processed on the computer. It is one app planned to span the instruments a lab uses, designed in 2026 with AI at its core rather than added on.</p>
 <p>None of that is a reason to stop using Fiji today. Cognate is in development, and it has to earn trust the same way Fiji did: by being checked against trusted tools on real data, in public. If it passes that test, it should let scientists spend their time on the science rather than on the clicking and the bookkeeping.</p>
 <h2 id="references">References</h2>
 <div class="sources"><ol>

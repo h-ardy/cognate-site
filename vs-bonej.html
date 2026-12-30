@@ -55,7 +55,7 @@
   <p>The aim is simple to state. Cognate is designed to turn raw instrument data into checked measurements, figures and a methods paragraph, in one app, across many kinds of lab data. A handful of rules shape every part of it:</p>
   <ul>
     <li>Every number comes from tested code. The AI only picks the pipeline and settings. It never produces a number.</li>
-    <li>Images never leave the computer.</li>
+    <li>Images are processed on the computer and stay there, apart from <a class="tlink" href="docs.html#faq">two planned features</a> that are off unless you turn them on.</li>
     <li>A named person approves the settings on their own images before any result counts.</li>
     <li>Every run is logged in a signed, chained run record that includes a hash of the settings and hashes of the input files.</li>
     <li>The same settings apply across a batch.</li>
@@ -113,7 +113,7 @@
   <p>With BoneJ, a lab hopes someone kept the macro and wrote down the threshold. With Cognate, the record sits in the results folder next to the numbers.</p>
 
   <h2 id="privacy">Data privacy and where images live</h2>
-  <p>Here the two are closer than in any other section. BoneJ runs inside ImageJ or Fiji on the user's own computer, and nothing in its documentation sends images elsewhere.<sup><a href="#s1">1</a></sup> Cognate follows the same principle as a hard rule: images never leave the computer. Its engine runs locally on 127.0.0.1 and refuses file paths outside the folder the user chose. That is built today.</p>
+  <p>Here the two are closer than in any other section. BoneJ runs inside ImageJ or Fiji on the user's own computer, and nothing in its documentation sends images elsewhere.<sup><a href="#s1">1</a></sup> Cognate follows the same principle as a hard rule: images are processed on the computer. Its engine runs locally on 127.0.0.1 and refuses file paths outside the folder the user chose. That is built today.</p>
   <p>The reason this matters for Cognate in particular is the AI layer. Many AI tools send data to a remote service. Cognate's design keeps the images local, and the AI's job is limited to choosing a pipeline and settings, never computing a result.</p>
 
   <h2 id="cost">Cost, licensing and access</h2>
