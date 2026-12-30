@@ -5,7 +5,10 @@
   const top = document.querySelector('.top'), btn = document.querySelector('.menu'), nav = document.getElementById('nav');
   const on = () => top.classList.toggle('scrolled', scrollY > 4);
   addEventListener('scroll', on, { passive: true }); on();
-  btn.addEventListener('click', () => { const o = nav.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+  const show = (o) => { nav.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); };
+  btn.addEventListener('click', () => show(!nav.classList.contains('open')));
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { show(false); btn.focus(); } });
+  document.addEventListener('click', (e) => { if (!nav.contains(e.target) && !btn.contains(e.target)) show(false); });
 })();
 
 // ---------- the logo spins top down three times when you point at it, and always finishes
