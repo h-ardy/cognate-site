@@ -53,7 +53,7 @@
 npm start</code></pre>
 
 <h2 id="first-run">Your first run</h2>
-<ol><li>Open Cognate and press <b>Choose folder</b>. Select the folder that holds one sample&rsquo;s slices and its scan log.</li><li>Cognate lists the scans it found, grouped by the pipeline that can measure them. Press <b>Measure</b> next to your scan.</li><li>The micro-CT bone volume pipeline proposes a region and threshold. Look at the overlay on a few slices and adjust anything that looks wrong.</li><li>Type your name and press <b>Approve and save</b>. Cognate checks the files again, computes the final numbers and writes a new results folder.</li></ol>
+<ol><li>Open Cognate, press <b>Add data</b> and pick the folder that holds one sample&rsquo;s slices and its scan log. You can also drop the folder on the box.</li><li>Type what you want, for example &ldquo;BV/TV of the tibia, scanned in 70% ethanol&rdquo;, and press <b>Go</b>.</li><li>On the check screen, draw the region on a few slices or open one saved from CTAn. Look at the overlay and adjust the threshold and anything else that looks wrong.</li><li>Type your name and press <b>Approve and save</b>. Cognate checks the files again, computes the final numbers and writes a new results folder.</li></ol>
 <p>Want to practise first? The engine can make a synthetic scan with known answers: <code>python tools/make_demo_scan.py</code>. It is not real data.</p>
 
 <h2 id="prepare">Prepare a folder</h2>
@@ -62,7 +62,7 @@ npm start</code></pre>
 
 <h2 id="request">Ask for a result</h2>
 <p>Say what you want in plain words: &ldquo;BV/TV in the proximal tibia&rdquo;, &ldquo;bone volume, same region for all samples&rdquo;. Cognate chooses a pipeline and proposes its settings, and tells you what it chose.</p>
-<p>If your request is unclear or no pipeline fits, Cognate asks instead of guessing. In Visualizer <span class="z0">0</span>, the engine matches typed requests by keyword, and the current screens skip this step: you pick the scan and its pipeline from a list. A later release hands this step to an AI model, which will only ever see your words and the settings, not your images.</p>
+<p>If your request is unclear or no pipeline fits, Cognate asks instead of guessing. With an AI key added in Settings, Claude reads what you typed. It gets your words and the settings, not your images. Without a key, Cognate matches keywords.</p>
 
 <h2 id="review">Review and approve</h2>
 <p>The review screen draws the proposed region and threshold over your own slices. Move through the stack and change what needs changing.</p>
@@ -106,7 +106,7 @@ npm start</code></pre>
 <ul><li>It is off unless you turn it on.</li><li>It says what it is about to do, and waits for you to approve.</li><li>Every action goes in the run record.</li><li>No measurement ever comes from Assist.</li><li>While an Assist task runs, screenshots of your screen are sent to the AI model so it can see what to do. Each one is shown to you and logged. This and the workflows you build yourself are the only planned exceptions to images staying on your computer.</li></ul>
 
 <h2 id="faq">FAQ</h2>
-<h3>Does the AI calculate my results?</h3><p>No. The AI chooses a pipeline and proposes settings. Pipelines with tests compute every number.</p>
+<h3>Does the AI calculate my results?</h3><p>No. The AI proposes a pipeline and proposes settings. Pipelines with tests compute every number.</p>
 <h3>Do my images leave my computer?</h3><p>No. Only text is sent to the AI model. There are two planned exceptions, both off unless you turn them on. Assist sends screenshots of your screen while a task runs. Workflows you build yourself, also planned, can send the images you add to Claude, only if you turn that on.</p>
 <h3>Which scanners work?</h3><p>Visualizer <span class="z0">0</span> is built around Bruker SkyScan scans reconstructed with NRecon, because that is what the first lab uses. Tell us about yours.</p>
 <h3>How does it compare with CTAn, BoneJ or Dragonfly?</h3><p>See <a class="tlink" href="compare.html">Compare</a>.</p>
