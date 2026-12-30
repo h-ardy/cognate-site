@@ -10,6 +10,8 @@ import * as shelf from './keep.js';
 import { Zip, xlsx } from './pack.js';
 import { OARSI, OLD, READY, partsOf, PLACES, KIND, list, clean, plain, layout, fits, mine, taken, store, drop, fresh, adopt } from './scales.js';
 
+{ const f = document.getElementById('fonts'); if (f) f.media = 'all'; } // fonts load after the page, so a slow font server can't hold it up
+
 const VERSION = '0.6.0', $ = id => document.getElementById(id);
 let cur = OARSI, part = partsOf(cur)[0], scale = list(part), models = {}, before = null, items = [], extra = [], extraSides = [], at = 0, model = null, sides = null, made = 0, blind = true, namesShown = false, saved = true;
 const now = () => items[at], el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
