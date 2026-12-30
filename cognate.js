@@ -115,6 +115,9 @@
       email.value = cleanEmail(email.value);
       if (!/^\S+@\S+\.\S+$/.test(email.value)) { note.textContent = 'That doesn’t look like an email address.'; email.setAttribute('aria-invalid', 'true'); email.focus(); return; }
       email.removeAttribute('aria-invalid');
+      const what = form.querySelector('[name="measures"]');
+      if (what && !what.value.trim()) { note.textContent = 'Add what your lab measures.'; what.setAttribute('aria-invalid', 'true'); what.focus(); return; }
+      if (what) what.removeAttribute('aria-invalid');
       btn.disabled = true; note.textContent = 'Sending…';
       try {
         const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
