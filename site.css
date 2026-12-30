@@ -276,7 +276,11 @@ footer > .wrap{position:relative;z-index:1}
 /* fade in */
 .fade{opacity:0;transform:translateY(14px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
 .fade.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}}
+/* if the script never runs, the page still shows itself */
+html:not(.js) .fade{animation:show .5s 2.5s forwards}
+@keyframes show{to{opacity:1;transform:none}}
+@media (scripting:none){html:not(.js) .fade{opacity:1;transform:none;animation:none}}
+@media (prefers-reduced-motion:reduce){.fade{opacity:1;transform:none;transition:none}html:not(.js) .fade{animation:none}}
 
 .logo-row{display:flex;align-items:center;gap:28px;flex-wrap:wrap;padding:8px 0}
 .logo-sm{display:flex;flex-direction:column;gap:14px;align-items:flex-start}

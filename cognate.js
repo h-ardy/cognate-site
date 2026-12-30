@@ -45,6 +45,7 @@
 // ---------- sections fade in once
 (() => {
   const els = document.querySelectorAll('.fade');
+  document.documentElement.classList.add('js'); // turns off the fallback in site.css
   if (!('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('in')); return; }
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.08 });
   els.forEach((el) => io.observe(el));
