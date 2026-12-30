@@ -113,6 +113,7 @@
       let r;
       try { r = await fetch('https://formspree.io/f/mkjrbyro', { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify(d) }); }
       catch (e) { throw new Error('Couldn’t reach the form service. Check your connection and try again.'); }
+      if (r.status === 429) throw new Error('Too many messages are being sent right now. Wait a minute, then send it again. What you typed is still here.');
       if (!r.ok) throw new Error('That didn’t go through. Try again in a minute.');
     });
     const checkEmail = (i) => {

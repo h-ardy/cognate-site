@@ -119,6 +119,7 @@
       try {
         const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
         if (res.ok) { form.reset(); note.textContent = sentMsg; return; }
+        if (res.status === 429) { note.textContent = 'Too many messages are being sent right now. Wait a minute, then send it again. What you typed is still here.'; return; }
         const data = await res.json().catch(() => ({}));
         note.textContent = (data.errors && data.errors.map((x) => x.message).join(' ')) || 'That didn’t go through. Try again in a minute.';
       } catch (err) {
